@@ -196,8 +196,8 @@ struct ContentView: View {
     // MARK: Leiste
 
     /// Die Systemleiste: vier Reiter und ein abgesetzter fünfter als Scan-Knopf
-    /// (`TabRole.prominent`, neu in iOS 27). Er wird nie wirklich gewählt – die Bindung
-    /// fängt den Tipp ab und öffnet die Kamera. Beim Scrollen nach unten zieht sich die
+    /// (`TabRole.prominent`, neu in iOS 27). Er bleibt nie gewählt – die Bindung fängt den
+    /// Tipp ab, öffnet die Kamera und stellt den vorherigen Reiter wieder her. Beim Scrollen nach unten zieht sich die
     /// Leiste auf den aktiven Reiter zusammen.
     ///
     /// Bis 24.11.2026 stand hier eine eigene Leiste (`BrandTabBar`): Die Systemleiste liess
@@ -207,7 +207,19 @@ struct ContentView: View {
         let selection = Binding<AppTab>(
             get: { selectedTab },
             set: { newValue in
-                if newValue == .scan { startScan() } else { selectedTab = newValue }
+                guard newValue == .scan else {
+                    selectedTab = newValue
+                    return
+                }
+                // Die Leiste hat den Scan-Reiter intern schon gewählt. Den Wert einfach nicht
+                // zu übernehmen genügt nicht: Für SwiftUI hat sich dann nichts geändert, es
+                // schiebt die Leiste nicht zurück, und nach dem Schliessen der Kamera steht
+                // die leere Fläche des Scan-Reiters da (in Build 31 so passiert: weisser bzw.
+                // schwarzer Bildschirm). Deshalb kurz übernehmen und gleich zurückstellen.
+                let previous = selectedTab
+                selectedTab = .scan
+                startScan()
+                Task { @MainActor in selectedTab = previous }
             }
         )
         // `.id(language)`: Ein Sprachwechsel baut die Reiter neu auf, damit auch berechnete
@@ -217,7 +229,10 @@ struct ContentView: View {
             Tab("Berater", systemImage: "sparkles", value: AppTab.advisor) { AdvisorView().id(language) }
             Tab("Regal", systemImage: "square.grid.3x3", value: AppTab.rack) { RackView(isTab: true).id(language) }
             Tab("Bewertungen", systemImage: "star", value: AppTab.ratings) { RatingsOverviewView(isTab: true).id(language) }
-            Tab("Etikett scannen", systemImage: "camera.fill", value: AppTab.scan, role: .prominent) { Color.clear }
+            Tab("Etikett scannen", systemImage: "camera.fill", value: AppTab.scan, role: .prominent) {
+                // Nur für den einen Moment sichtbar, bis die Auswahl zurückspringt.
+                Color(.systemGroupedBackground).ignoresSafeArea()
+            }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
     }
