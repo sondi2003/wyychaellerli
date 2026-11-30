@@ -34,12 +34,24 @@ struct WineFormView: View {
     @State private var didScanHere = false
     /// „Ohne Foto erfassen“: kein Scan-Knopf, das widerspräche der Wahl.
     private let isManualEntry: Bool
+    /// Aus der Statistik mit einem Katalogwein geöffnet – dann gleich auf Doppel prüfen.
+    private let startsFromCatalog: Bool
 
     /// - Parameter startWithScanner: öffnet sofort den Etikett-Scanner (Plus-Menü „Etikett scannen“).
     /// - Parameter scanResult: ein Scan, der schon vor dem Formular stattfand.
-    init(mode: WineFormViewModel.Mode, startWithScanner: Bool = false, scanResult: LabelScanResult? = nil) {
+    /// - Parameter catalogEntry: ein Wein aus dem Katalog, als gewählt übernommen (Statistik).
+    /// - Parameter catalogImageData: dessen schon geladenes Foto.
+    init(mode: WineFormViewModel.Mode, startWithScanner: Bool = false, scanResult: LabelScanResult? = nil,
+         catalogEntry: CatalogWine? = nil, catalogImageData: Data? = nil) {
         let model = WineFormViewModel(mode: mode)
         if let scanResult { model.apply(scanResult) }
+        if let catalogEntry {
+            // Wie eine Wahl aus den Vorschlägen: Der Eintrag gilt, beim Sichern zählt er als bestätigt.
+            model.selectSuggestion(catalogEntry)
+            model.catalogImageData = catalogImageData
+            model.adoptCatalogImageIfFree()
+        }
+        startsFromCatalog = catalogEntry != nil
         _viewModel = State(initialValue: model)
         _isShowingScanner = State(initialValue: startWithScanner)
         startsWithScan = scanResult != nil
@@ -374,7 +386,7 @@ struct WineFormView: View {
                 updateSuggestions()
             }
             .onAppear {
-                if startsWithScan {
+                if startsWithScan || startsFromCatalog {
                     viewModel.checkForDuplicates(in: context)
                 } else if case .add = viewModel.mode, !isShowingScanner {
                     focusedField = .name

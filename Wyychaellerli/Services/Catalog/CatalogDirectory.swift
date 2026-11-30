@@ -117,11 +117,20 @@ struct CatalogDirectory: Sendable {
             if !row.vintageText.isEmpty, row.vintageText.hasPrefix(word), word.count >= 2 { return (2, false) }
             return row.words.contains(word) ? (3, false) : nil
         }
+        return match(word, inWords: row.words)
+    }
+
+    /// Ein Wort gegen eine Wortliste: genau, Wortanfang, im Wort oder mit einem Tippfehler.
+    /// Auch die Suche der Statistik (`CatalogSearch`) rechnet damit, für jedes Feld einzeln.
+    static func match(_ word: String, inWords words: [String]) -> (score: Double, fuzzy: Bool)? {
+        if word.allSatisfy(\.isNumber) {
+            return words.contains(word) ? (3, false) : nil
+        }
         var best: (score: Double, fuzzy: Bool)?
         func offer(_ score: Double, fuzzy: Bool) {
             if best == nil || score > best!.score { best = (score, fuzzy) }
         }
-        for candidate in row.words {
+        for candidate in words {
             if candidate == word { offer(4, fuzzy: false); continue }
             if word.count >= 2, candidate.hasPrefix(word) { offer(3, fuzzy: false); continue }
             if word.count >= 3, candidate.contains(word) { offer(1.5, fuzzy: false); continue }

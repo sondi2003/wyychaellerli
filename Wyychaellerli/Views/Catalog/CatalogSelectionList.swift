@@ -16,23 +16,43 @@ struct CatalogSelectionList: View {
     let selection: CatalogSelection
     let entries: [CatalogWine]
 
+    @State private var path = NavigationPath()
+    /// Halb hoch für die Liste; ein geöffneter Wein bekommt die volle Höhe.
+    @State private var detent: PresentationDetent = .medium
+
     var body: some View {
-        List {
-            Section {
-                ForEach(CatalogOverview.wines(inCountry: selection.country.id, from: entries)) { wine in
-                    row(wine)
-                }
-            } header: {
-                HStack(spacing: 6) {
-                    if let flag = selection.country.flag { Text(verbatim: flag) }
-                    Text(verbatim: selection.country.name)
-                    Spacer()
-                    Text("\(selection.country.count) Weine")
+        NavigationStack(path: $path) {
+            List {
+                Section {
+                    ForEach(CatalogOverview.wines(inCountry: selection.country.id, from: entries)) { wine in
+                        NavigationLink(value: wine) {
+                            row(wine)
+                        }
+                    }
+                } header: {
+                    HStack(spacing: 6) {
+                        if let flag = selection.country.flag { Text(verbatim: flag) }
+                        Text(verbatim: selection.country.name)
+                        Spacer()
+                        Text("\(selection.country.count) Weine")
+                    }
                 }
             }
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            // Die Liste braucht keine Leiste; die Detailseite blendet sie für den Rückweg ein.
+            .toolbar(.hidden, for: .navigationBar)
+            .navigationDestination(for: CatalogWine.self) { wine in
+                CatalogWineDetailView(wine: wine, entries: entries)
+            }
+            .navigationDestination(for: Wine.self) { wine in
+                WineDetailView(wine: wine)
+            }
         }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
+        .presentationDetents([.medium, .large], selection: $detent)
+        .onChange(of: path.count) { _, count in
+            if count > 0 { withAnimation { detent = .large } }
+        }
         // Neue Wahl, neue Liste: oben beginnen statt dort, wo die vorige stand.
         .id(selection)
     }

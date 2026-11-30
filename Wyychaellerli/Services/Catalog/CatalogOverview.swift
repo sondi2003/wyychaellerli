@@ -55,3 +55,33 @@ struct CatalogOverview: Equatable, Sendable {
             .sorted { ($0.count, $1.name) > ($1.count, $0.name) }
     }
 }
+
+// MARK: - Detailseite eines Katalogweins
+
+extension CatalogOverview {
+
+    /// Alle Jahrgänge desselben Weins (gleicher Produzent und Name) im Katalog, aufsteigend,
+    /// jeder Jahrgang einmal – samt dem Wein selbst. Verglichen wird wie beim Doppel-Schlüssel:
+    /// ohne Akzente, Gross-/Kleinschreibung und Satzzeichen.
+    static func vintages(of wine: CatalogWine, in entries: [CatalogWine]) -> [CatalogWine] {
+        let producer = DuplicateFinder.normalized(wine.producer)
+        let name = DuplicateFinder.normalized(wine.name)
+        var byYear: [Int: CatalogWine] = [:]
+        for entry in entries
+        where DuplicateFinder.normalized(entry.name) == name && DuplicateFinder.normalized(entry.producer) == producer {
+            if byYear[entry.vintage] == nil || entry.id == wine.id { byYear[entry.vintage] = entry }
+        }
+        byYear[wine.vintage] = wine
+        return byYear.values.sorted { $0.vintage < $1.vintage }
+    }
+
+    /// Die Weine im eigenen Keller, die dieser Katalogeintrag ist: gleicher Schlüssel aus
+    /// Produzent, Name und Jahrgang, nicht archiviert.
+    @MainActor
+    static func cellarMatches(of wine: CatalogWine, in cellar: [Wine]) -> [Wine] {
+        let key = CatalogKey.make(producer: wine.producer, name: wine.name, vintage: wine.vintage)
+        return cellar.filter {
+            !$0.isArchived && CatalogKey.make(producer: $0.producer, name: $0.name, vintage: Int($0.vintage)) == key
+        }
+    }
+}
