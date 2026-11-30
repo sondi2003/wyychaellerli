@@ -73,6 +73,10 @@ struct WyychaellerliApp: App {
                     case "mine": NotificationRouter.shared.open(.mySubmissions)
                     default: break
                     }
+                    // Vorführkeller für die Bildschirmfotos im App Store.
+                    if ProcessInfo.processInfo.environment["CELLAR_DEMO"] == "store" {
+                        StoreDemo.fill(persistence.viewContext)
+                    }
                     // Vorführung: ein paar erfundene Weine, damit sich Filter im Simulator ansehen lassen.
                     if ProcessInfo.processInfo.environment["CELLAR_DEMO"] == "1" {
                         let context = persistence.viewContext

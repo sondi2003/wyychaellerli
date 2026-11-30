@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Wyychällerli – Kopfzeile und Suche</title>
+<!--
+  Vorlage für die Kreativ-Assets ab iOS 27 (Kopfzeile der Produktseite, Suchergebnis,
+  Universal). Gerendert mit kopf.swift:
+    kopf.html?art=kopfzeile            3840 × 1646 (21:9), ohne Text
+    kopf.html?art=universal            5244 × 2950 (16:9), ohne Text
+    kopf.html?art=suche&sprache=de     3840 × 2560 (3:2), mit kurzem Satz je Sprache
+  Mit &raster=1 wird Apples Schutzbereich eingeblendet (nur zum Prüfen).
+-->
+<style>
+  :root { --deep: #1f0309; --gold: #e3c17f; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--deep); overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; }
+  #bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 45% at 30% 30%, rgba(143, 42, 64, 0.55), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(143, 42, 64, 0.45), transparent 70%),
+      linear-gradient(165deg, #2b050d 0%, #4a0b1b 45%, #6d1529 100%);
+  }
+  svg.layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .device {
+    position: absolute; background: #0d0d0f;
+    box-shadow: 0 0 0 3px #3a3a3e inset, 0 50px 100px rgba(0, 0, 0, 0.55), 0 16px 32px rgba(0, 0, 0, 0.35);
+  }
+  .device img { position: absolute; display: block; }
+  .island { position: absolute; background: #000; border-radius: 999px; }
+  .copy { position: absolute; color: #fff; }
+  .copy h1 {
+    font-family: "New York", ui-serif, Georgia, serif;
+    font-weight: 700; letter-spacing: -1px; line-height: 1.04;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+  .copy p {
+    font-family: -apple-system, "SF Pro Display", sans-serif;
+    color: rgba(255, 255, 255, 0.85); line-height: 1.28; margin-top: 0.6em;
+  }
+  .safe { position: absolute; outline: 6px dashed #00e0ff; z-index: 10; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <svg class="layer" id="back"></svg>
+  <svg class="layer" id="mid"></svg>
+  <div id="devices"></div>
+  <svg class="layer" id="front"></svg>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// Formate nach Apple „Creative assets specifications“ (iOS 27):
+// Grösse und Schutzbereich (x, y, Breite, Höhe). Wichtiges bleibt im Schutzbereich.
+// ---------------------------------------------------------------------------
+const FORMATS = {
+  kopfzeile: { w: 3840, h: 1646, safe: [1097, 493, 1646, 661] },
+  suche:     { w: 3840, h: 2560, safe: [836, 765, 2168, 1030] },
+  universal: { w: 5244, h: 2950, safe: [1921, 660, 1402, 962] }
+};
+
+// Ein kurzer Satz je Sprache – Apple: Text ergänzt das Bild, beschreibt es nicht, und ist lokalisiert.
+const COPY = {
+  de: { title: "Dein Weinkeller.<br>Immer dabei.", text: "Etikett fotografieren, Wein erfassen –<br>und den passenden zum Essen finden." },
+  en: { title: "Your wine cellar.<br>Always with you.", text: "Snap the label, add the wine –<br>and find the right one for dinner." },
+  fr: { title: "Ta cave à vin.<br>Toujours avec toi.", text: "Photographie l’étiquette, ajoute le vin –<br>et trouve celui qui va avec le repas." },
+  it: { title: "La tua cantina.<br>Sempre con te.", text: "Fotografa l’etichetta, aggiungi il vino –<br>e trova quello giusto per la cena." },
+  sr: { title: "Tvoj vinski podrum.<br>Uvek uz tebe.", text: "Fotografiši etiketu, dodaj vino –<br>i pronađi pravo uz obrok." }
+};
+
+const params = new URLSearchParams(location.search);
+const ART = params.get("art") || "kopfzeile";
+const LANG = params.get("sprache") || "de";
+const F = FORMATS[ART];
+const W = F.w, H = F.h;
+const [SX, SY, SW, SH] = F.safe;
+
+const stage = document.getElementById("stage");
+stage.style.width = W + "px";
+stage.style.height = H + "px";
+document.body.style.width = W + "px";
+document.body.style.height = H + "px";
+
+// ---------------------------------------------------------------------------
+// Zeichnen (gleiche Bildsprache wie mockup.html)
+// ---------------------------------------------------------------------------
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent) {
+  const node = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+let seed = 11;
+function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+function defs(svg) {
+  const d = el("defs", {}, svg);
+  const grad = (id, stops, attrs = { x1: 0, y1: 0, x2: 0, y2: 1 }, kind = "linearGradient") => {
+    const g = el(kind, { id, ...attrs }, d);
+    stops.forEach(([o, c, op]) => el("stop", { offset: o, "stop-color": c, "stop-opacity": op ?? 1 }, g));
+  };
+  grad("hill", [[0, "#f0d49b"], [1, "#c48a45"]]);
+  grad("hill2", [[0, "#d9a964"], [1, "#9c6330"]]);
+  grad("berry", [[0, "#b04a72"], [0.45, "#5c1236"], [1, "#260517"]], { cx: "35%", cy: "30%", r: "70%" }, "radialGradient");
+  grad("leaf", [[0, "#8fae5a"], [1, "#4c6b2b"]], { x1: 0, y1: 0, x2: 1, y2: 1 });
+  grad("leafDark", [[0, "#6d8a3f"], [1, "#34491d"]], { x1: 0, y1: 0, x2: 1, y2: 1 });
+  grad("glow", [[0, "#f3d08a", 0.55], [0.5, "#c77a3a", 0.18], [1, "#6d1529", 0]], { cx: "50%", cy: "50%", r: "50%" }, "radialGradient");
+  grad("plank", [[0, "#8a5a2b"], [0.25, "#6b421e"], [1, "#3b220e"]]);
+  // Glas: dunkel an den Rändern, Lichtkante links
+  grad("glassRed", [[0, "#0b0204"], [0.18, "#3a0c16"], [0.26, "#7a3a44"], [0.32, "#2a0710"], [0.8, "#16040a"], [1, "#050102"]], { x1: 0, y1: 0, x2: 1, y2: 0 });
+  grad("glassGreen", [[0, "#06100a"], [0.18, "#1f3a22"], [0.26, "#5f7d55"], [0.32, "#17301b"], [0.8, "#0c1d10"], [1, "#030805"]], { x1: 0, y1: 0, x2: 1, y2: 0 });
+  grad("glassClear", [[0, "#3c4a2c"], [0.18, "#8fa36a"], [0.26, "#dfe8c4"], [0.32, "#93a96c"], [0.8, "#6c8150"], [1, "#2c3820"]], { x1: 0, y1: 0, x2: 1, y2: 0 });
+  const shadow = el("filter", { id: "shadow", x: "-40%", y: "-20%", width: "180%", height: "140%" }, d);
+  el("feDropShadow", { dx: 0, dy: 18, stdDeviation: 18, "flood-color": "#000", "flood-opacity": 0.45 }, shadow);
+  const soft = el("filter", { id: "soft", x: "-50%", y: "-50%", width: "200%", height: "200%" }, d);
+  el("feGaussianBlur", { stdDeviation: 40 }, soft);
+}
+
+const LEAF = "M100 192 C92 168 70 156 46 160 C54 140 36 124 12 124 C32 108 26 84 14 62 " +
+  "C40 68 58 56 62 34 C78 50 92 40 100 8 C108 40 122 50 138 34 C142 56 160 68 186 62 " +
+  "C174 84 168 108 188 124 C164 124 146 140 154 160 C130 156 108 168 100 192 Z";
+const VEINS = "M100 190 L100 30 M100 150 L40 80 M100 150 L160 80 M100 168 L30 140 M100 168 L170 140";
+
+function leaf(parent, x, y, size, angle, dark) {
+  const g = el("g", { transform: `translate(${x} ${y}) rotate(${angle}) scale(${size / 200}) translate(-100 -192)` }, parent);
+  el("path", { d: LEAF, fill: dark ? "url(#leafDark)" : "url(#leaf)" }, g);
+  el("path", { d: VEINS, stroke: "rgba(255,255,255,0.28)", "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, g);
+}
+
+function cluster(parent, x, y, size) {
+  const g = el("g", { transform: `translate(${x} ${y})`, filter: "url(#shadow)" }, parent);
+  const r = size / 9;
+  el("path", { d: `M0 ${-r * 1.6} q ${r * 0.4} ${-r * 1.2} ${r * 1.4} ${-r * 2}`, stroke: "#5b4120", "stroke-width": r * 0.35, fill: "none", "stroke-linecap": "round" }, g);
+  [5, 6, 5, 5, 4, 3, 3, 2, 1].forEach((count, row) => {
+    for (let i = 0; i < count; i++) {
+      const bx = (i - (count - 1) / 2) * r * 1.75 + (rand() - 0.5) * r * 0.5;
+      const by = row * r * 1.5 + (rand() - 0.5) * r * 0.4;
+      el("circle", { cx: bx, cy: by, r: r * (0.92 + rand() * 0.16), fill: "url(#berry)" }, g);
+    }
+  });
+}
+
+// Rebberg: zwei Hügel mit Rebzeilen.
+function vineyard(svg, base) {
+  const g = el("g", {}, svg);
+  function hill(offset, amp, fill, phase, tilt) {
+    const top = x => base + offset - Math.sin(x / W * Math.PI * 1.3 + phase) * amp - (x / W - 0.5) * tilt;
+    let d = `M 0 ${H} L 0 ${top(0)}`;
+    for (let x = 0; x <= W; x += 40) d += ` L ${x} ${top(x)}`;
+    el("path", { d: d + ` L ${W} ${H} Z`, fill }, g);
+    return top;
+  }
+  const rows = (top, n, color, step, start) => {
+    for (let row = 1; row <= n; row++) {
+      const spread = row * row * step;
+      let d = "";
+      for (let x = 0; x <= W; x += 40) d += (x === 0 ? "M" : "L") + ` ${x} ${top(x) + start + spread}`;
+      el("path", { d, stroke: color, "stroke-width": 3 + row * 0.9, fill: "none", opacity: 0.42, "stroke-dasharray": `${6 + row * 2} ${10 + row * 1.5}` }, g);
+    }
+  };
+  const t1 = hill(0, H * 0.05, "url(#hill)", 0.4, H * 0.08);
+  rows(t1, 12, "#7f5a2a", H / 900, 26);
+  const t2 = hill(H * 0.16, H * 0.04, "url(#hill2)", 2.2, -H * 0.06);
+  rows(t2, 9, "#5e3c17", H / 700, 22);
+}
+
+// Rebzweig quer über das Bild, Blätter und Trauben an den Rändern (ausserhalb des Schutzbereichs).
+function vine(svg, y0, unit) {
+  const g = el("g", {}, svg);
+  let d = `M -100 ${y0}`;
+  let prev = [-100, y0];
+  for (let x = -100 + W / 6; x <= W + W / 6; x += W / 6) {
+    const y = y0 + Math.sin(x / W * Math.PI * 3) * unit * 0.12;
+    d += ` Q ${(prev[0] + x) / 2} ${prev[1] + (Math.round(x) % 2 ? 1 : -1) * unit * 0.14} ${x} ${y}`;
+    prev = [x, y];
+  }
+  el("path", { d, stroke: "#5b4120", "stroke-width": unit * 0.05, fill: "none", "stroke-linecap": "round", filter: "url(#shadow)" }, g);
+  for (let x = W * 0.08; x < W; x += W / 5.5) {
+    const y = y0 + Math.sin(x / W * Math.PI * 3) * unit * 0.12;
+    el("path", { d: `M ${x} ${y} c ${unit * 0.1} ${unit * 0.07} ${unit * 0.2} 0 ${unit * 0.17} ${-unit * 0.1} c ${-unit * 0.03} ${-unit * 0.08} ${-unit * 0.13} ${-unit * 0.06} ${-unit * 0.1} ${unit * 0.01}`, stroke: "#7a5a2c", "stroke-width": unit * 0.016, fill: "none", "stroke-linecap": "round" }, g);
+  }
+  return g;
+}
+
+function vineEnds(g, y0, unit) {
+  // links
+  leaf(g, unit * 0.15, y0 + unit * 0.06, unit * 0.62, -160, true);
+  leaf(g, unit * 0.62, y0 + unit * 0.02, unit * 0.48, 150, false);
+  cluster(g, unit * 0.4, y0 + unit * 0.3, unit * 0.48);
+  // rechts
+  leaf(g, W - unit * 0.18, y0 + unit * 0.05, unit * 0.6, 165, true);
+  leaf(g, W - unit * 0.66, y0 + unit * 0.02, unit * 0.46, -145, false);
+  cluster(g, W - unit * 0.42, y0 + unit * 0.3, unit * 0.5);
+  // klein, dazwischen
+  for (let i = 1; i <= 3; i++) {
+    const x = W * (0.2 + i * 0.15);
+    const y = y0 + Math.sin(x / W * Math.PI * 3) * unit * 0.12;
+    leaf(g, x, y + unit * 0.02, unit * 0.2, i % 2 ? 200 : 160, i % 2 === 0);
+  }
+}
+
+// Vorn: grosse Blätter unten in den Ecken.
+function corners(svg, unit) {
+  const g = el("g", {}, svg);
+  leaf(g, -unit * 0.05, H + unit * 0.25, unit * 1.0, 28, true);
+  leaf(g, W + unit * 0.05, H + unit * 0.25, unit * 1.0, -28, true);
+}
+
+// ---------------------------------------------------------------------------
+// Flaschen mit den gezeichneten Etiketten des Vorführkellers (alles erfunden).
+// ---------------------------------------------------------------------------
+const LABELS = {
+  pinot:   { paper: "#f6efde", ink: "#2b050d", accent: "#99172f", producer: "Weingut Sonnenhalde", name: ["Halde", "Pinot Noir"], region: "Bündner Herrschaft", year: "2021", glass: "glassRed", capsule: "#7a1226", shape: "burgundy" },
+  barolo:  { paper: "#1c1e26", ink: "#ecddb8", accent: "#c4a462", producer: "Cantina Colle Alto", name: ["Barolo", "Vigna Alta"], region: "Piemont", year: "2020", glass: "glassRed", capsule: "#1c1e26", shape: "bordeaux" },
+  fendant: { paper: "#fafaf7", ink: "#1e3430", accent: "#769660", producer: "Domaine des Roches", name: ["Fendant", "Les Terrasses"], region: "Wallis", year: "2025", glass: "glassClear", capsule: "#c9b98a", shape: "flute" },
+  grand:   { paper: "#6e1224", ink: "#faeedc", accent: "#d6b678", producer: "Château Belle Rive", name: ["Grand Vin"], region: "Bordeaux", year: "2016", glass: "glassRed", capsule: "#d6b678", shape: "bordeaux" },
+  riesling:{ paper: "#e8f0f4", ink: "#18344e", accent: "#4678a0", producer: "Weingut Moselblick", name: ["Riesling", "Schieferhang"], region: "Mosel", year: "2023", glass: "glassGreen", capsule: "#18344e", shape: "flute" }
+};
+
+// Umrisse in einem Feld 100 breit; Höhe je Form.
+const SHAPES = {
+  bordeaux: { h: 380, label: [190, 330], path: "M37 0 H63 V10 H62 V96 C62 116 100 118 100 142 V370 Q100 380 90 380 H10 Q0 380 0 370 V142 C0 118 38 116 38 96 V10 H37 Z", capsule: 70 },
+  burgundy: { h: 380, label: [205, 335], path: "M37 0 H63 V10 H61 V78 C61 128 100 150 100 196 V370 Q100 380 90 380 H10 Q0 380 0 370 V196 C0 150 39 128 39 78 V10 H37 Z", capsule: 66 },
+  flute:    { h: 420, label: [235, 365], path: "M39 0 H61 V10 H60 V90 C60 150 92 175 92 225 V410 Q92 420 82 420 H18 Q8 420 8 410 V225 C8 175 40 150 40 90 V10 H39 Z", capsule: 72 }
+};
+
+function bottle(parent, key, cx, bottomY, height) {
+  const L = LABELS[key], S = SHAPES[L.shape];
+  const s = height / S.h;
+  const g = el("g", { transform: `translate(${cx - 50 * s} ${bottomY - height}) scale(${s})`, filter: "url(#shadow)" }, parent);
+  el("path", { d: S.path, fill: `url(#${L.glass})` }, g);
+  // Kapsel
+  const clip = el("clipPath", { id: `clip-${key}` }, g);
+  el("path", { d: S.path }, clip);
+  el("rect", { x: 0, y: 0, width: 100, height: S.capsule, fill: L.capsule, "clip-path": `url(#clip-${key})` }, g);
+  el("rect", { x: 0, y: S.capsule - 4, width: 100, height: 4, fill: "rgba(0,0,0,0.35)", "clip-path": `url(#clip-${key})` }, g);
+  el("rect", { x: 38, y: 0, width: 4, height: S.capsule, fill: "rgba(255,255,255,0.25)" }, g);
+  // Etikett
+  const [ly0, ly1] = S.label;
+  const lx0 = L.shape === "flute" ? 13 : 5, lx1 = L.shape === "flute" ? 87 : 95;
+  const lw = lx1 - lx0, lh = ly1 - ly0, mid = (lx0 + lx1) / 2;
+  el("rect", { x: lx0, y: ly0, width: lw, height: lh, fill: L.paper }, g);
+  el("rect", { x: lx0 + 4, y: ly0 + 4, width: lw - 8, height: lh - 8, fill: "none", stroke: L.accent, "stroke-width": 1.3 }, g);
+  // Traube
+  [[-6, -2, 2, 6], [-4, 0, 4], [-2, 2], [0]].forEach((row, r) =>
+    row.forEach(dx => el("circle", { cx: mid + dx, cy: ly0 + 16 + r * 3.4, r: 1.9, fill: L.accent }, g)));
+  const text = (t, y, size, weight, color, spacing = 0, family = "New York, ui-serif, Georgia, serif") =>
+    el("text", { x: mid, y, "font-size": size, "font-weight": weight, fill: color, "text-anchor": "middle", "font-family": family, "letter-spacing": spacing }, g).textContent = t;
+  text(L.producer.toUpperCase(), ly0 + 38, 4, 600, L.accent, 0.6);
+  L.name.forEach((line, i) => text(line, ly0 + 54 + i * 12, L.name.join("").length > 16 ? 9.5 : 11, 700, L.ink));
+  el("rect", { x: mid - 12, y: ly0 + 58 + (L.name.length - 1) * 12 + 6, width: 24, height: 0.8, fill: L.accent }, g);
+  text(L.region, ly0 + 58 + (L.name.length - 1) * 12 + 18, 5, 400, L.ink);
+  text(L.year, ly1 - 12, 8, 700, L.accent);
+  // Glanz über dem Glas
+  el("rect", { x: 14, y: ly0 - 40, width: 5, height: lh + 70, rx: 2.5, fill: "rgba(255,255,255,0.10)" }, g);
+}
+
+function phone(box, file, x, y, h, tilt) {
+  const w = Math.round(h * 1320 / 2868);
+  const bezel = Math.round(h * 0.014), radius = Math.round(h * 0.06);
+  const dev = document.createElement("div");
+  dev.className = "device";
+  dev.style.left = (x - bezel) + "px";
+  dev.style.top = (y - bezel) + "px";
+  dev.style.width = (w + bezel * 2) + "px";
+  dev.style.height = (h + bezel * 2) + "px";
+  dev.style.borderRadius = (radius + bezel) + "px";
+  dev.style.transform = `rotate(${tilt}deg)`;
+  const img = document.createElement("img");
+  img.src = `../Rohbilder/${file}.png`;
+  img.style.left = img.style.top = bezel + "px";
+  img.style.width = w + "px"; img.style.height = h + "px";
+  img.style.borderRadius = radius + "px";
+  dev.appendChild(img);
+  const isl = document.createElement("div");
+  isl.className = "island";
+  const iw = w * 0.27, ih = h * 0.026;
+  isl.style.width = iw + "px"; isl.style.height = ih + "px";
+  isl.style.left = (bezel + (w - iw) / 2) + "px";
+  isl.style.top = (bezel + h * 0.012) + "px";
+  dev.appendChild(isl);
+  box.appendChild(dev);
+  return w;
+}
+
+// Regalbrett mit Flaschen und Telefon in der Mitte – das Motiv von Kopfzeile und Universal.
+// Gezeichnet in einem Feld (x, y, b, h), das in den Schutzbereich passt.
+function cellarScene(mid, box, fx, fy, fw, fh, wide) {
+  const u = fh;                              // Masseinheit: Höhe des Motivs
+  const floor = fy + fh;                     // Oberkante Brett
+  const cx = fx + fw / 2;
+  // warmes Licht hinter dem Motiv
+  el("ellipse", { cx, cy: fy + fh * 0.55, rx: fw * 0.75, ry: fh * 0.85, fill: "url(#glow)" }, mid);
+  // Brett, über die ganze Breite
+  el("rect", { x: -10, y: floor, width: W + 20, height: u * 0.07, fill: "url(#plank)" }, mid);
+  el("rect", { x: -10, y: floor, width: W + 20, height: u * 0.008, fill: "rgba(255,225,170,0.45)" }, mid);
+  el("rect", { x: -10, y: floor + u * 0.07, width: W + 20, height: u * 0.05, fill: "rgba(0,0,0,0.35)", filter: "url(#soft)" }, mid);
+  // Flaschen: links zwei, rechts zwei, dazu je eine kleinere aussen
+  const step = u * 0.3;
+  const ph = u * 0.98;                        // Telefonhöhe
+  const pw = ph * 1320 / 2868;
+  bottle(mid, "barolo",  cx - pw / 2 - step * 0.75, floor, u * 0.86);
+  bottle(mid, "fendant", cx - pw / 2 - step * 1.65, floor, u * 0.9);
+  if (wide) bottle(mid, "riesling", cx - pw / 2 - step * 2.5, floor, u * 0.78);
+  bottle(mid, "pinot",   cx + pw / 2 + step * 0.75, floor, u * 0.86);
+  bottle(mid, "grand",   cx + pw / 2 + step * 1.65, floor, u * 0.8);
+  phone(box, "iphone-1-keller", cx - pw / 2, floor - ph - u * 0.01, ph, 0);
+  return floor;
+}
+
+// ---------------------------------------------------------------------------
+// Aufbau je Format
+// ---------------------------------------------------------------------------
+const back = document.getElementById("back");
+const mid = document.getElementById("mid");
+const front = document.getElementById("front");
+for (const svg of [back, mid, front]) { svg.setAttribute("viewBox", `0 0 ${W} ${H}`); defs(svg); }
+const box = document.getElementById("devices");
+
+if (ART === "kopfzeile" || ART === "universal") {
+  // Motiv mittig im Schutzbereich. Breit (Kopfzeile) mit fünf Flaschen, Seitenverhältnis 2,5 : 1;
+  // im fast quadratischen Schutzbereich von Universal mit vier, 1,75 : 1.
+  const wide = SW / SH > 2;
+  const ratio = wide ? 2.5 : 1.75;
+  const fh = Math.min(SH * 0.98, SW / ratio);
+  const fw = fh * ratio;
+  const fx = SX + (SW - fw) / 2;
+  const fy = SY + (SH - fh) / 2 - fh * 0.02;
+  const floor = cellarScene(mid, box, fx, fy, fw, fh, wide);
+  vineyard(back, floor - fh * 0.42);
+  const unit = fh * 0.62;
+  const v = vine(front, Math.max(unit * 0.25, SY - unit * 0.35), unit);
+  vineEnds(v, Math.max(unit * 0.25, SY - unit * 0.35), unit);
+  corners(front, unit * 1.2);
+} else {
+  // Suchergebnis: Satz links, zwei Telefone rechts – beides im Schutzbereich.
+  const c = COPY[LANG] || COPY.de;
+  const copy = document.createElement("div");
+  copy.className = "copy";
+  copy.style.left = SX + "px";
+  copy.style.width = (SW * 0.56) + "px";
+  copy.innerHTML = `<h1 style="font-size:${SH * 0.118}px">${c.title}</h1><p style="font-size:${SH * 0.05}px">${c.text}</p>`;
+  stage.appendChild(copy);
+  copy.style.top = (SY + (SH - copy.offsetHeight) / 2) + "px";
+
+  const ph = SH * 0.96;
+  const pw = ph * 1320 / 2868;
+  const right = SX + SW;
+  // Hügel erst unter dem Satz, damit die Schrift auf dem Weinrot steht.
+  vineyard(back, SY + SH * 0.93);
+  el("ellipse", { cx: right - pw, cy: SY + SH * 0.5, rx: SW * 0.35, ry: SH * 0.6, fill: "url(#glow)" }, mid);
+  phone(box, "iphone-1-keller", right - pw * 1.78, SY + SH * 0.03, ph * 0.95, -4);
+  phone(box, "iphone-3-berater", right - pw - SW * 0.005, SY + SH * 0.01, ph, 4);
+  const unit = SH * 0.5;
+  const v = vine(front, unit * 0.32, unit);
+  vineEnds(v, unit * 0.32, unit);
+  corners(front, unit * 1.3);
+}
+
+if (params.get("raster") === "1") {
+  const s = document.createElement("div");
+  s.className = "safe";
+  Object.assign(s.style, { left: SX + "px", top: SY + "px", width: SW + "px", height: SH + "px" });
+  stage.appendChild(s);
+}
+
+Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })))
+  .then(() => document.fonts.ready)
+  .then(() => { document.title = "bereit"; });
+</script>
+</body>
+</html>

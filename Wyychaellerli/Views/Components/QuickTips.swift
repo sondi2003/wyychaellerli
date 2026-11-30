@@ -26,6 +26,12 @@ enum QuickTips {
             .displayFrequency(.immediate),
             .datastoreLocation(.applicationDefault)
         ])
+        #if DEBUG
+        // Bildschirmfotos für den App Store ohne Tipps.
+        if ProcessInfo.processInfo.environment["CELLAR_DEMO"] == "store" {
+            Tips.hideAllTipsForTesting()
+        }
+        #endif
     }
 }
 

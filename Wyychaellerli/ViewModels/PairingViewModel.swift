@@ -20,7 +20,12 @@ final class PairingViewModel {
         var id: NSManagedObjectID { wine.objectID }
     }
 
+    #if DEBUG
+    // Bildschirmfotos: Gericht vorgeben, weil sich im Simulator nicht jeder Text tippen lässt.
+    var dish = ProcessInfo.processInfo.environment["CELLAR_DEMO_DISH"] ?? ""
+    #else
     var dish = ""
+    #endif
     /// Wie viele Personen mittrinken; `nil`, solange nichts angegeben ist.
     var guests: Int?
     var isLoading = false
@@ -88,6 +93,17 @@ final class PairingViewModel {
             // Unterscheiden, ob nichts passt oder schlicht nichts erfasst ist.
             labelCheckOutcome = wines.contains { !$0.foodPairings.isEmpty } ? .noMatch : .nothingStored
         }
+
+        #if DEBUG
+        // Bildschirmfotos für den App Store: feste Antwort, weil der Simulator kein Apple Intelligence hat.
+        if ProcessInfo.processInfo.environment["CELLAR_DEMO"] == "store",
+           let demo = StoreDemo.pairing(for: wines) {
+            response = demo
+            resultSource = .local(.onDevice)
+            resultDish = dish
+            return
+        }
+        #endif
 
         guard PairingEngine.hasAnySource(settings: settings, local: local) else {
             error = .noProviderConfigured

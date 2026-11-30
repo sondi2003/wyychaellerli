@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Wyychällerli – App-Store-Bilder</title>
+<!--
+  Vorlage für die App-Store-Bilder. Ein Panorama über alle Bilder, damit Rebzweig und
+  Rebberg von Bild zu Bild weiterlaufen. Gerendert wird je Bild ein Ausschnitt:
+  mockup.html?geraet=iphone&bild=0 … 3 (siehe render.swift).
+-->
+<style>
+  :root {
+    --deep: #1f0309;
+    --wine: #5e0f22;
+    --rose: #8f2a40;
+    --gold: #e3c17f;
+    --gold-dark: #b8873f;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--deep); overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; overflow: hidden; }
+  #bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 45% at 30% 30%, rgba(143, 42, 64, 0.55), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(143, 42, 64, 0.45), transparent 70%),
+      linear-gradient(165deg, #2b050d 0%, #4a0b1b 45%, #6d1529 100%);
+  }
+  svg.layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .panel { position: absolute; top: 0; height: 100%; }
+  .headline {
+    position: absolute; left: 0; right: 0; text-align: center; color: #fff;
+    padding: 0 90px;
+  }
+  .headline h1 {
+    font-family: "New York", ui-serif, Georgia, serif;
+    font-weight: 700; letter-spacing: -1px; line-height: 1.04;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  }
+  .headline p {
+    font-family: -apple-system, "SF Pro Display", sans-serif;
+    color: rgba(255, 255, 255, 0.82); line-height: 1.3; margin-top: 0.55em;
+  }
+  .headline .mark {
+    display: inline-block; font-family: -apple-system, sans-serif; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.9em;
+  }
+  .device {
+    position: absolute; background: #0d0d0f;
+    box-shadow:
+      0 0 0 3px #3a3a3e inset,
+      0 60px 120px rgba(0, 0, 0, 0.55),
+      0 20px 40px rgba(0, 0, 0, 0.35);
+  }
+  .device img { position: absolute; display: block; }
+  .island { position: absolute; background: #000; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"></div>
+  <svg class="layer" id="back"></svg>
+  <div id="panels"></div>
+  <svg class="layer" id="front"></svg>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// Geräte und Texte
+// ---------------------------------------------------------------------------
+const DEVICES = {
+  // 6,9″ iPhone: 1320 × 2868 – daraus leitet Apple alle kleineren iPhones ab.
+  iphone: {
+    w: 1320, h: 2868, shot: [1320, 2868], prefix: "iphone",
+    screenW: 930, bezel: 30, radius: 128, island: [250, 74, 34],
+    headTop: 240, h1: 108, p: 46, mark: 30, deviceTop: 730
+  },
+  // 13″ iPad: 2064 × 2752.
+  ipad: {
+    w: 2064, h: 2752, shot: [2064, 2752], prefix: "ipad",
+    screenW: 1500, bezel: 44, radius: 60, island: null,
+    headTop: 200, h1: 116, p: 50, mark: 32, deviceTop: 640,
+    leafScale: 0.7, tiltScale: 0.5
+  },
+  // iPhone Duo, innerer Bildschirm quer: 2853 × 2007. Text links, Gerät rechts.
+  duo: {
+    w: 2853, h: 2007, shot: [2853, 2007], prefix: "duo",
+    screenW: 1560, bezel: 34, radius: 70, island: null,
+    side: { textW: 880, textLeft: 140, deviceRight: 110 },
+    headTop: 470, h1: 124, p: 52, mark: 34, vineY: 150, hillBase: 0.7,
+    leafScale: 0.5, tiltScale: 0.4
+  }
+};
+
+const SHOTS = [
+  { file: "1-keller",    mark: "Weinkeller",  title: "Dein Keller.<br>Immer dabei.",
+    text: "Flasche fotografieren – die App liest das Etikett und erfasst den Wein.", tilt: 0 },
+  { file: "2-detail",    mark: "Jeder Wein",  title: "Alles auf<br>einen Blick.",
+    text: "Etikett, Herkunft, Trinkreife und deine Bewertung.", tilt: -5 },
+  { file: "3-berater",   mark: "Wein-Berater", title: "Der passende Wein<br>zum Essen.",
+    text: "Apple Intelligence wählt aus deinem Keller – mit Serviertipp.", tilt: 5 },
+  { file: "4-statistik", mark: "Statistik",   title: "Dein Keller<br>in Zahlen.",
+    text: "Weinarten, Trinkreife und Länder auf einen Blick.", tilt: 0 }
+];
+
+const params = new URLSearchParams(location.search);
+const D = DEVICES[params.get("geraet") || "iphone"];
+const only = params.has("bild") ? Number(params.get("bild")) : null;
+const W = D.w, H = D.h, N = SHOTS.length, TOTAL = W * N;
+// Grösse der Blätter und Trauben: auf dem breiten iPad nicht im selben Verhältnis wachsen.
+const L = W * (D.leafScale || 1);
+
+const stage = document.getElementById("stage");
+stage.style.width = TOTAL + "px";
+stage.style.height = H + "px";
+// Für den Ausschnitt eines einzelnen Bildes wird das Panorama verschoben.
+if (only !== null) {
+  stage.style.left = (-only * W) + "px";
+  document.body.style.width = W + "px";
+  document.body.style.height = H + "px";
+}
+
+// ---------------------------------------------------------------------------
+// Zeichnen
+// ---------------------------------------------------------------------------
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent) {
+  const node = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+// Zufall mit festem Startwert: jedes Rendern gleich.
+let seed = 7;
+function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+function defs(svg) {
+  const d = el("defs", {}, svg);
+  const g = el("linearGradient", { id: "hill", x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+  el("stop", { offset: "0", "stop-color": "#f0d49b" }, g);
+  el("stop", { offset: "1", "stop-color": "#c48a45" }, g);
+  const g2 = el("linearGradient", { id: "hill2", x1: 0, y1: 0, x2: 0, y2: 1 }, d);
+  el("stop", { offset: "0", "stop-color": "#d9a964" }, g2);
+  el("stop", { offset: "1", "stop-color": "#9c6330" }, g2);
+  const berry = el("radialGradient", { id: "berry", cx: "35%", cy: "30%", r: "70%" }, d);
+  el("stop", { offset: "0", "stop-color": "#b04a72" }, berry);
+  el("stop", { offset: "0.45", "stop-color": "#5c1236" }, berry);
+  el("stop", { offset: "1", "stop-color": "#260517" }, berry);
+  const leaf = el("linearGradient", { id: "leaf", x1: 0, y1: 0, x2: 1, y2: 1 }, d);
+  el("stop", { offset: "0", "stop-color": "#8fae5a" }, leaf);
+  el("stop", { offset: "1", "stop-color": "#4c6b2b" }, leaf);
+  const leafDark = el("linearGradient", { id: "leafDark", x1: 0, y1: 0, x2: 1, y2: 1 }, d);
+  el("stop", { offset: "0", "stop-color": "#6d8a3f" }, leafDark);
+  el("stop", { offset: "1", "stop-color": "#34491d" }, leafDark);
+  const blur = el("filter", { id: "soft", x: "-20%", y: "-20%", width: "140%", height: "140%" }, d);
+  el("feGaussianBlur", { stdDeviation: 6 }, blur);
+  const shadow = el("filter", { id: "shadow", x: "-30%", y: "-30%", width: "160%", height: "160%" }, d);
+  el("feDropShadow", { dx: 0, dy: 18, stdDeviation: 18, "flood-color": "#000", "flood-opacity": 0.4 }, shadow);
+}
+
+// Rebblatt, fünflappig, in einem 200 × 200-Feld, Stiel unten in der Mitte.
+const LEAF = "M100 192 C92 168 70 156 46 160 C54 140 36 124 12 124 C32 108 26 84 14 62 " +
+  "C40 68 58 56 62 34 C78 50 92 40 100 8 C108 40 122 50 138 34 C142 56 160 68 186 62 " +
+  "C174 84 168 108 188 124 C164 124 146 140 154 160 C130 156 108 168 100 192 Z";
+const VEINS = "M100 190 L100 30 M100 150 L40 80 M100 150 L160 80 M100 168 L30 140 M100 168 L170 140";
+
+function leaf(parent, x, y, size, angle, dark) {
+  const g = el("g", { transform: `translate(${x} ${y}) rotate(${angle}) scale(${size / 200}) translate(-100 -192)` }, parent);
+  el("path", { d: LEAF, fill: dark ? "url(#leafDark)" : "url(#leaf)" }, g);
+  el("path", { d: VEINS, stroke: "rgba(255,255,255,0.28)", "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, g);
+  return g;
+}
+
+// Traube: Beeren in umgekehrtem Dreieck, oben breit.
+function cluster(parent, x, y, size) {
+  const g = el("g", { transform: `translate(${x} ${y})`, filter: "url(#shadow)" }, parent);
+  const r = size / 9;
+  el("path", { d: `M0 ${-r * 1.6} q ${r * 0.4} ${-r * 1.2} ${r * 1.4} ${-r * 2}`, stroke: "#5b4120", "stroke-width": r * 0.35, fill: "none", "stroke-linecap": "round" }, g);
+  const rows = [5, 6, 5, 5, 4, 3, 3, 2, 1];
+  rows.forEach((count, row) => {
+    for (let i = 0; i < count; i++) {
+      const bx = (i - (count - 1) / 2) * r * 1.75 + (rand() - 0.5) * r * 0.5;
+      const by = row * r * 1.5 + (rand() - 0.5) * r * 0.4;
+      el("circle", { cx: bx, cy: by, r: r * (0.92 + rand() * 0.16), fill: "url(#berry)" }, g);
+    }
+  });
+  return g;
+}
+
+// Rebzweig: eine Ranke über das ganze Panorama, mit Blättern und Trauben.
+function vine(svg) {
+  const g = el("g", {}, svg);
+  const y0 = D.vineY || D.headTop * 0.32;
+  let path = `M -100 ${y0}`;
+  const pts = [];
+  for (let x = -100; x <= TOTAL + 100; x += W / 4) {
+    const y = y0 + Math.sin(x / W * Math.PI * 1.6) * 34;
+    pts.push([x, y]);
+  }
+  for (let i = 1; i < pts.length; i++) {
+    const [px, py] = pts[i - 1], [x, y] = pts[i];
+    path += ` Q ${(px + x) / 2} ${py + (i % 2 ? 40 : -40)} ${x} ${y}`;
+  }
+  el("path", { d: path, stroke: "#5b4120", "stroke-width": 16, fill: "none", "stroke-linecap": "round", filter: "url(#shadow)" }, g);
+  // Ranken
+  for (let x = 140; x < TOTAL; x += W / 2.6) {
+    const y = y0 + Math.sin(x / W * Math.PI * 1.6) * 34;
+    el("path", { d: `M ${x} ${y} c 30 20 60 0 50 -30 c -8 -24 -38 -18 -30 4`, stroke: "#7a5a2c", "stroke-width": 5, fill: "none", "stroke-linecap": "round" }, g);
+  }
+  // Blätter entlang der Ranke, Trauben an den Bildgrenzen (dort steht kein Text)
+  for (let i = 0; i <= N; i++) {
+    const bx = i * W;
+    const y = y0 + Math.sin(bx / W * Math.PI * 1.6) * 34;
+    leaf(g, bx - L * 0.09, y + 20, L * 0.2, -150 + rand() * 20, true);
+    leaf(g, bx + L * 0.1, y + 10, L * 0.17, 160 - rand() * 30, false);
+    cluster(g, bx + (i % 2 ? 10 : -10), y + L * 0.08, L * 0.14);
+  }
+  // Kleine Blätter in der Bildmitte, flach über der Ranke, damit sie den Text nicht berühren.
+  for (let i = 0; i < N; i++) {
+    const bx = i * W + W * 0.5 + (i % 2 ? 260 : -280);
+    const y = y0 + Math.sin(bx / W * Math.PI * 1.6) * 34;
+    leaf(g, bx, y + 30, L * 0.09, (i % 2 ? 250 : 110), i % 2 === 0);
+  }
+}
+
+// Rebberg: zwei goldene Hügel mit Rebzeilen, quer durch das Panorama.
+function vineyard(svg) {
+  const g = el("g", {}, svg);
+  const base = H * (D.hillBase || 0.56);
+  function hill(offset, amp, fill, opacity, phase) {
+    let d = `M 0 ${H} L 0 ${base + offset}`;
+    for (let x = 0; x <= TOTAL; x += 40) {
+      const y = base + offset - Math.sin(x / TOTAL * Math.PI * 2.4 + phase) * amp - x / TOTAL * H * 0.12;
+      d += ` L ${x} ${y}`;
+    }
+    d += ` L ${TOTAL} ${H} Z`;
+    el("path", { d, fill, opacity }, g);
+    return x => base + offset - Math.sin(x / TOTAL * Math.PI * 2.4 + phase) * amp - x / TOTAL * H * 0.12;
+  }
+  const top1 = hill(0, H * 0.07, "url(#hill)", 0.95, 0.3);
+  // Rebzeilen: geschwungene Linien, die dem Hang folgen
+  for (let row = 1; row <= 14; row++) {
+    const spread = row * row * 3.2;
+    let d = "";
+    for (let x = 0; x <= TOTAL; x += 40) {
+      const y = top1(x) + 30 + spread;
+      d += (x === 0 ? "M" : "L") + ` ${x} ${y}`;
+    }
+    el("path", { d, stroke: "#7f5a2a", "stroke-width": 3 + row * 0.9, fill: "none", opacity: 0.45, "stroke-dasharray": `${6 + row * 2} ${10 + row * 1.5}` }, g);
+  }
+  const top2 = hill(H * 0.2, H * 0.05, "url(#hill2)", 0.97, 2.1);
+  for (let row = 1; row <= 10; row++) {
+    const spread = row * row * 4;
+    let d = "";
+    for (let x = 0; x <= TOTAL; x += 40) {
+      d += (x === 0 ? "M" : "L") + ` ${x} ${top2(x) + 24 + spread}`;
+    }
+    el("path", { d, stroke: "#5e3c17", "stroke-width": 4 + row, fill: "none", opacity: 0.4, "stroke-dasharray": `${8 + row * 3} ${12 + row * 2}` }, g);
+  }
+}
+
+// Vorne: grosse, leicht unscharfe Blätter an den Rändern für Tiefe.
+function foreground(svg) {
+  const g = el("g", { opacity: 0.95 }, svg);
+  for (let i = 0; i <= N; i++) {
+    const bx = i * W;
+    leaf(g, bx + (i % 2 ? 40 : -40), H + 90, L * 0.3, i % 2 ? 22 : -18, true);
+  }
+}
+
+function panels() {
+  const box = document.getElementById("panels");
+  SHOTS.forEach((s, i) => {
+    const p = document.createElement("div");
+    p.className = "panel";
+    p.style.left = (i * W) + "px";
+    p.style.width = W + "px";
+
+    const head = document.createElement("div");
+    head.className = "headline";
+    head.style.top = D.headTop + "px";
+    if (D.side) {
+      // Querformat: Text linksbündig in der linken Spalte.
+      head.style.right = "auto";
+      head.style.left = D.side.textLeft + "px";
+      head.style.width = D.side.textW + "px";
+      head.style.padding = "0";
+      head.style.textAlign = "left";
+    }
+    head.innerHTML = `<span class="mark" style="font-size:${D.mark}px">${s.mark}</span>` +
+      `<h1 style="font-size:${D.h1}px">${s.title}</h1>` +
+      `<p style="font-size:${D.p}px">${s.text}</p>`;
+    p.appendChild(head);
+
+    const sw = D.screenW, sh = Math.round(sw * D.shot[1] / D.shot[0]);
+    const dev = document.createElement("div");
+    dev.className = "device";
+    dev.style.width = (sw + D.bezel * 2) + "px";
+    dev.style.height = (sh + D.bezel * 2) + "px";
+    if (D.side) {
+      dev.style.left = (W - D.side.deviceRight - sw - D.bezel * 2) + "px";
+      dev.style.top = Math.round((H - sh) / 2 - D.bezel) + "px";
+    } else {
+      dev.style.left = ((W - sw) / 2 - D.bezel) + "px";
+      dev.style.top = D.deviceTop + "px";
+    }
+    dev.style.borderRadius = (D.radius + D.bezel) + "px";
+    dev.style.transform = `rotate(${s.tilt * (D.tiltScale || 1)}deg)`;
+    const img = document.createElement("img");
+    img.src = `../Rohbilder/${D.prefix}-${s.file}.png`;
+    img.style.left = img.style.top = D.bezel + "px";
+    img.style.width = sw + "px";
+    img.style.height = sh + "px";
+    img.style.borderRadius = D.radius + "px";
+    dev.appendChild(img);
+    if (D.island) {
+      const [iw, ih, it] = D.island;
+      const isl = document.createElement("div");
+      isl.className = "island";
+      isl.style.width = iw + "px"; isl.style.height = ih + "px";
+      isl.style.left = (D.bezel + (sw - iw) / 2) + "px";
+      isl.style.top = (D.bezel + it) + "px";
+      dev.appendChild(isl);
+    }
+    p.appendChild(dev);
+    box.appendChild(p);
+  });
+}
+
+const back = document.getElementById("back");
+const front = document.getElementById("front");
+for (const svg of [back, front]) {
+  svg.setAttribute("viewBox", `0 0 ${TOTAL} ${H}`);
+  defs(svg);
+}
+vineyard(back);
+vine(front);
+foreground(front);
+panels();
+
+// Fertig-Signal für das Render-Skript, sobald alle Bilder geladen sind.
+Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })))
+  .then(() => { document.title = "bereit"; });
+</script>
+</body>
+</html>

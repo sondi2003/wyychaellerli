@@ -1,0 +1,139 @@
+/* Wyychällerli – Support und Datenschutz. Ohne externe Schriften oder Skripte. */
+:root {
+  --accent: #99172f;
+  --accent-soft: #f6e4e8;
+  --bg: #f5f4f7;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --muted: #6b6b72;
+  --line: rgba(0, 0, 0, 0.08);
+  --hero-from: #2b050d;
+  --hero-to: #8f2a40;
+  --marker: #fff1c2;
+  --radius: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #f07885;
+    --accent-soft: rgba(240, 120, 133, 0.14);
+    --bg: #000000;
+    --card: #1c1c1e;
+    --text: #f2f2f7;
+    --muted: #a1a1a8;
+    --line: rgba(255, 255, 255, 0.1);
+    --marker: #5a4600;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+/* Kopf */
+.hero {
+  background: linear-gradient(160deg, var(--hero-from), var(--hero-to));
+  color: #fff;
+  padding: 56px 0 44px;
+}
+.hero .wrap { display: flex; align-items: center; gap: 20px; }
+.hero img {
+  width: 84px; height: 84px; border-radius: 19px; flex: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.hero h1 { margin: 0; font-size: 34px; line-height: 1.15; letter-spacing: -0.5px; }
+.hero p { margin: 6px 0 0; color: rgba(255, 255, 255, 0.82); font-size: 17px; }
+
+nav.tabs { display: flex; gap: 8px; margin-top: 24px; }
+nav.tabs a {
+  color: #fff; padding: 7px 16px; border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.35); font-size: 15px; font-weight: 600;
+}
+nav.tabs a[aria-current="page"] { background: #fff; color: var(--hero-from); border-color: #fff; }
+nav.tabs a:hover { text-decoration: none; }
+
+main { padding: 32px 0 48px; }
+
+h2 { font-size: 24px; margin: 40px 0 12px; letter-spacing: -0.3px; }
+h2:first-child { margin-top: 0; }
+h3 { font-size: 18px; margin: 24px 0 6px; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin: 12px 0;
+}
+.card p:first-child { margin-top: 0; }
+.card p:last-child { margin-bottom: 0; }
+
+.contact { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.contact .text { flex: 1 1 260px; }
+.button {
+  display: inline-block; background: var(--accent); color: #fff;
+  padding: 12px 22px; border-radius: 99px; font-weight: 600;
+}
+@media (prefers-color-scheme: dark) { .button { color: #2b050d; } }
+.button:hover { text-decoration: none; opacity: 0.9; }
+
+/* FAQ */
+details {
+  background: var(--card);
+  border-radius: 16px;
+  margin: 10px 0;
+  padding: 0 20px;
+}
+summary {
+  cursor: pointer; list-style: none; padding: 16px 28px 16px 0;
+  font-weight: 600; position: relative;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+"; position: absolute; right: 0; top: 13px;
+  font-size: 22px; font-weight: 400; color: var(--accent);
+}
+details[open] summary::after { content: "–"; }
+details .answer { padding: 0 0 16px; color: var(--text); }
+details .answer p { margin: 0 0 10px; }
+details .answer p:last-child { margin-bottom: 0; }
+
+.muted { color: var(--muted); }
+.small { font-size: 15px; }
+
+/* Datenschutz */
+.legal h2 { font-size: 21px; margin-top: 32px; }
+.legal ul { padding-left: 20px; margin: 8px 0; }
+.legal li { margin: 4px 0; }
+.summary-list { list-style: none; padding: 0; margin: 0; }
+.summary-list li { padding: 8px 0 8px 30px; position: relative; border-top: 1px solid var(--line); }
+.summary-list li:first-child { border-top: 0; }
+.summary-list li::before {
+  content: "✓"; position: absolute; left: 4px; top: 8px; color: var(--accent); font-weight: 700;
+}
+
+/* Noch auszufüllen – fällt auf, damit nichts vergessen geht. */
+.platzhalter { background: var(--marker); padding: 0 4px; border-radius: 4px; }
+
+footer { border-top: 1px solid var(--line); padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+
+@media (max-width: 520px) {
+  .hero { padding: 40px 0 32px; }
+  .hero h1 { font-size: 28px; }
+  .hero img { width: 64px; height: 64px; border-radius: 15px; }
+  .card { padding: 18px; }
+}
