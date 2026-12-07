@@ -66,7 +66,10 @@ struct ContentView: View {
     /// Plus-Menü im Keller: Foto aus der Mediathek oder ganz ohne Foto.
     @State private var isPickingPhoto = false
     @State private var pickedPhoto: PhotosPickerItem?
-    @State private var isAddingManually = false
+    /// „Ohne Foto erfassen“ – mit Strichcode und Treffer von Open Food Facts, wenn sie aus dem
+    /// Strichcode-Scan kommen. Als Wert (`sheet(item:)`): Eine Blatt-Closure mit `isPresented`
+    /// sah den eben gesetzten Code nicht und öffnete das Formular leer.
+    @State private var manualStart: ManualStart?
     /// Das Blatt „Wein hinzufügen“ und die darin gewählte Option. Gestartet wird erst, wenn
     /// das Blatt zu ist – zwei Blätter gleichzeitig zeigt SwiftUI nicht.
     @State private var isChoosingAdd = false
@@ -128,8 +131,9 @@ struct ContentView: View {
                     carriedBarcode = barcode
                     startScan()
                 case .manual(let barcode):
-                    carriedBarcode = barcode
-                    isAddingManually = true
+                    manualStart = ManualStart(barcode: barcode)
+                case .openFoodFacts(let product):
+                    manualStart = ManualStart(barcode: product.code, product: product)
                 }
             }) {
                 BarcodeAddView { barcodeOutcome = $0 }
@@ -137,8 +141,8 @@ struct ContentView: View {
             .sheet(item: $catalogStart) { start in
                 WineFormView(mode: .add, catalogEntry: start.entry, catalogImages: start.images, barcode: start.barcode)
             }
-            .sheet(isPresented: $isAddingManually, onDismiss: { carriedBarcode = "" }) {
-                WineFormView(mode: .add, barcode: carriedBarcode)
+            .sheet(item: $manualStart) { start in
+                WineFormView(mode: .add, barcode: start.barcode, openFoodFacts: start.product)
             }
             // Scan-Knopf: erst nur die Kamera, ohne Formular und Scan-Blatt darunter –
             // sonst stapeln sich drei Ebenen sichtbar übereinander. Danach das Scan-Blatt mit
@@ -272,7 +276,7 @@ struct ContentView: View {
         case .camera: startScan()
         case .barcode: isScanningBarcode = true
         case .photos: isPickingPhoto = true
-        case .manual: isAddingManually = true
+        case .manual: manualStart = ManualStart()
         }
     }
 
@@ -291,6 +295,13 @@ private struct CatalogStart: Identifiable {
     let entry: CatalogWine
     let images: CatalogStore.Images
     let barcode: String
+}
+
+/// „Ohne Foto erfassen“ als Wert für `.sheet(item:)`.
+private struct ManualStart: Identifiable {
+    let id = UUID()
+    var barcode = ""
+    var product: OpenFoodFacts.Product?
 }
 
 /// Ein Foto als Wert für `.sheet(item:)`.

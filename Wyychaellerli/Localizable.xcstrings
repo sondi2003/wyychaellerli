@@ -25579,6 +25579,762 @@
           }
         }
       }
+    },
+    "Bei Open Food Facts gefunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found on Open Food Facts"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvé sur Open Food Facts"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trovato su Open Food Facts"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronađeno na Open Food Facts"
+          }
+        }
+      }
+    },
+    "Suche bei Open Food Facts …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching Open Food Facts …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche sur Open Food Facts…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca su Open Food Facts …"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretraga na Open Food Facts …"
+          }
+        }
+      }
+    },
+    "Daten: Open Food Facts (ODbL)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data: Open Food Facts (ODbL)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données : Open Food Facts (ODbL)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati: Open Food Facts (ODbL)"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaci: Open Food Facts (ODbL)"
+          }
+        }
+      }
+    },
+    "Nicht im gemeinsamen Katalog. Den Jahrgang kennt Open Food Facts nicht – den liest das Etikett." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not in the shared catalog. Open Food Facts doesn’t know the vintage – the label provides it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absent du catalogue commun. Open Food Facts ne connaît pas le millésime : c’est l’étiquette qui le donne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è nel catalogo condiviso. Open Food Facts non conosce l’annata: la legge l’etichetta."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nije u zajedničkom katalogu. Open Food Facts ne zna berbu – nju čita etiketa."
+          }
+        }
+      }
+    },
+    "Mit diesen Angaben erfassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add with these details"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter avec ces informations"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi con questi dati"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unesi sa ovim podacima"
+          }
+        }
+      }
+    },
+    "Übernimmt Name und Produzent und füllt leere Felder. Den Jahrgang nie. Daten: Open Food Facts (ODbL)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takes the name and producer and fills empty fields. Never the vintage. Data: Open Food Facts (ODbL)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprend le nom et le producteur et remplit les champs vides. Jamais le millésime. Données : Open Food Facts (ODbL)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprende nome e produttore e compila i campi vuoti. Mai l’annata. Dati: Open Food Facts (ODbL)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preuzima naziv i proizvođača i popunjava prazna polja. Berbu nikad. Podaci: Open Food Facts (ODbL)."
+          }
+        }
+      }
+    },
+    "Angaben von Open Food Facts übernommen. Bitte kurz prüfen, vor allem den Jahrgang." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details taken from Open Food Facts. Please check them, especially the vintage."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informations reprises d’Open Food Facts. Vérifie-les rapidement, surtout le millésime."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati ripresi da Open Food Facts. Controllali, soprattutto l’annata."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaci preuzeti sa Open Food Facts. Proveri ih, naročito berbu."
+          }
+        }
+      }
+    },
+    "Strichcodes nachschlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look up barcodes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher les codes-barres"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca i codici a barre"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traži bar-kodove"
+          }
+        }
+      }
+    },
+    "Datenquelle und Lizenz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data source and license"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source des données et licence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonte dei dati e licenza"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izvor podataka i licenca"
+          }
+        }
+      }
+    },
+    "Kennt der gemeinsame Katalog einen Strichcode nicht, fragt die App die offene Produktdatenbank Open Food Facts. Gesendet wird nur die Nummer des Strichcodes." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the shared catalog doesn’t know a barcode, the app asks the open product database Open Food Facts. Only the barcode number is sent."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si le catalogue commun ne connaît pas un code-barres, l’app interroge la base de produits ouverte Open Food Facts. Seul le numéro du code-barres est envoyé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se il catalogo condiviso non conosce un codice a barre, l’app chiede alla banca dati aperta Open Food Facts. Viene inviato solo il numero del codice."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako zajednički katalog ne zna bar-kod, aplikacija pita otvorenu bazu proizvoda Open Food Facts. Šalje se samo broj bar-koda."
+          }
+        }
+      }
+    },
+    "Open Food Facts ist eine freie, gemeinschaftlich gepflegte Datenbank für Lebensmittel und Getränke. Getragen wird sie vom gemeinnützigen Verein Open Food Facts in Frankreich; erfasst werden die Daten von Freiwilligen auf der ganzen Welt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts is a free, collaboratively maintained database of food and drinks. It is run by the non-profit association Open Food Facts in France; the data is entered by volunteers around the world."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts est une base de données libre et collaborative d’aliments et de boissons. Elle est portée par l’association à but non lucratif Open Food Facts, en France ; les données sont saisies par des bénévoles du monde entier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts è una banca dati libera e collaborativa di alimenti e bevande. È gestita dall’associazione senza scopo di lucro Open Food Facts in Francia; i dati sono inseriti da volontari di tutto il mondo."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts je slobodna baza podataka o hrani i pićima koju zajednički održavaju korisnici. Vodi je neprofitno udruženje Open Food Facts u Francuskoj; podatke unose volonteri iz celog sveta."
+          }
+        }
+      }
+    },
+    "Die Quelle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The source"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fonte"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izvor"
+          }
+        }
+      }
+    },
+    "Gefragt wird nur, wenn der gemeinsame Katalog einen gescannten Strichcode nicht kennt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It is only asked when the shared catalog doesn’t know a scanned barcode."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle n’est interrogée que si le catalogue commun ne connaît pas un code-barres scanné."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viene interpellata solo se il catalogo condiviso non conosce un codice a barre scansionato."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pita se samo kada zajednički katalog ne zna skenirani bar-kod."
+          }
+        }
+      }
+    },
+    "Gesendet wird nur die Nummer des Strichcodes – kein Konto, kein Name, kein Standort, nichts aus deinem Keller." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the barcode number is sent – no account, no name, no location, nothing from your cellar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seul le numéro du code-barres est envoyé : ni compte, ni nom, ni position, rien de ta cave."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viene inviato solo il numero del codice a barre: nessun account, nessun nome, nessuna posizione, niente della tua cantina."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šalje se samo broj bar-koda – bez naloga, imena, lokacije i bilo čega iz tvog podruma."
+          }
+        }
+      }
+    },
+    "Die Angaben sind ein Vorschlag. Ins Formular kommen sie erst, wenn du sie übernimmst; den Jahrgang setzt die App nie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The details are a suggestion. They only go into the form when you take them; the app never sets the vintage."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces informations sont une suggestion. Elles n’entrent dans le formulaire que si tu les reprends ; l’app ne fixe jamais le millésime."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati sono un suggerimento. Entrano nel modulo solo se li riprendi; l’app non imposta mai l’annata."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaci su predlog. U formular ulaze tek kada ih preuzmeš; berbu aplikacija nikad ne postavlja."
+          }
+        }
+      }
+    },
+    "Was die App davon nutzt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the app uses"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que l’app en utilise"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa usa l’app"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šta aplikacija koristi"
+          }
+        }
+      }
+    },
+    "Volltext der ODbL" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full text of the ODbL"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte intégral de l’ODbL"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo completo della ODbL"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pun tekst ODbL"
+          }
+        }
+      }
+    },
+    "Lizenz der Datenbank" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Database license"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence de la base de données"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenza della banca dati"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenca baze podataka"
+          }
+        }
+      }
+    },
+    "Volltext der DbCL" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full text of the DbCL"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte intégral de la DbCL"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo completo della DbCL"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pun tekst DbCL"
+          }
+        }
+      }
+    },
+    "Nutzungsbedingungen von Open Food Facts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts terms of use"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d’utilisation d’Open Food Facts"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condizioni d’uso di Open Food Facts"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uslovi korišćenja Open Food Facts"
+          }
+        }
+      }
+    },
+    "Inhalte und Bedingungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contents and terms"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenus et conditions"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenuti e condizioni"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sadržaj i uslovi"
+          }
+        }
+      }
+    },
+    "Die Daten werden von Freiwilligen erfasst und können unvollständig oder falsch sein. Open Food Facts und diese App übernehmen keine Gewähr. Prüfe übernommene Angaben am Etikett." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The data is entered by volunteers and may be incomplete or wrong. Neither Open Food Facts nor this app gives any warranty. Check details you take against the label."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données sont saisies par des bénévoles et peuvent être incomplètes ou fausses. Ni Open Food Facts ni cette app n’offrent de garantie. Vérifie les informations reprises sur l’étiquette."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati sono inseriti da volontari e possono essere incompleti o errati. Né Open Food Facts né questa app danno garanzie. Controlla i dati ripresi sull’etichetta."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podatke unose volonteri i mogu biti nepotpuni ili pogrešni. Ni Open Food Facts ni ova aplikacija ne daju garanciju. Proveri preuzete podatke na etiketi."
+          }
+        }
+      }
+    },
+    "Ohne Gewähr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No warranty"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans garantie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senza garanzia"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez garancije"
+          }
+        }
+      }
+    },
+    "Zurück kommen Name, Marke, Weinart, Herkunftsland und Alkoholgehalt, sofern bekannt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It returns the name, brand, wine type, country of origin and alcohol content, if known."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En retour : nom, marque, type de vin, pays d’origine et teneur en alcool, s’ils sont connus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tornano nome, marca, tipo di vino, paese d’origine e gradazione alcolica, se noti."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraćaju se naziv, brend, vrsta vina, zemlja porekla i sadržaj alkohola, ako su poznati."
+          }
+        }
+      }
+    },
+    "Die Datenbank von Open Food Facts steht unter der Open Database License. Sie erlaubt, die Daten frei zu nutzen, auch kommerziell, wenn die Quelle genannt wird." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Open Food Facts database is licensed under the Open Database License. It allows the data to be used freely, including commercially, as long as the source is credited."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La base de données d’Open Food Facts est sous Open Database License. Elle permet d’utiliser librement les données, y compris à des fins commerciales, à condition de citer la source."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La banca dati di Open Food Facts è distribuita con la Open Database License. Permette di usare liberamente i dati, anche a scopo commerciale, se si cita la fonte."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baza podataka Open Food Facts je pod licencom Open Database License. Ona dozvoljava slobodno korišćenje podataka, i u komercijalne svrhe, uz navođenje izvora."
+          }
+        }
+      }
+    },
+    "Namensnennung: Die App nennt Open Food Facts als Quelle und weist auf die Lizenz hin – hier und an jedem Treffer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribution: the app credits Open Food Facts as the source and refers to the license – here and on every match."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribution : l’app cite Open Food Facts comme source et mentionne la licence, ici et à chaque résultat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribuzione: l’app cita Open Food Facts come fonte e indica la licenza, qui e a ogni risultato."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navođenje izvora: aplikacija navodi Open Food Facts kao izvor i upućuje na licencu – ovde i kod svakog pogotka."
+          }
+        }
+      }
+    },
+    "Die einzelnen Einträge stehen unter der Database Contents License (DbCL) 1.0." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Individual entries are licensed under the Database Contents License (DbCL) 1.0."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fiches individuelles sont sous Database Contents License (DbCL) 1.0."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le singole schede sono sotto Database Contents License (DbCL) 1.0."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pojedinačni unosi su pod licencom Database Contents License (DbCL) 1.0."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

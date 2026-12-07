@@ -5,7 +5,8 @@ import SwiftUI
 ///
 /// Ablauf: Live-Kamera (`BarcodeCameraView`) → Treffer im Katalog mit Jahrgangswahl →
 /// entweder **eine Flasche dazu** (der Wein liegt schon im Keller) oder ins Formular.
-/// Ohne Treffer geht es zum Etikett-Scan oder zum Formular, der Code kommt jeweils mit.
+/// Ohne Treffer fragt die App Open Food Facts (Code → Produkt). Danach geht es zum Etikett-Scan
+/// oder zum Formular, der Code kommt jeweils mit – mit einem Treffer auf Wunsch auch dessen Angaben.
 /// Ohne Kamera (Simulator, iPad ohne Rückkamera) und bei einem beschädigten Code tippt man
 /// die Ziffern ein.
 struct BarcodeAddView: View {
@@ -16,6 +17,8 @@ struct BarcodeAddView: View {
         case catalog(CatalogWine, CatalogStore.Images, barcode: String)
         case scanLabel(barcode: String)
         case manual(barcode: String)
+        /// „Mit diesen Angaben erfassen“: Formular mit dem Treffer von Open Food Facts.
+        case openFoodFacts(OpenFoodFacts.Product)
     }
 
     let onFinish: (Outcome) -> Void
@@ -42,6 +45,9 @@ struct BarcodeAddView: View {
     @State private var isLoadingImages = false
     @State private var addedWine: Wine?
     @State private var foundTrigger = 0
+    /// Ohne Katalogtreffer: läuft die Frage an Open Food Facts noch, und was kam zurück?
+    @State private var isAskingOpenFoodFacts = false
+    @State private var openFoodFactsProduct: OpenFoodFacts.Product?
     @FocusState private var isTypingFocused: Bool
 
     var body: some View {
@@ -283,7 +289,81 @@ struct BarcodeAddView: View {
 
     // MARK: Kein Treffer
 
+    @ViewBuilder
     private func notFound(_ code: String) -> some View {
+        if isAskingOpenFoodFacts {
+            ProgressView("Suche bei Open Food Facts …")
+                .frame(maxWidth: .infinity)
+                .padding(.top, 80)
+        } else if let product = openFoodFactsProduct {
+            openFoodFactsFound(product, code: code)
+        } else {
+            notFoundAnywhere(code)
+        }
+    }
+
+    /// Nicht im Katalog, aber bei Open Food Facts: zeigen, was dort steht. Das Etikett bleibt
+    /// der Hauptweg, weil nur es den Jahrgang kennt.
+    private func openFoodFactsFound(_ product: OpenFoodFacts.Product, code: String) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(verbatim: tr("Bei Open Food Facts gefunden") + " · " + code)
+                .font(.footnote.monospacedDigit())
+                .foregroundStyle(.secondary)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text(verbatim: product.name).font(.headline)
+                if !product.brand.isEmpty {
+                    Text(verbatim: product.brand).font(.subheadline).foregroundStyle(.secondary)
+                }
+                let facts = [WineType(rawValue: product.typeRaw)?.displayName ?? "", product.country,
+                             product.alcoholPercent > 0
+                                ? product.alcoholPercent.formatted(.number.precision(.fractionLength(0...1))) + " % vol" : ""]
+                    .filter { !$0.isEmpty }
+                if !facts.isEmpty {
+                    FlowLayout(spacing: 6) {
+                        ForEach(facts, id: \.self) { fact in
+                            Text(verbatim: fact)
+                                .font(.caption.weight(.medium))
+                                .padding(.horizontal, 9)
+                                .padding(.vertical, 4)
+                                .background(Color(.tertiarySystemFill), in: Capsule())
+                        }
+                    }
+                }
+                Text("Daten: Open Food Facts (ODbL)")
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
+                    .padding(.top, 2)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(.secondarySystemGroupedBackground),
+                        in: RoundedRectangle(cornerRadius: Brand.Radius.large, style: .continuous))
+            .accessibilityElement(children: .combine)
+
+            Text("Nicht im gemeinsamen Katalog. Den Jahrgang kennt Open Food Facts nicht – den liest das Etikett.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+
+            VStack(spacing: 10) {
+                Button {
+                    finish(.scanLabel(barcode: code))
+                } label: {
+                    Label("Etikett fotografieren", systemImage: "camera")
+                }
+                .buttonStyle(.brand(.filled, large: true))
+                Button("Mit diesen Angaben erfassen") { finish(.openFoodFacts(product)) }
+                    .buttonStyle(.brandOutline)
+                Button("Anderen Strichcode scannen", action: restart)
+                    .font(.subheadline)
+                    .padding(.top, 4)
+            }
+            .padding(.top, 4)
+        }
+        .padding()
+    }
+
+    private func notFoundAnywhere(_ code: String) -> some View {
         EmptyState(title: "Noch nicht im Katalog", symbol: "barcode",
                    message: "Erfasse den Wein mit einem Foto vom Etikett. Der Strichcode wird mitgespeichert, damit ihn der Nächste findet.",
                    fillsScreen: false) {
@@ -339,7 +419,14 @@ struct BarcodeAddView: View {
             let found = await catalog.entries(forBarcode: code)
             entries = found
             select(BarcodeScan.preferredEntry(found, barcode: code, cellar: Array(cellar)))
+            let asksOpenFoodFacts = found.isEmpty && cellarMatches(code: code).isEmpty && OpenFoodFacts.isEnabled
+            isAskingOpenFoodFacts = asksOpenFoodFacts
             phase = .result(code)
+            guard asksOpenFoodFacts else { return }
+            let product = await OpenFoodFactsClient.shared.product(for: code)
+            guard phase == .result(code) else { return }
+            openFoodFactsProduct = product
+            isAskingOpenFoodFacts = false
         }
     }
 
@@ -367,6 +454,8 @@ struct BarcodeAddView: View {
         selected = nil
         thumbnail = nil
         addedWine = nil
+        openFoodFactsProduct = nil
+        isAskingOpenFoodFacts = false
         typed = ""
         phase = BarcodeCameraView.isAvailable ? .scanning : .typing
     }

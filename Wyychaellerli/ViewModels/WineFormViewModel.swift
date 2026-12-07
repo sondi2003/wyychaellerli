@@ -373,6 +373,8 @@ final class WineFormViewModel {
             return
         }
         guard entry.id != declinedCatalogID, entry.id != catalogMatch?.id else { return }
+        // Der eigene Katalog geht vor; ein Angebot von Open Food Facts weicht ihm.
+        openFoodFactsCandidate = nil
         let code = validBarcode
         if !code.isEmpty, entry.gtins.contains(code), vintage == 0 || entry.vintage == vintage {
             catalogCandidate = nil
@@ -418,6 +420,54 @@ final class WineFormViewModel {
         } else {
             ownImageData = labelImageData
             labelImageData = catalogImageData
+        }
+    }
+
+    // MARK: Open Food Facts
+
+    /// Ein Treffer von Open Food Facts, der auf die Antwort des Nutzers wartet. Gefragt wird
+    /// nur, wenn der eigene Katalog den Strichcode nicht kennt.
+    var openFoodFactsCandidate: OpenFoodFacts.Product?
+    /// Übernommen – für den Hinweis mit der Quellenangabe (ODbL).
+    private(set) var openFoodFactsAdopted: OpenFoodFacts.Product?
+    /// „Nicht übernehmen“: Dieser Code wird nicht noch einmal angeboten.
+    private(set) var declinedOpenFoodFactsCode: String?
+
+    func offerOpenFoodFacts(_ product: OpenFoodFacts.Product?) {
+        guard let product, catalogMatch == nil, catalogCandidate == nil,
+              product.code != declinedOpenFoodFactsCode,
+              product.code != openFoodFactsAdopted?.code else {
+            if product == nil { openFoodFactsCandidate = nil }
+            return
+        }
+        openFoodFactsCandidate = product
+    }
+
+    func confirmOpenFoodFacts() {
+        guard let product = openFoodFactsCandidate else { return }
+        adoptOpenFoodFacts(product)
+    }
+
+    func declineOpenFoodFacts() {
+        declinedOpenFoodFactsCode = openFoodFactsCandidate?.code
+        openFoodFactsCandidate = nil
+    }
+
+    /// Name und Produzent kommen von Open Food Facts (sie sind dort meist sauberer als die
+    /// Etikettlesung); Land und Alkohol füllen nur leere Felder. Die Weinart gilt, wenn sie
+    /// sonst nur geraten wäre. **Den Jahrgang nie** – der Code gilt für viele Jahrgänge.
+    func adoptOpenFoodFacts(_ product: OpenFoodFacts.Product) {
+        openFoodFactsCandidate = nil
+        openFoodFactsAdopted = product
+        if !product.name.isEmpty { name = product.name }
+        if !product.brand.isEmpty { producer = product.brand }
+        if country.trimmingCharacters(in: .whitespaces).isEmpty, !product.country.isEmpty {
+            country = product.country
+        }
+        if alcoholPercent == 0, product.alcoholPercent > 0 { alcoholPercent = product.alcoholPercent }
+        if let wineType = WineType(rawValue: product.typeRaw), lastScanSource == nil || typeNeedsReview {
+            type = wineType
+            typeNeedsReview = false
         }
     }
 

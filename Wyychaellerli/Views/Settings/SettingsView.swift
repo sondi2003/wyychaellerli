@@ -76,6 +76,8 @@ struct SettingsView: View {
 
                 CatalogSettingsSection()
 
+                OpenFoodFactsSection()
+
                 Section {
                     localRow(.onDevice, hint: tr("Ab iPhone 15 Pro, Apple Intelligence eingeschaltet"))
                     localRow(.privateCloud, hint: tr("Ohne Key"))

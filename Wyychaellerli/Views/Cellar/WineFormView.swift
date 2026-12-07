@@ -43,11 +43,14 @@ struct WineFormView: View {
     /// - Parameter catalogImages: dessen schon geladene Fotos (Vorder- und Rückseite).
     /// - Parameter barcode: ein Code aus dem Strichcode-Scan. Gilt nur, wo der Etikett-Scan
     ///   keinen eigenen gelesen hat.
+    /// - Parameter openFoodFacts: „Mit diesen Angaben erfassen“ aus dem Strichcode-Scan.
     init(mode: WineFormViewModel.Mode, startWithScanner: Bool = false, scanResult: LabelScanResult? = nil,
-         catalogEntry: CatalogWine? = nil, catalogImages: CatalogStore.Images = .init(), barcode: String = "") {
+         catalogEntry: CatalogWine? = nil, catalogImages: CatalogStore.Images = .init(), barcode: String = "",
+         openFoodFacts: OpenFoodFacts.Product? = nil) {
         let model = WineFormViewModel(mode: mode)
         if let scanResult { model.apply(scanResult) }
         if !barcode.isEmpty, model.validBarcode.isEmpty { model.barcode = barcode }
+        if let openFoodFacts { model.adoptOpenFoodFacts(openFoodFacts) }
         if let catalogEntry {
             // Wie eine Wahl aus den Vorschlägen: Der Eintrag gilt, beim Sichern zählt er als bestätigt.
             model.selectSuggestion(catalogEntry)
@@ -74,6 +77,11 @@ struct WineFormView: View {
                 }
                 if let candidate = viewModel.catalogCandidate {
                     candidateSection(candidate)
+                }
+                if let product = viewModel.openFoodFactsCandidate {
+                    openFoodFactsSection(product)
+                } else if viewModel.openFoodFactsAdopted != nil {
+                    openFoodFactsNote
                 }
                 if viewModel.offersCatalogEntry {
                     catalogUpdateSection
@@ -543,6 +551,13 @@ struct WineFormView: View {
         guard !Task.isCancelled else { return }
         viewModel.offerCatalogEntry(entry)
         if let entry, viewModel.catalogMatch?.id == entry.id { await loadCatalogImage(for: entry) }
+        // Kennt der eigene Katalog den Code nicht, fragt die App Open Food Facts (Code → Produkt,
+        // exakt). Die Antwort ist zwischengespeichert, die Scan-Ansicht hat oft schon gefragt.
+        let code = viewModel.validBarcode
+        guard entry == nil, viewModel.catalogMatch == nil, !code.isEmpty else { return }
+        let product = await OpenFoodFactsClient.shared.product(for: code)
+        guard !Task.isCancelled, code == viewModel.validBarcode else { return }
+        viewModel.offerOpenFoodFacts(product)
     }
 
     /// Holt das eine Katalogfoto des bestätigten Weins – nur im Speicher. Dauerhaft liegt es
@@ -662,6 +677,47 @@ struct WineFormView: View {
             Text("Im gemeinsamen Katalog gefunden")
         } footer: {
             Text("Bei „Das ist mein Wein“ werden fehlende Angaben ergänzt. Deine eigenen bleiben.")
+        }
+    }
+
+    /// Der Treffer von Open Food Facts, gleich aufgebaut wie der des eigenen Katalogs.
+    @ViewBuilder
+    private func openFoodFactsSection(_ product: OpenFoodFacts.Product) -> some View {
+        Section {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(verbatim: product.name)
+                    .font(.body.weight(.semibold))
+                let detail = OpenFoodFacts.summary(product)
+                if !detail.isEmpty {
+                    Text(verbatim: detail).foregroundStyle(.secondary)
+                }
+            }
+            HStack(spacing: 12) {
+                Button("Übernehmen") { viewModel.confirmOpenFoodFacts() }
+                    .buttonStyle(.brandFilled)
+                Button("Nicht übernehmen") { viewModel.declineOpenFoodFacts() }
+                    .buttonStyle(.brandOutline)
+            }
+        } header: {
+            Text("Bei Open Food Facts gefunden")
+        } footer: {
+            Text("Übernimmt Name und Produzent und füllt leere Felder. Den Jahrgang nie. Daten: Open Food Facts (ODbL).")
+        }
+    }
+
+    /// Nach der Übernahme: woher die Angaben stammen (Quellenangabe der ODbL).
+    private var openFoodFactsNote: some View {
+        Section {
+            Label {
+                Text("Angaben von Open Food Facts übernommen. Bitte kurz prüfen, vor allem den Jahrgang.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            } icon: {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(Brand.success)
+            }
+        } footer: {
+            Text("Daten: Open Food Facts (ODbL)")
         }
     }
 

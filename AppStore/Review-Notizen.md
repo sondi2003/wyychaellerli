@@ -37,6 +37,7 @@ No sample files are required.
 - Apple Foundation Models: on-device model first, then Apple Private Cloud Compute.
 - Optional: OpenAI, Google Gemini or Anthropic, only if the user enters their own API key in Settings. No keys are bundled with the app; without a key the app works fully with Apple's models or a rule-based fallback.
 - Apple MapKit: map of the wine's region on the detail page.
+- Open Food Facts (open database, ODbL): if the catalog doesn't know a scanned barcode, only the barcode number is sent to its public API to suggest a product name. Can be switched off in Settings; source and license are shown there.
 - Siri / App Intents: ask the advisor by voice.
 No analytics, no advertising, no tracking, no payment processors, no third-party login.
 
