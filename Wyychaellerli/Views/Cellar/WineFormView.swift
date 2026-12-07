@@ -40,15 +40,19 @@ struct WineFormView: View {
     /// - Parameter startWithScanner: öffnet sofort den Etikett-Scanner (Plus-Menü „Etikett scannen“).
     /// - Parameter scanResult: ein Scan, der schon vor dem Formular stattfand.
     /// - Parameter catalogEntry: ein Wein aus dem Katalog, als gewählt übernommen (Statistik).
-    /// - Parameter catalogImageData: dessen schon geladenes Foto.
+    /// - Parameter catalogImages: dessen schon geladene Fotos (Vorder- und Rückseite).
+    /// - Parameter barcode: ein Code aus dem Strichcode-Scan. Gilt nur, wo der Etikett-Scan
+    ///   keinen eigenen gelesen hat.
     init(mode: WineFormViewModel.Mode, startWithScanner: Bool = false, scanResult: LabelScanResult? = nil,
-         catalogEntry: CatalogWine? = nil, catalogImageData: Data? = nil) {
+         catalogEntry: CatalogWine? = nil, catalogImages: CatalogStore.Images = .init(), barcode: String = "") {
         let model = WineFormViewModel(mode: mode)
         if let scanResult { model.apply(scanResult) }
+        if !barcode.isEmpty, model.validBarcode.isEmpty { model.barcode = barcode }
         if let catalogEntry {
             // Wie eine Wahl aus den Vorschlägen: Der Eintrag gilt, beim Sichern zählt er als bestätigt.
             model.selectSuggestion(catalogEntry)
-            model.catalogImageData = catalogImageData
+            model.catalogImageData = catalogImages.front
+            model.catalogBackImageData = catalogImages.back
             model.adoptCatalogImageIfFree()
         }
         startsFromCatalog = catalogEntry != nil
@@ -456,8 +460,10 @@ struct WineFormView: View {
         guard !Task.isCancelled, let entry else { return }
         viewModel.editCatalogEntry = entry
         guard viewModel.catalogEntryIsNew else { return }
-        guard let whole = await catalog.catalogImage(entry.id) else { return }
-        viewModel.editCatalogImage = CatalogPhotoFade.faded(from: whole) ?? whole
+        let images = await catalog.catalogImages(entry.id)
+        guard !Task.isCancelled else { return }
+        viewModel.editCatalogImage = images.front
+        viewModel.editCatalogBackImage = images.back
     }
 
     /// Der Hinweis „Im Katalog gibt es Angaben“ mit Gegenüberstellung. Übernommen wird nur ins
@@ -500,6 +506,19 @@ struct WineFormView: View {
                         .fixedSize()
                 }
             }
+            if viewModel.offersCatalogBackPhoto, let data = viewModel.editCatalogBackImage, let image = UIImage(data: data) {
+                HStack(spacing: 12) {
+                    AdaptiveLabelImage(image: image, width: 56, height: 70, showsSignature: true)
+                        .labelLens(data, title: tr("Rückseite aus dem Katalog"), compact: true)
+                    Text("Rückseite aus dem Katalog")
+                        .font(.subheadline.weight(.medium))
+                        .layoutPriority(1)
+                    Spacer()
+                    Button("Verwenden") { viewModel.takeCatalogBackPhoto() }
+                        .buttonStyle(.brandOutline)
+                        .fixedSize()
+                }
+            }
             if rows.count > 1 {
                 Button("Alle übernehmen") { viewModel.takeCatalogFields(fillOnly: false) }
             }
@@ -528,14 +547,14 @@ struct WineFormView: View {
 
     /// Holt das eine Katalogfoto des bestätigten Weins – nur im Speicher. Dauerhaft liegt es
     /// erst am Wein, wenn der Nutzer es verwendet und den Wein sichert.
+    /// Mit dem Foto kommt die Rückseite, wenn der Eintrag eine hat (Händler-Import).
     private func loadCatalogImage(for entry: CatalogWine) async {
-        let whole = await catalog.catalogImage(entry.id)
         // Das Katalogfoto trägt unten ein Wasserzeichen der Quelle; ein Verlauf blendet die
-        // Flasche dort aus. Kein Flaschenfoto, bleibt das Original.
-        let data: Data?
-        if let whole { data = CatalogPhotoFade.faded(from: whole) ?? whole } else { data = nil }
+        // Flasche dort aus (`CatalogCenter.catalogImages`).
+        let images = await catalog.catalogImages(entry.id)
         guard viewModel.catalogMatch?.id == entry.id else { return }
-        viewModel.catalogImageData = data
+        viewModel.catalogImageData = images.front
+        viewModel.catalogBackImageData = images.back
         viewModel.adoptCatalogImageIfFree()
     }
 

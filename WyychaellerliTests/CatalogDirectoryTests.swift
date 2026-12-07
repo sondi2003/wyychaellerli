@@ -213,6 +213,73 @@ struct CatalogImageAdoptionTests {
         model.toggleCatalogImage()
         #expect(model.labelImageData == catalogPhoto)
     }
+
+    private let catalogBack = Data([4, 5, 6])
+    private let ownBack = Data([8, 8])
+
+    @MainActor
+    @Test("Die Rückseite des Katalogs füllt eine leere Rückseite")
+    func adoptsBackWhenFree() {
+        let model = WineFormViewModel(mode: .add)
+        model.catalogImageData = catalogPhoto
+        model.catalogBackImageData = catalogBack
+        model.adoptCatalogImageIfFree()
+        #expect(model.labelImageData == catalogPhoto)
+        #expect(model.backLabelImageData == catalogBack)
+    }
+
+    @MainActor
+    @Test("Eine eigene Rückseite bleibt, auch wenn die Vorderseite aus dem Katalog kommt")
+    func keepsOwnBack() {
+        let model = WineFormViewModel(mode: .add)
+        model.backLabelImageData = ownBack
+        model.catalogImageData = catalogPhoto
+        model.catalogBackImageData = catalogBack
+        model.adoptCatalogImageIfFree()
+        #expect(model.labelImageData == catalogPhoto)
+        #expect(model.backLabelImageData == ownBack)
+    }
+
+    @MainActor
+    @Test("Eine eigene Vorderseite hält die Rückseite des Katalogs nicht auf")
+    func backWithOwnFront() {
+        let model = WineFormViewModel(mode: .add)
+        model.labelImageData = ownPhoto
+        model.catalogImageData = catalogPhoto
+        model.catalogBackImageData = catalogBack
+        model.adoptCatalogImageIfFree()
+        #expect(model.labelImageData == ownPhoto)
+        #expect(model.backLabelImageData == catalogBack)
+    }
+
+    @MainActor
+    @Test("Gilt die Wahl nicht mehr, geht die Rückseite des Katalogs mit, eine eigene bleibt")
+    func releaseDropsCatalogBack() async throws {
+        let entry = CatalogWine(id: "k", name: "Dôle du Valais AOC", producer: "", vintage: 0, grape: "",
+                                region: "", country: "", typeRaw: "red", alcoholPercent: 0, source: "haendler")
+        let model = WineFormViewModel(mode: .add)
+        model.selectSuggestion(entry)
+        model.catalogBackImageData = catalogBack
+        model.adoptCatalogImageIfFree()
+        #expect(model.backLabelImageData == catalogBack)
+        try await Task.sleep(for: .seconds(WineFormViewModel.suggestionGrace + 0.2))
+        model.name = "Fendant du Valais AOC"
+        model.releaseSuggestionIfNameChanged()
+        #expect(model.backLabelImageData == nil)
+        #expect(model.catalogBackImageData == nil)
+    }
+
+    @MainActor
+    @Test("Beim Bearbeiten: Rückseite des Katalogs wird angeboten und lässt sich übernehmen")
+    func editOffersBack() {
+        let model = WineFormViewModel(mode: .add)
+        #expect(!model.offersCatalogBackPhoto)
+        model.editCatalogBackImage = catalogBack
+        #expect(model.offersCatalogBackPhoto)
+        model.takeCatalogBackPhoto()
+        #expect(model.backLabelImageData == catalogBack)
+        #expect(!model.offersCatalogBackPhoto)
+    }
 }
 
 @Suite("Katalogwahl und Autokorrektur")

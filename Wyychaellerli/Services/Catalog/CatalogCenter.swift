@@ -203,6 +203,20 @@ final class CatalogCenter {
         await lookup(name: wine.name, producer: wine.producer, vintage: Int(wine.vintage), barcode: wine.barcode)
     }
 
+    /// Alle Katalogweine mit diesem Strichcode (Strichcode-Scan). Zuerst aus der Liste auf dem
+    /// Gerät – sofort und ohne Netz –, nur ohne Treffer dort aus CloudKit: Die Liste kann ein
+    /// paar Stunden alt sein. Ein Fehler zählt wie kein Treffer.
+    func entries(forBarcode barcode: String) async -> [CatalogWine] {
+        let local = CatalogMatcher.entries(withBarcode: barcode, in: directory.entries)
+        guard local.isEmpty else { return local }
+        do {
+            return CatalogMatcher.entries(withBarcode: barcode, in: try await store.wines(withBarcode: barcode))
+        } catch {
+            Self.logger.info("Strichcode-Abfrage fehlgeschlagen: \(error.localizedDescription, privacy: .public)")
+            return []
+        }
+    }
+
     /// Ergebnis des Abgleichs über den ganzen Keller.
     struct CellarCheck {
         var missing: [Wine] = []
@@ -371,6 +385,21 @@ final class CatalogCenter {
         }
         #endif
         return try? await store.wineImage(id)
+    }
+
+    /// Vorder- und Rückseite, beide schon mit Verlauf (`CatalogPhotoFade`), so wie das Formular
+    /// sie übernimmt. Die Rückseite gibt es nur bei Einträgen aus dem Händler-Import.
+    func catalogImages(_ id: String) async -> CatalogStore.Images {
+        #if DEBUG
+        if let path = ProcessInfo.processInfo.environment["CATALOG_DEMO_IMAGE"] {
+            let demo = try? Data(contentsOf: URL(fileURLWithPath: path))
+            let back = ProcessInfo.processInfo.environment["CATALOG_DEMO_BACK_IMAGE"]
+                .flatMap { try? Data(contentsOf: URL(fileURLWithPath: $0)) }
+            return CatalogPhotoFade.faded(CatalogStore.Images(front: demo, back: back))
+        }
+        #endif
+        let whole = (try? await store.wineImages(id)) ?? CatalogStore.Images()
+        return CatalogPhotoFade.faded(whole)
     }
 
     func saveCatalogWine(_ entry: CatalogWine, previousID: String, image: CatalogStore.ImageChange) async throws -> CatalogWine {

@@ -11,24 +11,13 @@ enum AppTab: Hashable {
     case advisor
     case rack
     case ratings
-    /// Der abgesetzte Scan-Knopf der Leiste. Wird nie gewählt: Der Tipp öffnet die Kamera.
+    /// Der abgesetzte Knopf der Leiste (Weinflasche mit Plus). Wird nie gewählt: Der Tipp
+    /// öffnet das Blatt „Wein hinzufügen“.
     case scan
 }
 
-/// Die Wege zum neuen Wein: Kamera (Scan-Knopf der Leiste), Mediathek, ohne Foto.
-enum AddWineOption { case camera, photos, manual }
-
-/// Startet einen der Wege zum neuen Wein – vom Plus-Menü im Keller aus.
-private struct AddWineKey: EnvironmentKey {
-    static let defaultValue: @MainActor (AddWineOption) -> Void = { _ in }
-}
-
-extension EnvironmentValues {
-    var addWine: @MainActor (AddWineOption) -> Void {
-        get { self[AddWineKey.self] }
-        set { self[AddWineKey.self] = newValue }
-    }
-}
+/// Die Wege zum neuen Wein, alle im Blatt hinter dem Knopf der Leiste (`AddWineSheet`).
+enum AddWineOption { case camera, barcode, photos, manual }
 
 /// Öffnet die Einstellungen als Blatt – von jedem Reiter aus, ohne den Reiter zu wechseln.
 private struct OpenSettingsKey: EnvironmentKey {
@@ -78,6 +67,16 @@ struct ContentView: View {
     @State private var isPickingPhoto = false
     @State private var pickedPhoto: PhotosPickerItem?
     @State private var isAddingManually = false
+    /// Das Blatt „Wein hinzufügen“ und die darin gewählte Option. Gestartet wird erst, wenn
+    /// das Blatt zu ist – zwei Blätter gleichzeitig zeigt SwiftUI nicht.
+    @State private var isChoosingAdd = false
+    @State private var chosenOption: AddWineOption?
+    /// Strichcode-Scan und wohin es danach geht.
+    @State private var isScanningBarcode = false
+    @State private var barcodeOutcome: BarcodeAddView.Outcome?
+    @State private var catalogStart: CatalogStart?
+    /// Ein Code ohne Katalogtreffer reist mit in den Etikett-Scan oder ins leere Formular.
+    @State private var carriedBarcode = ""
     @State private var isShowingSettings = false
     private let notificationRouter = NotificationRouter.shared
     /// Ein empfohlener Wein, den jemand als Datei geschickt hat.
@@ -94,7 +93,6 @@ struct ContentView: View {
         ZStack {
             tabs
             .environment(\.openSettings) { isShowingSettings = true }
-            .environment(\.addWine) { add($0) }
             .sheet(isPresented: $isShowingSettings) {
                 SettingsView(isSheet: true)
             }
@@ -110,8 +108,37 @@ struct ContentView: View {
                     pickedPhoto = nil
                 }
             }
-            .sheet(isPresented: $isAddingManually) {
-                WineFormView(mode: .add)
+            .sheet(isPresented: $isChoosingAdd, onDismiss: {
+                if let option = chosenOption {
+                    chosenOption = nil
+                    add(option)
+                }
+            }) {
+                AddWineSheet { chosenOption = $0 }
+                    .presentationDetents([.height(290), .large])
+                    .presentationDragIndicator(.visible)
+            }
+            .fullScreenCover(isPresented: $isScanningBarcode, onDismiss: {
+                guard let outcome = barcodeOutcome else { return }
+                barcodeOutcome = nil
+                switch outcome {
+                case let .catalog(entry, images, barcode):
+                    catalogStart = CatalogStart(entry: entry, images: images, barcode: barcode)
+                case .scanLabel(let barcode):
+                    carriedBarcode = barcode
+                    startScan()
+                case .manual(let barcode):
+                    carriedBarcode = barcode
+                    isAddingManually = true
+                }
+            }) {
+                BarcodeAddView { barcodeOutcome = $0 }
+            }
+            .sheet(item: $catalogStart) { start in
+                WineFormView(mode: .add, catalogEntry: start.entry, catalogImages: start.images, barcode: start.barcode)
+            }
+            .sheet(isPresented: $isAddingManually, onDismiss: { carriedBarcode = "" }) {
+                WineFormView(mode: .add, barcode: carriedBarcode)
             }
             // Scan-Knopf: erst nur die Kamera, ohne Formular und Scan-Blatt darunter –
             // sonst stapeln sich drei Ebenen sichtbar übereinander. Danach das Scan-Blatt mit
@@ -138,12 +165,12 @@ struct ContentView: View {
                     pendingScan = result
                 }
             }
-            .sheet(item: $finishedScan) { result in
-                WineFormView(mode: .add, scanResult: result)
+            .sheet(item: $finishedScan, onDismiss: { carriedBarcode = "" }) { result in
+                WineFormView(mode: .add, scanResult: result, barcode: carriedBarcode)
             }
             // Ohne Kamera (z. B. iPad ohne Rückkamera) der bisherige Weg übers Formular.
-            .sheet(isPresented: $isScanning) {
-                WineFormView(mode: .add, startWithScanner: true)
+            .sheet(isPresented: $isScanning, onDismiss: { carriedBarcode = "" }) {
+                WineFormView(mode: .add, startWithScanner: true, barcode: carriedBarcode)
             }
 
             if isShowingSplash {
@@ -195,9 +222,9 @@ struct ContentView: View {
 
     // MARK: Leiste
 
-    /// Die Systemleiste: vier Reiter und ein abgesetzter fünfter als Scan-Knopf
+    /// Die Systemleiste: vier Reiter und ein abgesetzter fünfter als Knopf „Wein hinzufügen“
     /// (`TabRole.prominent`, neu in iOS 27). Er bleibt nie gewählt – die Bindung fängt den
-    /// Tipp ab, öffnet die Kamera und stellt den vorherigen Reiter wieder her. Beim Scrollen nach unten zieht sich die
+    /// Tipp ab, öffnet das Auswahlblatt und stellt den vorherigen Reiter wieder her. Beim Scrollen nach unten zieht sich die
     /// Leiste auf den aktiven Reiter zusammen.
     ///
     /// Bis 24.11.2026 stand hier eine eigene Leiste (`BrandTabBar`): Die Systemleiste liess
@@ -218,7 +245,7 @@ struct ContentView: View {
                 // schwarzer Bildschirm). Deshalb kurz übernehmen und gleich zurückstellen.
                 let previous = selectedTab
                 selectedTab = .scan
-                startScan()
+                isChoosingAdd = true
                 Task { @MainActor in selectedTab = previous }
             }
         )
@@ -229,7 +256,8 @@ struct ContentView: View {
             Tab("Berater", systemImage: "sparkles", value: AppTab.advisor) { AdvisorView().id(language) }
             Tab("Regal", systemImage: "square.grid.3x3", value: AppTab.rack) { RackView(isTab: true).id(language) }
             Tab("Bewertungen", systemImage: "star", value: AppTab.ratings) { RatingsOverviewView(isTab: true).id(language) }
-            Tab("Etikett scannen", systemImage: "camera.fill", value: AppTab.scan, role: .prominent) {
+            // Eigenes Symbol (Assets: AddWine): Apples Symbole kennen keine Weinflasche.
+            Tab("Wein hinzufügen", image: "AddWine", value: AppTab.scan, role: .prominent) {
                 // Nur für den einen Moment sichtbar, bis die Auswahl zurückspringt.
                 Color(.systemGroupedBackground).ignoresSafeArea()
             }
@@ -239,8 +267,10 @@ struct ContentView: View {
 
     private func add(_ option: AddWineOption) {
         ScanOptionsTip().invalidate(reason: .actionPerformed)
+        carriedBarcode = ""
         switch option {
         case .camera: startScan()
+        case .barcode: isScanningBarcode = true
         case .photos: isPickingPhoto = true
         case .manual: isAddingManually = true
         }
@@ -253,6 +283,14 @@ struct ContentView: View {
             isScanning = true
         }
     }
+}
+
+/// Ein Katalogtreffer aus dem Strichcode-Scan, als Wert für `.sheet(item:)`.
+private struct CatalogStart: Identifiable {
+    let id = UUID()
+    let entry: CatalogWine
+    let images: CatalogStore.Images
+    let barcode: String
 }
 
 /// Ein Foto als Wert für `.sheet(item:)`.

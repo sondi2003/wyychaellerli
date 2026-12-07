@@ -12,7 +12,6 @@ struct CellarView: View {
 
     @Environment(\.managedObjectContext) private var context
     @Environment(\.openSettings) private var openSettings
-    @Environment(\.addWine) private var addWine
     @Environment(CatalogCenter.self) private var catalog
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(key: "createdAt", ascending: false)],
@@ -74,7 +73,7 @@ struct CellarView: View {
                 CellarFilterSheet(viewModel: viewModel, countries: viewModel.countryOptions(in: wines),
                                   pairings: viewModel.pairingOptions(in: wines))
             }
-            // Der Tipp zum langen Drücken auf den Scan-Knopf kommt erst mit dem ersten Wein.
+            // Der Tipp zu den Wegen hinter dem Knopf der Leiste kommt erst mit dem ersten Wein.
             .task(id: wines.isEmpty) { ScanOptionsTip.hasWines = !wines.isEmpty }
             .task {
                 for await shouldDisplay in consumeTip.shouldDisplayUpdates {
@@ -144,7 +143,7 @@ struct CellarView: View {
                         if showsConsumeTip {
                             TipView(consumeTip)
                         } else {
-                            // Der zweite Tipp: die Wege im Plus-Menü.
+                            // Der zweite Tipp: die Wege hinter dem Knopf der Leiste.
                             TipView(scanOptionsTip)
                         }
                     }
@@ -334,7 +333,7 @@ struct CellarView: View {
     // MARK: Toolbar
 
     /// Statistik links, Zahnrad rechts. Filter liegen in der Chip-Reihe, Neuzugänge kommen über den
-    /// Scan-Knopf der Leiste, Regal und Bewertungen sind Reiter, die Party liegt im Berater.
+    /// Knopf „Wein hinzufügen“ der Leiste, Regal und Bewertungen sind Reiter, die Party liegt im Berater.
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         // Links, dem Zahnrad gegenüber: der eigene Keller und der Katalog in Zahlen.
@@ -345,17 +344,6 @@ struct CellarView: View {
                 Image(systemName: "chart.bar.xaxis")
             }
             .accessibilityLabel("Statistik")
-        }
-        // Die selteneren Wege zum neuen Wein. Der schnelle – Kamera – ist der Knopf der Leiste.
-        ToolbarItem(placement: .topBarTrailing) {
-            Menu {
-                Button("Etikett fotografieren", systemImage: "camera") { addWine(.camera) }
-                Button("Aus Fotos", systemImage: "photo") { addWine(.photos) }
-                Button("Ohne Foto erfassen", systemImage: "square.and.pencil") { addWine(.manual) }
-            } label: {
-                Image(systemName: "plus")
-            }
-            .accessibilityLabel("Wein hinzufügen")
         }
         ToolbarItem(placement: .topBarTrailing) {
             Button {

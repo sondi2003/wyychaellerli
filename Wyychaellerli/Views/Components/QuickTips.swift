@@ -55,14 +55,15 @@ struct ScanWholeBottleTip: Tip {
     var image: Image? { Image(systemName: "camera.viewfinder") }
 }
 
-/// In der Kellerliste: Ohne Foto und aus der Mediathek liegen im Plus-Menü oben rechts.
+/// In der Kellerliste: Alle Wege zum neuen Wein liegen hinter dem Knopf der Leiste.
+/// Neue Kennung seit 7.12.2026, damit auch sieht, wer den alten Tipp zum Plus-Menü schon geschlossen hat.
 struct ScanOptionsTip: Tip {
-    var id: String { "scan.options.\(QuickTips.generation)" }
-    var title: Text { Text("Weitere Wege: Plus oben rechts") }
+    var id: String { "add.options.\(QuickTips.generation)" }
+    var title: Text { Text("Neue Weine: Flasche unten rechts") }
     var message: Text? {
-        Text("Ein Foto aus der Mediathek nehmen oder einen Wein ganz ohne Foto erfassen.")
+        Text("Dort stehen alle Wege: Etikett fotografieren, Strichcode scannen, ein Foto aus der Mediathek oder ganz ohne Foto.")
     }
-    var image: Image? { Image(systemName: "plus.circle") }
+    var image: Image? { Image("AddWine") }
 
     /// Erst wenn schon Weine da sind: Den Grundweg (einfach tippen) soll man zuerst kennen.
     @Parameter static var hasWines: Bool = false

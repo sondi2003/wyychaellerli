@@ -52,6 +52,19 @@ enum CatalogPhotoFade {
         }
     }
 
+    /// Beide Seiten mit Verlauf; was sich nicht lesen lässt, bleibt im Original.
+    ///
+    /// Auch die Fotos des Händlers (ohne Wasserzeichen) und die Rückseiten bekommen ihn: Sie
+    /// zeigen ebenfalls die ganze Flasche mit Alphakanal, gelten also als Flaschenfoto und tragen
+    /// unten den Namen der App (`bottleSignature`). Ohne Verlauf stünde der auf dem Flaschenfuss,
+    /// und Katalogfotos sähen je nach Herkunft verschieden aus.
+    static func faded(_ images: CatalogStore.Images) -> CatalogStore.Images {
+        CatalogStore.Images(
+            front: images.front.map { faded(from: $0) ?? $0 },
+            back: images.back.map { faded(from: $0) ?? $0 }
+        )
+    }
+
     /// Das Foto mit Verlauf (PNG), oder `nil`, wenn es sich nicht lesen lässt.
     static func faded(from data: Data) -> Data? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),

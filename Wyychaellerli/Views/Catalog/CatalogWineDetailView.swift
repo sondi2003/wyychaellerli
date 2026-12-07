@@ -16,6 +16,9 @@ struct CatalogWineDetailView: View {
 
     @State private var wine: CatalogWine
     @State private var imageData: Data?
+    /// Die Rückseite, falls der Eintrag eine hat (Händler-Import). Hier nicht gezeigt, aber
+    /// beim Hinzufügen mitgegeben.
+    @State private var backImageData: Data?
     @State private var isLoadingImage = false
     @State private var isAdding = false
 
@@ -52,7 +55,8 @@ struct CatalogWineDetailView: View {
         // Neuer Jahrgang gewählt: dessen Foto holen.
         .task(id: wine.id) { await loadImage() }
         .sheet(isPresented: $isAdding) {
-            WineFormView(mode: .add, catalogEntry: wine, catalogImageData: imageData)
+            WineFormView(mode: .add, catalogEntry: wine,
+                         catalogImages: CatalogStore.Images(front: imageData, back: backImageData))
         }
     }
 
@@ -207,6 +211,7 @@ struct CatalogWineDetailView: View {
                         guard other.id != wine.id else { return }
                         withAnimation(.snappy) {
                             imageData = nil
+                            backImageData = nil
                             wine = other
                         }
                     }
@@ -282,9 +287,10 @@ struct CatalogWineDetailView: View {
         let id = wine.id
         isLoadingImage = true
         defer { if wine.id == id { isLoadingImage = false } }
-        let whole = await catalog.catalogImage(id)
+        let images = await catalog.catalogImages(id)
         guard !Task.isCancelled, wine.id == id else { return }
-        if let whole { imageData = CatalogPhotoFade.faded(from: whole) ?? whole } else { imageData = nil }
+        imageData = images.front
+        backImageData = images.back
     }
 }
 

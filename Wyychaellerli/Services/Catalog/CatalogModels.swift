@@ -313,4 +313,19 @@ enum CatalogMatcher {
         }
         return hits.count == 1 ? hits[0] : nil
     }
+
+    /// Alle Einträge mit diesem Strichcode, für den Strichcode-Scan: Dort wählt der Nutzer
+    /// den Jahrgang selbst. Jeder Eintrag einmal, neueste Jahrgänge zuerst, „ohne Jahrgang“
+    /// zuletzt.
+    static func entries(withBarcode barcode: String, in entries: [CatalogWine]) -> [CatalogWine] {
+        guard !barcode.isEmpty else { return [] }
+        var seen = Set<String>()
+        return entries
+            .filter { $0.gtins.contains(barcode) && seen.insert($0.id).inserted }
+            .sorted { lhs, rhs in
+                if (lhs.vintage == 0) != (rhs.vintage == 0) { return rhs.vintage == 0 }
+                if lhs.vintage != rhs.vintage { return lhs.vintage > rhs.vintage }
+                return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
+            }
+    }
 }

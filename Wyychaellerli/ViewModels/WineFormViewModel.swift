@@ -194,6 +194,9 @@ final class WineFormViewModel {
     /// der Bestätigung des Weins übernommen (`adoptCatalogImageIfFree`); ein eigenes Foto
     /// ersetzt es **nie** von selbst, dann bleibt es ein Angebot („Verwenden“).
     var catalogImageData: Data?
+    /// Die Rückseite des Katalogeintrags (nur aus dem Händler-Import). Füllt die Rückseite, wenn
+    /// der Nutzer keine eigene hat; eine eigene ersetzt sie nie.
+    var catalogBackImageData: Data?
     /// Das eigene Foto, solange das Katalogfoto an seiner Stelle steht (für „Mein Foto“).
     private var ownImageData: Data?
 
@@ -223,6 +226,10 @@ final class WineFormViewModel {
             ownImageData = nil
         }
         catalogImageData = nil
+        if backLabelImageData != nil, backLabelImageData == catalogBackImageData {
+            backLabelImageData = nil
+        }
+        catalogBackImageData = nil
     }
 
     // MARK: Abgleich beim Bearbeiten
@@ -232,6 +239,8 @@ final class WineFormViewModel {
     var editCatalogEntry: CatalogWine?
     /// Das Foto des Katalogs (mit Verlauf), falls es geladen werden konnte.
     var editCatalogImage: Data?
+    /// Die Rückseite des Katalogs, falls er eine hat.
+    var editCatalogBackImage: Data?
     /// „Nicht übernehmen“ wurde getippt.
     private var catalogOfferDismissed = false
 
@@ -274,12 +283,19 @@ final class WineFormViewModel {
         return labelImageData != editCatalogImage
     }
 
+    /// Die Rückseite des Katalogs wird angeboten, wenn der Wein keine hat oder eine andere.
+    var offersCatalogBackPhoto: Bool {
+        guard let editCatalogBackImage else { return false }
+        return backLabelImageData != editCatalogBackImage
+    }
+
     /// Zeigt das Blatt den Hinweis? Nur, wenn der Katalog Neues hat **und** es etwas gibt, das
     /// sich übernehmen lässt. Ein Wein, der schon ein eigenes Foto hat, bekommt das des Katalogs
     /// nicht allein deshalb angeboten – sonst käme der Hinweis bei jedem Wein.
     var offersCatalogEntry: Bool {
         guard !catalogOfferDismissed, catalogEntryIsNew else { return false }
         return !catalogDifferences.isEmpty || (labelImageData == nil && editCatalogImage != nil)
+            || (backLabelImageData == nil && editCatalogBackImage != nil)
     }
 
     func takeCatalogField(_ field: CatalogField) {
@@ -299,6 +315,11 @@ final class WineFormViewModel {
     func takeCatalogPhoto() {
         guard let editCatalogImage else { return }
         labelImageData = editCatalogImage
+    }
+
+    func takeCatalogBackPhoto() {
+        guard let editCatalogBackImage else { return }
+        backLabelImageData = editCatalogBackImage
     }
 
     /// „Nicht übernehmen“: Der Hinweis verschwindet und kommt erst wieder, wenn der Admin den
@@ -375,7 +396,11 @@ final class WineFormViewModel {
     /// Wer einen Wein aus dem Katalog bestätigt hat und noch kein Foto besitzt, bekommt das
     /// des Katalogs. Vorher musste man „Verwenden“ antippen – das übersah man, und der Wein
     /// landete ohne Bild im Keller (TestFlight, 5.11.2026).
+    /// Dasselbe gilt für die Rückseite: Sie kommt nur, wo noch keine eigene steht.
     func adoptCatalogImageIfFree() {
+        if let catalogBackImageData, backLabelImageData == nil {
+            backLabelImageData = catalogBackImageData
+        }
         guard let catalogImageData, labelImageData == nil else { return }
         ownImageData = nil
         labelImageData = catalogImageData

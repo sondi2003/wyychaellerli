@@ -56,28 +56,40 @@ final class CatalogStore: Sendable {
             return nil
         }
         let query = CKQuery(recordType: RecordType.wine, predicate: NSPredicate(format: "searchTokens CONTAINS %@", token))
-        let (results, _) = try await database.records(matching: query, resultsLimit: 50)
+        let (results, _) = try await database.records(matching: query, desiredKeys: Self.wineKeys, resultsLimit: 50)
         let entries = results.compactMap { try? $0.1.get() }.map(Self.catalogWine)
         return CatalogMatcher.bestMatch(for: candidate, in: entries)
     }
 
     /// Katalogeinträge, die diesen Strichcode tragen – in der Regel einer je Jahrgang.
     private func lookupBarcode(_ barcode: String, vintage: Int) async throws -> CatalogWine? {
+        CatalogMatcher.match(barcode: barcode, vintage: vintage, in: try await wines(withBarcode: barcode))
+    }
+
+    /// Alle Einträge mit diesem Strichcode, ungeordnet.
+    func wines(withBarcode barcode: String) async throws -> [CatalogWine] {
         let query = CKQuery(recordType: RecordType.wine, predicate: NSPredicate(format: "gtins CONTAINS %@", barcode))
-        let (results, _) = try await database.records(matching: query, resultsLimit: 30)
-        let entries = results.compactMap { try? $0.1.get() }.map(Self.catalogWine)
-        return CatalogMatcher.match(barcode: barcode, vintage: vintage, in: entries)
+        let (results, _) = try await database.records(matching: query, desiredKeys: Self.wineKeys, resultsLimit: 30)
+        return results.compactMap { try? $0.1.get() }.map(Self.catalogWine)
     }
 
     /// Ein Eintrag über seinen Schlüssel, oder `nil`, wenn es ihn nicht gibt.
     func fetchWine(_ key: String) async throws -> CatalogWine? {
+        let id = CKRecord.ID(recordName: key)
+        let fetched = try await database.records(for: [id], desiredKeys: Self.wineKeys)
+        guard let result = fetched[id] else { return nil }
         do {
-            let record = try await database.record(for: CKRecord.ID(recordName: key))
-            return Self.catalogWine(record)
+            return Self.catalogWine(try result.get())
         } catch let error as CKError where error.code == .unknownItem {
             return nil
         }
     }
+
+    /// Die Felder eines Eintrags **ohne Bilder**. Jede Suche und jeder Abgleich fragt nur diese:
+    /// Ohne Angabe lieferte CloudKit Vorder- und Rückseite mit, bei 50 Kandidaten also bis
+    /// zu hundert Fotos, von denen keines gebraucht wird. Die Bilder holt `wineImages(_:)`.
+    static let wineKeys = ["name", "producer", "vintage", "grape", "region", "country", "typeRaw",
+                           "alcoholPercent", "source", "sourceID", "adminEdited", "gtins", "foodPairings"]
 
     // MARK: Vorschläge
 
@@ -144,8 +156,7 @@ final class CatalogStore: Sendable {
     /// zig Megabyte laden. Das Bild holt `wineImage(_:)` erst beim Öffnen eines Eintrags.
     func allWines() async throws -> [CatalogWine] {
         let query = CKQuery(recordType: RecordType.wine, predicate: NSPredicate(value: true))
-        let keys = ["name", "producer", "vintage", "grape", "region", "country", "typeRaw",
-                    "alcoholPercent", "source", "sourceID", "adminEdited", "gtins", "foodPairings"]
+        let keys = Self.wineKeys
         var collected: [CatalogWine] = []
         var (results, cursor) = try await database.records(matching: query, desiredKeys: keys, resultsLimit: 400)
         collected += results.compactMap { try? $0.1.get() }.map(Self.catalogWine)
@@ -158,9 +169,34 @@ final class CatalogStore: Sendable {
 
     /// Das Etikett eines Eintrags, oder `nil`, wenn keines hinterlegt ist.
     func wineImage(_ id: String) async throws -> Data? {
-        let fetched = try await database.records(for: [CKRecord.ID(recordName: id)], desiredKeys: ["image"])
-        let record = try fetched.values.first?.get()
-        guard let url = (record?["image"] as? CKAsset)?.fileURL else { return nil }
+        try await wineImages(id, back: false).front
+    }
+
+    /// Vorder- und Rückseite eines Eintrags. Eine Rückseite gibt es seit dem Händler-Import
+    /// (`backImage`, 6.12.2026); Einträge der Quelle und von Nutzern haben keine.
+    struct Images: Sendable, Equatable {
+        var front: Data?
+        var back: Data?
+    }
+
+    func wineImages(_ id: String, back: Bool = true) async throws -> Images {
+        let keys = back ? ["image", "backImage"] : ["image"]
+        let record: CKRecord?
+        do {
+            let fetched = try await database.records(for: [CKRecord.ID(recordName: id)], desiredKeys: keys)
+            record = try fetched.values.first?.get()
+        } catch let error as CKError where back && error.code != .unknownItem {
+            // Fehlt das Feld `backImage` in dieser Umgebung noch und lehnt CloudKit die Frage
+            // deshalb ab, soll wenigstens die Vorderseite kommen.
+            Self.logger.info("Rückseite nicht abrufbar: \(error.localizedDescription, privacy: .public)")
+            return try await wineImages(id, back: false)
+        }
+        guard let record else { return Images() }
+        return Images(front: Self.assetData(record["image"]), back: Self.assetData(record["backImage"]))
+    }
+
+    private static func assetData(_ value: CKRecordValue?) -> Data? {
+        guard let url = (value as? CKAsset)?.fileURL else { return nil }
         let data = try? Data(contentsOf: url)
         // Die heruntergeladene Datei braucht niemand mehr: Das Bild steht im Speicher und
         // landet nur dann dauerhaft am Wein, wenn der Nutzer es verwendet.
@@ -201,13 +237,17 @@ final class CatalogStore: Sendable {
 
         let record: CKRecord
         var imageData: Data?
+        var backImageData: Data?
         if moves {
             if let taken = try await fetchWine(entry.id) {
                 throw EditError.keyTaken(taken.name)
             }
             record = CKRecord(recordType: RecordType.wine, recordID: CKRecord.ID(recordName: entry.id))
-            // Beim Umzug muss das bestehende Etikett mit – es hängt am alten Datensatz.
-            if case .keep = image { imageData = try await wineImage(previousID) }
+            // Beim Umzug müssen die Bilder mit – sie hängen am alten Datensatz. Die Rückseite
+            // bearbeitet der Admin nicht, sie zieht immer mit um.
+            let old = try await wineImages(previousID)
+            if case .keep = image { imageData = old.front }
+            backImageData = old.back
         } else {
             record = try await database.record(for: CKRecord.ID(recordName: entry.id))
         }
@@ -236,6 +276,11 @@ final class CatalogStore: Sendable {
         let imageFile = try imageData.map(Self.temporaryFile)
         if let imageFile { record["image"] = CKAsset(fileURL: imageFile) }
         defer { if let imageFile { try? FileManager.default.removeItem(at: imageFile) } }
+        // Nur setzen, wenn es eine gibt: Ein Feld, das es in der Umgebung noch nicht gibt,
+        // liesse sonst jedes Speichern scheitern.
+        let backFile = try backImageData.map(Self.temporaryFile)
+        if let backFile { record["backImage"] = CKAsset(fileURL: backFile) }
+        defer { if let backFile { try? FileManager.default.removeItem(at: backFile) } }
 
         let deleting = moves ? [CKRecord.ID(recordName: previousID)] : []
         try await modify(saving: [record], deleting: deleting, savePolicy: .changedKeys)

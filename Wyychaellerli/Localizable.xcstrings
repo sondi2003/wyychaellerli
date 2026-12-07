@@ -91,6 +91,35 @@
         }
       }
     },
+    "· ähnlich geschrieben" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· similar spelling"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· orthographe proche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· grafia simile"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· slično napisano"
+          }
+        }
+      }
+    },
     "· vorläufig, erst eine Person" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -116,6 +145,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "· privremeno, tek jedna osoba"
+          }
+        }
+      }
+    },
+    "„{q}“ steht für den Suchbegriff. Vorgegeben ist die Suche der Quelle; hier lässt sich die Adresse ändern." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“{q}” stands for the search term. The source’s search is preset; you can change the address here."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« {q} » représente le terme recherché. La recherche de la source est préréglée ; tu peux modifier l’adresse ici."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«{q}» sta per il termine di ricerca. È preimpostata la ricerca della fonte; qui puoi modificare l’indirizzo."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„{q}“ označava pojam za pretragu. Unapred je podešena pretraga izvora; ovde možeš promeniti adresu."
           }
         }
       }
@@ -290,6 +348,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„%@“ se uklanja sa etiketom, ocenama i mestom na stalku – i na drugim uređajima. Radije arhiviraj da ga sačuvaš."
+          }
+        }
+      }
+    },
+    "„Abgleichen“ holt die Treffer der Quelle und stellt sie dem Vorschlag gegenüber; übernommen wird nur, was du wählst. „Im Browser suchen“ öffnet dieselbe Suche zum Vergleichen von Hand." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Compare” fetches the results from the source and sets them against the suggestion; only what you choose is taken over. “Search in browser” opens the same search for comparing by hand."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Comparer » récupère les résultats de la source et les met en regard de la suggestion ; seul ce que tu choisis est repris. « Chercher dans le navigateur » ouvre la même recherche pour comparer à la main."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Confronta» recupera i risultati della fonte e li affianca alla proposta; viene preso solo ciò che scegli. «Cerca nel browser» apre la stessa ricerca per confrontare a mano."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Uporedi“ preuzima rezultate iz izvora i stavlja ih naspram predloga; preuzima se samo ono što izabereš. „Pretraži u pregledniku“ otvara istu pretragu za ručno poređenje."
           }
         }
       }
@@ -4077,6 +4164,35 @@
         }
       }
     },
+    "Adresse der Browser-Suche eintragen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter browser search address"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisir l’adresse de la recherche dans le navigateur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci l’indirizzo della ricerca nel browser"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unesi adresu pretrage u pregledniku"
+          }
+        }
+      }
+    },
     "Aktiv" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4189,6 +4305,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alkohol (procenat)"
+          }
+        }
+      }
+    },
+    "Alkohol und Strichcode liest der Scan vom Etikett. Die Trinkreife sagt dem Berater, welche Flaschen dran sind." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The scan reads alcohol and barcode from the label. The drinking window tells the advisor which bottles are due."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le scan lit l’alcool et le code-barres sur l’étiquette. La maturité indique au conseiller quelles bouteilles sont à boire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La scansione legge alcol e codice a barre dall’etichetta. La maturità dice al consulente quali bottiglie sono da bere."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skeniranje čita alkohol i bar-kod sa etikete. Zrelost za piće kaže savetniku koje flaše su na redu."
           }
         }
       }
@@ -4512,6 +4657,35 @@
         }
       }
     },
+    "Alle übernehmen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take all"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout reprendre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prendi tutto"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preuzmi sve"
+          }
+        }
+      }
+    },
     "alle vergeben" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4686,6 +4860,35 @@
         }
       }
     },
+    "Andere Jahrgänge im Katalog" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other vintages in the catalogue"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres millésimes dans le catalogue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altre annate nel catalogo"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druge berbe u katalogu"
+          }
+        }
+      }
+    },
     "Anderer Wein" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4711,6 +4914,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drugo vino"
+          }
+        }
+      }
+    },
+    "Ändern" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izmeni"
           }
         }
       }
@@ -6104,789 +6336,6 @@
         }
       }
     },
-    "Der Server lehnt den Zugriff ab (%@). Stimmt der Schlüssel, und heisst der Header in den n8n-Zugangsdaten „X-Admin-Token“?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The server refuses access (%@). Is the key correct, and is the header in the n8n credentials named “X-Admin-Token”?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le serveur refuse l’accès (%@). La clé est-elle correcte, et l’en-tête des identifiants n8n s’appelle-t-il « X-Admin-Token » ?"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il server rifiuta l’accesso (%@). La chiave è corretta e l’header nelle credenziali n8n si chiama «X-Admin-Token»?"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Server odbija pristup (%@). Da li je ključ ispravan i da li se header u n8n pristupnim podacima zove „X-Admin-Token“?"
-          }
-        }
-      }
-    },
-    "Die Adresse wurde nicht gefunden (%@). Ist der Ablauf in n8n aktiv, und ist es die Produktionsadresse?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The address was not found (%@). Is the flow active in n8n, and is this the production address?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’adresse est introuvable (%@). Le flux est-il actif dans n8n, et est-ce bien l’adresse de production ?"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’indirizzo non è stato trovato (%@). Il flusso è attivo in n8n ed è l’indirizzo di produzione?"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adresa nije pronađena (%@). Da li je tok u n8n aktivan i da li je ovo produkciona adresa?"
-          }
-        }
-      }
-    },
-    "Der Server antwortet mit einem Fehler (%@)." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The server replies with an error (%@)."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le serveur répond par une erreur (%@)."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il server risponde con un errore (%@)."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Server odgovara greškom (%@)."
-          }
-        }
-      }
-    },
-    "Verbindung testen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test connection"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tester la connexion"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prova la connessione"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Testiraj vezu"
-          }
-        }
-      }
-    },
-    "Die Eingaben werden sofort gespeichert. Der Test sucht einmal nach „Donatsch“." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entries are saved immediately. The test searches once for “Donatsch”."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les saisies sont enregistrées immédiatement. Le test cherche une fois « Donatsch »."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le voci vengono salvate subito. Il test cerca una volta «Donatsch»."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unosi se čuvaju odmah. Test jednom traži „Donatsch“."
-          }
-        }
-      }
-    },
-    "Verbindung steht (Testsuche: %lld Treffer)." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connection works (test search: %lld results)."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connexion établie (recherche test : %lld résultats)."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessione stabilita (ricerca di prova: %lld risultati)."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Veza radi (probna pretraga: %lld rezultata)."
-          }
-        }
-      }
-    },
-    "Wird beim Aufnehmen im Katalog gespeichert." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Will be saved in the catalog when accepted."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sera enregistré dans le catalogue lors de l’acceptation."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verrà salvato nel catalogo all’accettazione."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čuva se u katalogu pri prihvatanju."
-          }
-        }
-      }
-    },
-    "Nicht verwenden" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do not use"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ne pas utiliser"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non usare"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ne koristi"
-          }
-        }
-      }
-    },
-    "Das Foto konnte nicht geladen werden." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The photo could not be loaded."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La photo n’a pas pu être chargée."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossibile caricare la foto."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografija se nije mogla učitati."
-          }
-        }
-      }
-    },
-    "Gesucht wurde nach:" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Searched for:"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche effectuée pour :"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cercato:"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tražilo se:"
-          }
-        }
-      }
-    },
-    "Mit der Quelle abgleichen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compare with the source"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comparer avec la source"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confronta con la fonte"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uporedi sa izvorom"
-          }
-        }
-      }
-    },
-    "Der Abgleich mit der Quelle ist nicht eingerichtet. Adresse und Schlüssel stehen in den Einstellungen unter „Quellenabgleich“." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The comparison with the source is not set up. Address and key are in Settings under “Source comparison”."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La comparaison avec la source n’est pas configurée. L’adresse et la clé se trouvent dans les réglages sous « Comparaison avec la source »."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il confronto con la fonte non è configurato. Indirizzo e chiave si trovano nelle impostazioni sotto «Confronto con la fonte»."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poređenje sa izvorom nije podešeno. Adresa i ključ su u podešavanjima pod „Poređenje sa izvorom“."
-          }
-        }
-      }
-    },
-    "Quellenabgleich" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source comparison"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comparaison avec la source"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Confronto con la fonte"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poređenje sa izvorom"
-          }
-        }
-      }
-    },
-    "Die Antwort des Servers war nicht lesbar. Läuft der Ablauf „Webhook Quellensuche“ in n8n, und ist er aktiv?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The server’s reply was not readable. Is the “Webhook Quellensuche” flow in n8n running and active?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La réponse du serveur était illisible. Le flux « Webhook Quellensuche » tourne-t-il dans n8n, et est-il actif ?"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La risposta del server non era leggibile. Il flusso «Webhook Quellensuche» è in esecuzione in n8n ed è attivo?"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Odgovor servera nije čitljiv. Da li je tok „Webhook Quellensuche“ u n8n pokrenut i aktivan?"
-          }
-        }
-      }
-    },
-    "Die Produktionsadresse des Ablaufs „Webhook Quellensuche“ (https) und der Wert der Header-Auth-Zugangsdaten mit dem Namen „X-Admin-Token“. Der Schlüssel liegt in der Keychain dieses Geräts." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The production address of the “Webhook Quellensuche” flow (https) and the value of the Header Auth credentials named “X-Admin-Token”. The key is stored in this device’s keychain."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’adresse de production du flux « Webhook Quellensuche » (https) et la valeur des identifiants Header Auth nommés « X-Admin-Token ». La clé est stockée dans le trousseau de cet appareil."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’indirizzo di produzione del flusso «Webhook Quellensuche» (https) e il valore delle credenziali Header Auth chiamate «X-Admin-Token». La chiave è salvata nel portachiavi di questo dispositivo."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Produkciona adresa toka „Webhook Quellensuche“ (https) i vrednost Header Auth pristupnih podataka pod imenom „X-Admin-Token“. Ključ se čuva u Keychain-u ovog uređaja."
-          }
-        }
-      }
-    },
-    "Foto der Quelle: wird im Katalog gespeichert und ersetzt ein vorhandenes." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo from the source: saved in the catalog, replacing an existing one."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo de la source : enregistrée dans le catalogue, elle remplace une photo existante."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto della fonte: viene salvata nel catalogo e sostituisce quella esistente."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografija iz izvora: čuva se u katalogu i zamenjuje postojeću."
-          }
-        }
-      }
-    },
-    "Foto der Quelle nicht verwenden" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do not use photo from the source"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ne pas utiliser la photo de la source"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non usare la foto della fonte"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ne koristi fotografiju iz izvora"
-          }
-        }
-      }
-    },
-    "Foto der Quelle verwenden" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Use photo from the source"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utiliser la photo de la source"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usa la foto della fonte"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Koristi fotografiju iz izvora"
-          }
-        }
-      }
-    },
-    "Jede Übernahme aus diesem Treffer nimmt das Foto der Quelle mit; es kommt in den Katalog, auch wenn dort oder im Vorschlag schon eines ist. Dein Foto im Keller bleibt unberührt." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every take-over from this result also takes the photo from the source; it goes into the catalog, even if there is already one there or in the suggestion. Your photo in the cellar stays untouched."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chaque reprise depuis ce résultat emporte la photo de la source ; elle va dans le catalogue, même s’il y en a déjà une là ou dans la suggestion. Ta photo dans la cave reste intacte."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ogni acquisizione da questo risultato porta con sé la foto della fonte; finisce nel catalogo, anche se lì o nel suggerimento ce n’è già una. La tua foto in cantina resta intatta."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Svako preuzimanje iz ovog rezultata preuzima i fotografiju iz izvora; ona ide u katalog, čak i ako tamo ili u predlogu već postoji jedna. Tvoja fotografija u podrumu ostaje netaknuta."
-          }
-        }
-      }
-    },
-    "Suche in der Quelle …" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Searching the source …"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche dans la source …"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ricerca nella fonte …"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pretraga u izvoru …"
-          }
-        }
-      }
-    },
-    "Treffer der Quelle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Results from the source"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Résultats de la source"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Risultati della fonte"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rezultati iz izvora"
-          }
-        }
-      }
-    },
-    "Die Quelle kennt diesen Wein nicht unter diesem Namen. Prüfe Name und Produzent oder suche im Browser." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The source does not know this wine under this name. Check the name and producer, or search in the browser."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La source ne connaît pas ce vin sous ce nom. Vérifie le nom et le producteur, ou cherche dans le navigateur."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La fonte non conosce questo vino con questo nome. Controlla nome e produttore, oppure cerca nel browser."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izvor ne poznaje ovo vino pod ovim imenom. Proveri naziv i proizvođača ili traži u pregledniku."
-          }
-        }
-      }
-    },
-    "Quelle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fonte"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izvor"
-          }
-        }
-      }
-    },
-    "keine Angabe in der Quelle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "not given in the source"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "aucune indication dans la source"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nessun dato nella fonte"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "nema podatka u izvoru"
-          }
-        }
-      }
-    },
-    "https://…/webhook/quellensuche" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://…/webhook/quellensuche"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://…/webhook/quellensuche"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://…/webhook/quellensuche"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://…/webhook/quellensuche"
-          }
-        }
-      }
-    },
-    "Holt die Treffer der Quelle und stellt sie dem Vorschlag gegenüber; übernommen wird nur, was du wählst." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fetches the results from the source and sets them against the suggestion; only what you choose is taken over."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Récupère les résultats de la source et les compare à la suggestion ; seul ce que tu choisis est repris."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recupera i risultati della fonte e li confronta con il suggerimento; viene preso solo ciò che scegli."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preuzima rezultate iz izvora i poredi ih sa predlogom; preuzima se samo ono što izabereš."
-          }
-        }
-      }
-    },
-    "Passt keiner der Treffer, lässt sich die Suche im Browser ansehen." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If none of the results fits, you can look at the search in the browser."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si aucun résultat ne convient, tu peux consulter la recherche dans le navigateur."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se nessun risultato va bene, puoi vedere la ricerca nel browser."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ako nijedan rezultat ne odgovara, pretragu možeš pogledati u pregledniku."
-          }
-        }
-      }
-    },
     "Bei „Das ist mein Wein“ werden fehlende Angaben ergänzt. Deine eigenen bleiben." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6912,6 +6361,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kod „To je moje vino“ dopunjuju se podaci koji nedostaju. Tvoji ostaju."
+          }
+        }
+      }
+    },
+    "Bei dir:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yours:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chez toi :"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo:"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod tebe:"
           }
         }
       }
@@ -6970,6 +6448,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prvi put treba uključiti Vođeni pristup: Podešavanja iPhone-a → Pristupačnost → Vođeni pristup. Tamo podesi i kôd ili Face ID."
+          }
+        }
+      }
+    },
+    "Berater" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advisor"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conseiller"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consulente"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Savetnik"
           }
         }
       }
@@ -7264,6 +6771,35 @@
         }
       }
     },
+    "Bewertung im Schnitt" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Average rating"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note moyenne"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valutazione media"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prosečna ocena"
+          }
+        }
+      }
+    },
     "Bewertungen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7293,6 +6829,35 @@
         }
       }
     },
+    "bis" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "to"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "à"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "do"
+          }
+        }
+      }
+    },
     "Bis" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -7318,6 +6883,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Do"
+          }
+        }
+      }
+    },
+    "Bis zu drei Weine aus deinem Keller, mit Begründung und Serviertipp." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to three wines from your cellar, with reasons and a serving tip."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jusqu’à trois vins de ta cave, avec explication et conseil de service."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fino a tre vini dalla tua cantina, con motivazione e consiglio di servizio."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do tri vina iz tvog podruma, sa obrazloženjem i savetom za služenje."
           }
         }
       }
@@ -7578,6 +7172,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rezultat se čuva u istoriji. Zatim flašu možeš otvoriti kao i obično – aplikacija ti pokazuje mesto na stalku."
+          }
+        }
+      }
+    },
+    "Das Foto konnte nicht geladen werden." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The photo could not be loaded."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La photo n’a pas pu être chargée."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile caricare la foto."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotografija se nije mogla učitati."
           }
         }
       }
@@ -8162,6 +7785,35 @@
         }
       }
     },
+    "Der Abgleich mit der Quelle ist nicht eingerichtet. Adresse und Schlüssel stehen in den Einstellungen unter „Quellenabgleich“." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The comparison with the source is not set up. Address and key are in Settings under “Source comparison”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La comparaison avec la source n’est pas configurée. L’adresse et la clé se trouvent dans les réglages sous « Comparaison avec la source »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il confronto con la fonte non è configurato. Indirizzo e chiave si trovano nelle impostazioni sotto «Confronto con la fonte»."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poređenje sa izvorom nije podešeno. Adresa i ključ su u podešavanjima pod „Poređenje sa izvorom“."
+          }
+        }
+      }
+    },
     "Der Anbieter hat mit HTTP %lld geantwortet: %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8655,6 +8307,35 @@
         }
       }
     },
+    "Der Server antwortet mit einem Fehler (%@)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server replies with an error (%@)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur répond par une erreur (%@)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il server risponde con un errore (%@)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server odgovara greškom (%@)."
+          }
+        }
+      }
+    },
     "Der Server ist nicht erreichbar." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8680,6 +8361,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Server nije dostupan."
+          }
+        }
+      }
+    },
+    "Der Server lehnt den Zugriff ab (%@). Stimmt der Schlüssel, und heisst der Header in den n8n-Zugangsdaten „X-Admin-Token“?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server refuses access (%@). Is the key correct, and is the header in the n8n credentials named “X-Admin-Token”?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur refuse l’accès (%@). La clé est-elle correcte, et l’en-tête des identifiants n8n s’appelle-t-il « X-Admin-Token » ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il server rifiuta l’accesso (%@). La chiave è corretta e l’header nelle credenziali n8n si chiama «X-Admin-Token»?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server odbija pristup (%@). Da li je ključ ispravan i da li se header u n8n pristupnim podacima zove „X-Admin-Token“?"
           }
         }
       }
@@ -8945,6 +8655,35 @@
         }
       }
     },
+    "Die Adresse wurde nicht gefunden (%@). Ist der Ablauf in n8n aktiv, und ist es die Produktionsadresse?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The address was not found (%@). Is the flow active in n8n, and is this the production address?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’adresse est introuvable (%@). Le flux est-il actif dans n8n, et est-ce bien l’adresse de production ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’indirizzo non è stato trovato (%@). Il flusso è attivo in n8n ed è l’indirizzo di produzione?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresa nije pronađena (%@). Da li je tok u n8n aktivan i da li je ovo produkciona adresa?"
+          }
+        }
+      }
+    },
     "Die Anfrage wurde vom Anbieter abgelehnt." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9028,6 +8767,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Odgovor provajdera je bio prazan."
+          }
+        }
+      }
+    },
+    "Die Antwort des Servers war nicht lesbar. Läuft der Ablauf „Webhook Quellensuche“ in n8n, und ist er aktiv?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server’s reply was not readable. Is the “Webhook Quellensuche” flow in n8n running and active?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La réponse du serveur était illisible. Le flux « Webhook Quellensuche » tourne-t-il dans n8n, et est-il actif ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La risposta del server non era leggibile. Il flusso «Webhook Quellensuche» è in esecuzione in n8n ed è attivo?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odgovor servera nije čitljiv. Da li je tok „Webhook Quellensuche“ u n8n pokrenut i aktivan?"
           }
         }
       }
@@ -9235,6 +9003,35 @@
         }
       }
     },
+    "Die Eingaben werden sofort gespeichert. Der Test sucht einmal nach „Donatsch“." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entries are saved immediately. The test searches once for “Donatsch”."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les saisies sont enregistrées immédiatement. Le test cherche une fois « Donatsch »."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le voci vengono salvate subito. Il test cerca una volta «Donatsch»."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unosi se čuvaju odmah. Test jednom traži „Donatsch“."
+          }
+        }
+      }
+    },
     "Die Einreicher bekommen über den Entscheid eine Mitteilung." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9260,6 +9057,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pošiljaoci dobijaju obaveštenje o odluci."
+          }
+        }
+      }
+    },
+    "Die ersten %lld Treffer. Mit einem weiteren Wort wird die Liste kürzer." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first %lld results. Another word makes the list shorter."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les %lld premiers résultats. Un mot de plus raccourcit la liste."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I primi %lld risultati. Un'altra parola accorcia l'elenco."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prvih %lld rezultata. Još jedna reč skraćuje listu."
           }
         }
       }
@@ -9490,6 +9316,93 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VI dvaput nije dala upotrebljivu preporuku (rezervisana mesta ili nepoznata vina). Pokušaj ponovo ili preciznije opiši jelo."
+          }
+        }
+      }
+    },
+    "Die Produktionsadresse des Ablaufs „Webhook Quellensuche“ (https) und der Wert der Header-Auth-Zugangsdaten mit dem Namen „X-Admin-Token“. Der Schlüssel liegt in der Keychain dieses Geräts." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The production address of the “Webhook Quellensuche” flow (https) and the value of the Header Auth credentials named “X-Admin-Token”. The key is stored in this device’s keychain."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’adresse de production du flux « Webhook Quellensuche » (https) et la valeur des identifiants Header Auth nommés « X-Admin-Token ». La clé est stockée dans le trousseau de cet appareil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’indirizzo di produzione del flusso «Webhook Quellensuche» (https) e il valore delle credenziali Header Auth chiamate «X-Admin-Token». La chiave è salvata nel portachiavi di questo dispositivo."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produkciona adresa toka „Webhook Quellensuche“ (https) i vrednost Header Auth pristupnih podataka pod imenom „X-Admin-Token“. Ključ se čuva u Keychain-u ovog uređaja."
+          }
+        }
+      }
+    },
+    "Die Quelle kennt diesen Wein nicht unter diesem Namen. Prüfe Name und Produzent oder suche im Browser." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The source does not know this wine under this name. Check the name and producer, or search in the browser."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La source ne connaît pas ce vin sous ce nom. Vérifie le nom et le producteur, ou cherche dans le navigateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fonte non conosce questo vino con questo nome. Controlla nome e produttore, oppure cerca nel browser."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izvor ne poznaje ovo vino pod ovim imenom. Proveri naziv i proizvođača ili traži u pregledniku."
+          }
+        }
+      }
+    },
+    "Die Quelle liefert dazu nichts. Versuche es im Browser." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The source returns nothing for this. Try the browser."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La source ne renvoie rien. Essaie dans le navigateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fonte non restituisce nulla. Prova nel browser."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izvor za to ne vraća ništa. Pokušaj u pregledniku."
           }
         }
       }
@@ -9924,6 +9837,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Radije ne ponovo"
+          }
+        }
+      }
+    },
+    "Eigener Suchbegriff" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own search term"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terme de recherche personnel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termine di ricerca personale"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sopstveni pojam za pretragu"
           }
         }
       }
@@ -10560,6 +10502,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uneto"
+          }
+        }
+      }
+    },
+    "Ergänzen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill in"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compléter"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Integra"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopuni"
           }
         }
       }
@@ -11858,6 +11829,35 @@
         }
       }
     },
+    "Flaschenfoto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottle photo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo de la bouteille"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto della bottiglia"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotografija flaše"
+          }
+        }
+      }
+    },
     "Fleisch" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11970,6 +11970,93 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fotografija iz kataloga"
+          }
+        }
+      }
+    },
+    "Foto der Quelle nicht verwenden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do not use photo from the source"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pas utiliser la photo de la source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non usare la foto della fonte"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne koristi fotografiju iz izvora"
+          }
+        }
+      }
+    },
+    "Foto der Quelle verwenden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use photo from the source"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser la photo de la source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la foto della fonte"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koristi fotografiju iz izvora"
+          }
+        }
+      }
+    },
+    "Foto der Quelle: wird im Katalog gespeichert und ersetzt ein vorhandenes." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo from the source: saved in the catalog, replacing an existing one."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo de la source : enregistrée dans le catalogue, elle remplace une photo existante."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto della fonte: viene salvata nel catalogo e sostituisce quella esistente."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fotografija iz izvora: čuva se u katalogu i zamenjuje postojeću."
           }
         }
       }
@@ -12611,6 +12698,35 @@
         }
       }
     },
+    "Gesucht wurde nach:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searched for:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche effectuée pour :"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cercato:"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tražilo se:"
+          }
+        }
+      }
+    },
     "Geteilt aus Wyychällerli" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12665,6 +12781,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deljeno skladište nije dostupno"
+          }
+        }
+      }
+    },
+    "Getrunken? Nach rechts wischen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drank one? Swipe right"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu une bouteille ? Balaie vers la droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevuta una bottiglia? Scorri verso destra"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popijeno? Prevuci udesno"
           }
         }
       }
@@ -13075,6 +13220,35 @@
         }
       }
     },
+    "Hast du auf einem anderen Gerät schon eines eingerichtet, warte kurz – es kommt über iCloud von selbst." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you have already set one up on another device, wait a moment – it arrives by itself via iCloud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si tu en as déjà configuré un sur un autre appareil, patiente un instant – il arrive tout seul via iCloud."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ne hai già impostato uno su un altro dispositivo, aspetta un momento: arriva da solo tramite iCloud."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako si već podesio stalak na drugom uređaju, sačekaj malo – stiže sam preko iCloud-a."
+          }
+        }
+      }
+    },
     "hat gestimmt" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13335,6 +13509,93 @@
         }
       }
     },
+    "Holt die Treffer der Quelle und stellt sie dem Vorschlag gegenüber; übernommen wird nur, was du wählst." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fetches the results from the source and sets them against the suggestion; only what you choose is taken over."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Récupère les résultats de la source et les compare à la suggestion ; seul ce que tu choisis est repris."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recupera i risultati della fonte e li confronta con il suggerimento; viene preso solo ciò che scegli."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preuzima rezultate iz izvora i poredi ih sa predlogom; preuzima se samo ono što izabereš."
+          }
+        }
+      }
+    },
+    "https://…/search?q={q}" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…/search?q={q}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…/search?q={q}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…/search?q={q}"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…/search?q={q}"
+          }
+        }
+      }
+    },
+    "https://…/webhook/quellensuche" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…/webhook/quellensuche"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…/webhook/quellensuche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…/webhook/quellensuche"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "https://…/webhook/quellensuche"
+          }
+        }
+      }
+    },
     "Ich bin's, los geht's" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13509,6 +13770,35 @@
         }
       }
     },
+    "Im gemeinsamen Katalog gibt es Angaben" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The shared catalog has details"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le catalogue commun contient des informations"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il catalogo condiviso contiene dati"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zajednički katalog ima podatke"
+          }
+        }
+      }
+    },
     "Im Keller behalten" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13592,6 +13882,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Na stalku"
+          }
+        }
+      }
+    },
+    "In deinem Keller" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In your cellar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans ta cave"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nella tua cantina"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "U tvom podrumu"
           }
         }
       }
@@ -13769,6 +14088,35 @@
         }
       }
     },
+    "In meinen Keller aufnehmen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to my cellar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter à ma cave"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi alla mia cantina"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaj u moj podrum"
+          }
+        }
+      }
+    },
     "In meinen Keller übernehmen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13852,6 +14200,93 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Berba"
+          }
+        }
+      }
+    },
+    "Jahrgänge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vintages"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Millésimes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annate"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berbe"
+          }
+        }
+      }
+    },
+    "Jede Übernahme aus diesem Treffer nimmt das Foto der Quelle mit; es kommt in den Katalog, auch wenn dort oder im Vorschlag schon eines ist. Dein Foto im Keller bleibt unberührt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every take-over from this result also takes the photo from the source; it goes into the catalog, even if there is already one there or in the suggestion. Your photo in the cellar stays untouched."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque reprise depuis ce résultat emporte la photo de la source ; elle va dans le catalogue, même s’il y en a déjà une là ou dans la suggestion. Ta photo dans la cave reste intacte."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni acquisizione da questo risultato porta con sé la foto della fonte; finisce nel catalogo, anche se lì o nel suggerimento ce n’è già una. La tua foto in cantina resta intatta."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svako preuzimanje iz ovog rezultata preuzima i fotografiju iz izvora; ona ide u katalog, čak i ako tamo ili u predlogu već postoji jedna. Tvoja fotografija u podrumu ostaje netaknuta."
+          }
+        }
+      }
+    },
+    "Jede Zeile zeigt, wie viele Flaschen da sind. Wischst du eine Zeile nach rechts, buchst du eine getrunkene Flasche ab. Bei der letzten fragt die App, ob der Wein ins Archiv soll. Über „Filter“ grenzt du nach Land, Alkoholgehalt oder Trinkreife ein, unter „Bewertungen“ siehst du, was euch geschmeckt hat." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each row shows how many bottles there are. Swipe a row to the right to take off a bottle you drank. For the last one, the app asks whether the wine should go to the archive. Use “Filter” to narrow down by country, alcohol content or drinking window, and under “Ratings” you see what you both liked."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque ligne indique combien de bouteilles il y a. Balaie une ligne vers la droite pour retirer une bouteille bue. Pour la dernière, l’app demande si le vin doit aller aux archives. Avec « Filtre », tu restreins par pays, teneur en alcool ou maturité, et sous « Notes » tu vois ce qui vous a plu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni riga mostra quante bottiglie ci sono. Scorri una riga verso destra per scaricare una bottiglia bevuta. Per l’ultima l’app chiede se il vino deve andare in archivio. Con «Filtro» restringi per paese, gradazione o maturità, e sotto «Valutazioni» vedi che cosa vi è piaciuto."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svaki red pokazuje koliko je flaša tu. Prevlačenjem reda udesno skidaš popijenu flašu sa zalihe. Kod poslednje aplikacija pita da li vino ide u arhivu. Preko „Filter“ sužavaš izbor po zemlji, alkoholu ili zrelosti za piće, a pod „Ocene“ vidiš šta vam se dopalo."
           }
         }
       }
@@ -14055,6 +14490,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tanjir sa sirevima"
+          }
+        }
+      }
+    },
+    "Katalog" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catalogue"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catalogue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catalogo"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katalog"
           }
         }
       }
@@ -14460,6 +14924,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bez podatka"
+          }
+        }
+      }
+    },
+    "keine Angabe in der Quelle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not given in the source"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aucune indication dans la source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nessun dato nella fonte"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nema podatka u izvoru"
           }
         }
       }
@@ -15363,6 +15856,35 @@
         }
       }
     },
+    "Länder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Countries"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pays"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paesi"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zemlje"
+          }
+        }
+      }
+    },
     "Langer Abgang" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15533,6 +16055,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Popuni prazna polja"
+          }
+        }
+      }
+    },
+    "Lege dein Regal an, dann kannst du deine Flaschen darin einräumen und später wiederfinden." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set up your rack, then you can place your bottles in it and find them again later."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crée ton casier, puis tu pourras y ranger tes bouteilles et les retrouver plus tard."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea il tuo scaffale: potrai collocarvi le bottiglie e ritrovarle in seguito."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napravi svoj stalak, pa u njega možeš složiti flaše i kasnije ih naći."
           }
         }
       }
@@ -15971,6 +16522,35 @@
         }
       }
     },
+    "Mein Keller" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My cellar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ma cave"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mia cantina"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moj podrum"
+          }
+        }
+      }
+    },
     "Meine Bewertung ändern" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16054,6 +16634,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Najmanje dve flaše, inače nema šta da se bira."
+          }
+        }
+      }
+    },
+    "Mit der Quelle abgleichen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare with the source"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparer avec la source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confronta con la fonte"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uporedi sa izvorom"
           }
         }
       }
@@ -16406,6 +17015,35 @@
         }
       }
     },
+    "Namen eintragen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisir le nom"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci il nome"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unesi ime"
+          }
+        }
+      }
+    },
     "Netzwerkfehler: %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16609,6 +17247,93 @@
         }
       }
     },
+    "Nicht übernehmen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don’t take"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pas reprendre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non prendere"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne preuzimaj"
+          }
+        }
+      }
+    },
+    "Nicht verwenden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do not use"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne pas utiliser"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non usare"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ne koristi"
+          }
+        }
+      }
+    },
+    "Nichts gefunden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing found"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun résultat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun risultato"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ništa nije pronađeno"
+          }
+        }
+      }
+    },
     "Nichts gefunden." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16779,6 +17504,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Još nema predloga. Pošalji vino preko njegove stranice sa detaljima ili preko „Uporedi podrum“."
+          }
+        }
+      }
+    },
+    "Noch lagern" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep ageing"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À garder"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da conservare"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Još da odleži"
           }
         }
       }
@@ -17160,6 +17914,64 @@
         }
       }
     },
+    "Öffnen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvori"
+          }
+        }
+      }
+    },
+    "Öffnet das Formular, alles vorausgefüllt samt Foto." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the form with everything filled in, photo included."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre le formulaire, tout est prérempli, photo comprise."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre il modulo con tutto già compilato, foto inclusa."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvara formular sa svim popunjenim podacima, uključujući fotografiju."
+          }
+        }
+      }
+    },
     "Öffnet das Foto im Vollbild." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -17218,6 +18030,35 @@
         }
       }
     },
+    "Ohne Angabe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not specified"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans indication"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senza indicazione"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez podatka"
+          }
+        }
+      }
+    },
     "Ohne Foto erfassen" : {
       "localizations" : {
         "en" : {
@@ -17271,6 +18112,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bez berbe"
+          }
+        }
+      }
+    },
+    "Ohne Key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No key needed"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans clé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senza chiave"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez ključa"
           }
         }
       }
@@ -17358,6 +18228,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bez imena"
+          }
+        }
+      }
+    },
+    "Ohne Namen sieht niemand, von wem die Bewertung stammt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without a name, nobody can see who gave the rating."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans nom, personne ne voit de qui vient la note."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senza nome nessuno vede di chi è la valutazione."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez imena niko ne vidi čija je ocena."
           }
         }
       }
@@ -17645,6 +18544,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dobro odgovara"
+          }
+        }
+      }
+    },
+    "Passt keiner der Treffer, lässt sich die Suche im Browser ansehen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If none of the results fits, you can look at the search in the browser."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si aucun résultat ne convient, tu peux consulter la recherche dans le navigateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se nessun risultato va bene, puoi vedere la ricerca nel browser."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako nijedan rezultat ne odgovara, pretragu možeš pogledati u pregledniku."
+          }
+        }
+      }
+    },
+    "Passt keiner der Treffer, suche mit einem eigenen Begriff oder sieh dir die Suche im Browser an." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If none of the results fit, search with your own term or look at the search in the browser."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si aucun résultat ne convient, cherche avec ton propre terme ou consulte la recherche dans le navigateur."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se nessun risultato corrisponde, cerca con un termine tuo o guarda la ricerca nel browser."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako nijedan rezultat ne odgovara, pretraži sopstvenim pojmom ili pogledaj pretragu u pregledniku."
           }
         }
       }
@@ -18016,6 +18973,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proveravam %lld od %lld …"
+          }
+        }
+      }
+    },
+    "Quelle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonte"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izvor"
+          }
+        }
+      }
+    },
+    "Quellenabgleich" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source comparison"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparaison avec la source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confronto con la fonte"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poređenje sa izvorom"
           }
         }
       }
@@ -18501,6 +19516,35 @@
         }
       }
     },
+    "Rückseite aus dem Katalog" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back label from the catalog"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verso du catalogue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retro dal catalogo"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadnja strana iz kataloga"
+          }
+        }
+      }
+    },
     "Sag zum Beispiel: Lasagne, Raclette oder gegrillter Lachs." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -18815,6 +19859,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Švajcarska"
+          }
+        }
+      }
+    },
+    "Selbst suchen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search yourself"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chercher soi-même"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca da solo"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretraži sam"
           }
         }
       }
@@ -19379,6 +20452,93 @@
         }
       }
     },
+    "Suche im Browser" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browser search"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche dans le navigateur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca nel browser"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretraga u pregledniku"
+          }
+        }
+      }
+    },
+    "Suche in der Quelle …" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching the source …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche dans la source …"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca nella fonte …"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretraga u izvoru …"
+          }
+        }
+      }
+    },
+    "Suchen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chercher"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traži"
+          }
+        }
+      }
+    },
     "Südafrika" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19727,6 +20887,35 @@
         }
       }
     },
+    "Tipp schliessen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close tip"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer l’astuce"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiudi suggerimento"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatvori savet"
+          }
+        }
+      }
+    },
     "Tippe auf das Fach, aus dem du die Flasche nimmst. Der Bestand geht um eins runter und das Fach wird frei." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19781,6 +20970,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dodirni zvezdice"
+          }
+        }
+      }
+    },
+    "Tippe auf ein Land, um seine Weine zu sehen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a country to see its wines."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez un pays pour voir ses vins."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca un paese per vedere i suoi vini."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodirnite zemlju da vidite njena vina."
           }
         }
       }
@@ -19868,6 +21086,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dodirni vino, pa izaberi onoliko mesta koliko ima flaša – jedno do drugog ili razmaknuto. Ili dodirni slobodno mesto za jednu flašu."
+          }
+        }
+      }
+    },
+    "Tippe unten rechts auf die Kamera und fotografiere die Flasche, wie sie steht. Die App findet das Etikett selbst, liest Name, Jahrgang, Rebsorte und Region und füllt alles vor. Fotografierst du auch die Rückseite, kommen die Notizen gleich mit. Über das Plus oben rechts wählst du Fotos aus oder erfasst ohne Foto." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the camera at the bottom right and photograph the bottle as it stands. The app finds the label itself, reads name, vintage, grape and region and fills everything in. If you photograph the back label too, the notes come along. Use the plus at the top right to choose photos or to add a wine without a photo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touche l’appareil photo en bas à droite et photographie la bouteille telle qu’elle est. L’app trouve elle-même l’étiquette, lit le nom, le millésime, le cépage et la région et remplit tout. Si tu photographies aussi le verso, les notes suivent. Avec le plus en haut à droite, tu choisis des photos ou tu saisis sans photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca la fotocamera in basso a destra e fotografa la bottiglia così com’è. L’app trova da sola l’etichetta, legge nome, annata, vitigno e regione e compila tutto. Se fotografi anche il retro, arrivano anche le note. Con il più in alto a destra scegli le foto o inserisci senza foto."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodirni kameru dole desno i fotografiši flašu onako kako stoji. Aplikacija sama pronalazi etiketu, čita naziv, berbu, sortu i region i sve unapred popunjava. Ako fotografišeš i zadnju stranu, stižu i beleške. Preko plusa gore desno biraš fotografije ili uneseš vino bez fotografije."
           }
         }
       }
@@ -19978,6 +21225,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Touch ID"
+          }
+        }
+      }
+    },
+    "Treffer der Quelle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results from the source"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résultats de la source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risultati della fonte"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezultati iz izvora"
           }
         }
       }
@@ -20330,6 +21606,35 @@
         }
       }
     },
+    "Übernommen wird ins Formular, gespeichert erst mit „Sichern“. Notizen, Bewertungen und Bestand bleiben unberührt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes go into the form and are saved only with “Save”. Notes, ratings and stock stay untouched."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les changements vont dans le formulaire et ne sont enregistrés qu’avec « Enregistrer ». Notes, évaluations et stock restent intacts."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le modifiche vanno nel modulo e vengono salvate solo con «Salva». Note, valutazioni e scorta restano intatte."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promene idu u obrazac i čuvaju se tek sa „Sačuvaj“. Beleške, ocene i zalihe ostaju netaknute."
+          }
+        }
+      }
+    },
     "Übernommen wird ins Formular. Gespeichert wird erst mit „Aufnehmen“." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20555,6 +21860,64 @@
         }
       }
     },
+    "Verbindung steht (Testsuche: %lld Treffer)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection works (test search: %lld results)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion établie (recherche test : %lld résultats)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione stabilita (ricerca di prova: %lld risultati)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veza radi (probna pretraga: %lld rezultata)."
+          }
+        }
+      }
+    },
+    "Verbindung testen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test connection"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tester la connexion"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prova la connessione"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testiraj vezu"
+          }
+        }
+      }
+    },
     "Verstanden" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20580,6 +21943,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Razumem"
+          }
+        }
+      }
+    },
+    "Versuch es mit einem Teil des Namens, dem Produzenten, einer Rebsorte oder einer Region." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try part of the name, the producer, a grape or a region."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Essaie une partie du nom, le producteur, un cépage ou une région."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prova con una parte del nome, il produttore, un vitigno o una regione."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokušaj sa delom imena, proizvođačem, sortom ili regionom."
           }
         }
       }
@@ -21480,6 +22872,35 @@
         }
       }
     },
+    "Wein, Produzent, Rebsorte, Region" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine, producer, grape, region"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vin, producteur, cépage, région"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vino, produttore, vitigno, regione"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vino, proizvođač, sorta, region"
+          }
+        }
+      }
+    },
     "Weinart" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21509,6 +22930,35 @@
         }
       }
     },
+    "Weinarten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wine types"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Types de vin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipi di vino"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vrste vina"
+          }
+        }
+      }
+    },
     "Weindaten anhängen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21534,6 +22984,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Priloži podatke o vinu"
+          }
+        }
+      }
+    },
+    "Weine" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wines"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vins"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vini"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vina"
           }
         }
       }
@@ -21824,6 +23303,35 @@
         }
       }
     },
+    "Weitere Angaben" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More details"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres indications"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altri dati"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostali podaci"
+          }
+        }
+      }
+    },
     "Weitere Ansicht der %@ fotografieren" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -21854,6 +23362,7 @@
       }
     },
     "Weitere Wege" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -21877,6 +23386,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Drugi načini"
+          }
+        }
+      }
+    },
+    "Weitere Wege: Plus oben rechts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More ways: plus at the top right"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres possibilités : le plus en haut à droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altre possibilità: il più in alto a destra"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drugi načini: plus gore desno"
           }
         }
       }
@@ -22200,6 +23738,35 @@
         }
       }
     },
+    "Wird beim Aufnehmen im Katalog gespeichert." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Will be saved in the catalog when accepted."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sera enregistré dans le catalogue lors de l’acceptation."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verrà salvato nel catalogo all’accettazione."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čuva se u katalogu pri prihvatanju."
+          }
+        }
+      }
+    },
     "Wird mit Bestand 1 angelegt. Etikett, Notizen und Trinkreife kommen mit." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22480,6 +24047,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "npr. goveđe meso, tvrdi sir"
+          }
+        }
+      }
+    },
+    "Zeigen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prikaži"
           }
         }
       }
@@ -23149,1568 +24745,837 @@
         }
       }
     },
-    "Selbst suchen" : {
+    "Liest alles vom Etikett" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search yourself"
+            "value" : "Reads everything from the label"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chercher soi-même"
+            "value" : "Lit tout sur l’étiquette"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cerca da solo"
+            "value" : "Legge tutto dall’etichetta"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pretraži sam"
+            "value" : "Čita sve sa etikete"
           }
         }
       }
     },
-    "Passt keiner der Treffer, suche mit einem eigenen Begriff oder sieh dir die Suche im Browser an." : {
+    "Strichcode scannen" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If none of the results fit, search with your own term or look at the search in the browser."
+            "value" : "Scan barcode"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si aucun résultat ne convient, cherche avec ton propre terme ou consulte la recherche dans le navigateur."
+            "value" : "Scanner le code-barres"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se nessun risultato corrisponde, cerca con un termine tuo o guarda la ricerca nel browser."
+            "value" : "Scansiona codice a barre"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ako nijedan rezultat ne odgovara, pretraži sopstvenim pojmom ili pogledaj pretragu u pregledniku."
+            "value" : "Skeniraj bar-kod"
           }
         }
       }
     },
-    "Adresse der Browser-Suche eintragen" : {
+    "Sucht den Wein im Katalog" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter browser search address"
+            "value" : "Looks the wine up in the catalog"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saisir l’adresse de la recherche dans le navigateur"
+            "value" : "Cherche le vin dans le catalogue"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci l’indirizzo della ricerca nel browser"
+            "value" : "Cerca il vino nel catalogo"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unesi adresu pretrage u pregledniku"
+            "value" : "Traži vino u katalogu"
           }
         }
       }
     },
-    "Eigener Suchbegriff" : {
+    "Strichcode in den Rahmen halten" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your own search term"
+            "value" : "Hold the barcode inside the frame"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terme de recherche personnel"
+            "value" : "Place le code-barres dans le cadre"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Termine di ricerca personale"
+            "value" : "Inquadra il codice a barre nella cornice"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sopstveni pojam za pretragu"
+            "value" : "Drži bar-kod unutar okvira"
           }
         }
       }
     },
-    "Suchen" : {
+    "Ziffern eintippen" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Search"
+            "value" : "Type the digits"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chercher"
+            "value" : "Saisir les chiffres"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cerca"
+            "value" : "Digita le cifre"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Traži"
+            "value" : "Ukucaj cifre"
           }
         }
       }
     },
-    "Die Quelle liefert dazu nichts. Versuche es im Browser." : {
+    "Suche im Katalog …" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The source returns nothing for this. Try the browser."
+            "value" : "Searching the catalog …"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La source ne renvoie rien. Essaie dans le navigateur."
+            "value" : "Recherche dans le catalogue …"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La fonte non restituisce nulla. Prova nel browser."
+            "value" : "Ricerca nel catalogo …"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izvor za to ne vraća ništa. Pokušaj u pregledniku."
+            "value" : "Pretraga kataloga …"
           }
         }
       }
     },
-    "Suche im Browser" : {
+    "Kein gültiger Strichcode: 13 oder 8 Ziffern, und die letzte muss stimmen." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Browser search"
+            "value" : "Not a valid barcode: 13 or 8 digits, and the last one must match."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recherche dans le navigateur"
+            "value" : "Code-barres non valable : 13 ou 8 chiffres, et le dernier doit être juste."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ricerca nel browser"
+            "value" : "Codice a barre non valido: 13 o 8 cifre, e l’ultima deve essere giusta."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pretraga u pregledniku"
+            "value" : "Nije ispravan bar-kod: 13 ili 8 cifara, a poslednja mora da odgovara."
           }
         }
       }
     },
-    "„Abgleichen“ holt die Treffer der Quelle und stellt sie dem Vorschlag gegenüber; übernommen wird nur, was du wählst. „Im Browser suchen“ öffnet dieselbe Suche zum Vergleichen von Hand." : {
+    "Die 13 oder 8 Ziffern stehen unter den Strichen." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Compare” fetches the results from the source and sets them against the suggestion; only what you choose is taken over. “Search in browser” opens the same search for comparing by hand."
+            "value" : "The 13 or 8 digits are printed below the bars."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« Comparer » récupère les résultats de la source et les met en regard de la suggestion ; seul ce que tu choisis est repris. « Chercher dans le navigateur » ouvre la même recherche pour comparer à la main."
+            "value" : "Les 13 ou 8 chiffres figurent sous les barres."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Confronta» recupera i risultati della fonte e li affianca alla proposta; viene preso solo ciò che scegli. «Cerca nel browser» apre la stessa ricerca per confrontare a mano."
+            "value" : "Le 13 o 8 cifre si trovano sotto le barre."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Uporedi“ preuzima rezultate iz izvora i stavlja ih naspram predloga; preuzima se samo ono što izabereš. „Pretraži u pregledniku“ otvara istu pretragu za ručno poređenje."
+            "value" : "13 ili 8 cifara stoji ispod crtica."
           }
         }
       }
     },
-    "https://…/search?q={q}" : {
+    "Im Katalog suchen" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "https://…/search?q={q}"
+            "value" : "Search the catalog"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "https://…/search?q={q}"
+            "value" : "Chercher dans le catalogue"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "https://…/search?q={q}"
+            "value" : "Cerca nel catalogo"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "https://…/search?q={q}"
+            "value" : "Traži u katalogu"
           }
         }
       }
     },
-    "„{q}“ steht für den Suchbegriff. Vorgegeben ist die Suche der Quelle; hier lässt sich die Adresse ändern." : {
+    "Schon im Keller" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“{q}” stands for the search term. The source’s search is preset; you can change the address here."
+            "value" : "Already in the cellar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« {q} » représente le terme recherché. La recherche de la source est préréglée ; tu peux modifier l’adresse ici."
+            "value" : "Déjà dans la cave"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«{q}» sta per il termine di ricerca. È preimpostata la ricerca della fonte; qui puoi modificare l’indirizzo."
+            "value" : "Già in cantina"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„{q}“ označava pojam za pretragu. Unapred je podešena pretraga izvora; ovde možeš promeniti adresu."
+            "value" : "Već u podrumu"
           }
         }
       }
     },
-    "Alle übernehmen" : {
+    "Im Katalog gefunden" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Take all"
+            "value" : "Found in the catalog"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tout reprendre"
+            "value" : "Trouvé dans le catalogue"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prendi tutto"
+            "value" : "Trovato nel catalogo"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preuzmi sve"
+            "value" : "Pronađeno u katalogu"
           }
         }
       }
     },
-    "Bei dir:" : {
+    "Welcher Jahrgang?" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yours:"
+            "value" : "Which vintage?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chez toi :"
+            "value" : "Quel millésime ?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il tuo:"
+            "value" : "Quale annata?"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kod tebe:"
+            "value" : "Koja berba?"
           }
         }
       }
     },
-    "Ergänzen" : {
+    "Schon im Keller: %lld Flaschen" : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Schon im Keller: %lld Flasche"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Schon im Keller: %lld Flaschen"
+                }
+              }
+            }
+          }
+        },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fill in"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Already in the cellar: %lld bottle"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Already in the cellar: %lld bottles"
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compléter"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Déjà dans la cave : %lld bouteille"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Déjà dans la cave : %lld bouteilles"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Déjà dans la cave : %lld bouteilles"
+                }
+              }
+            }
           }
         },
         "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Integra"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Già in cantina: %lld bottiglia"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Già in cantina: %lld bottiglie"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Già in cantina: %lld bottiglie"
+                }
+              }
+            }
           }
         },
         "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dopuni"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Već u podrumu: %lld boca"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Već u podrumu: %lld boce"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Već u podrumu: %lld boca"
+                }
+              }
+            }
           }
         }
       }
     },
-    "Im gemeinsamen Katalog gibt es Angaben" : {
+    "Eine Flasche dazu" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The shared catalog has details"
+            "value" : "Add one bottle"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le catalogue commun contient des informations"
+            "value" : "Ajouter une bouteille"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il catalogo condiviso contiene dati"
+            "value" : "Aggiungi una bottiglia"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zajednički katalog ima podatke"
+            "value" : "Dodaj jednu bocu"
           }
         }
       }
     },
-    "Nicht übernehmen" : {
+    "Trotzdem neu erfassen" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Don’t take"
+            "value" : "Add as new wine anyway"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ne pas reprendre"
+            "value" : "Enregistrer quand même comme nouveau"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non prendere"
+            "value" : "Registra comunque come nuovo"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ne preuzimaj"
+            "value" : "Ipak unesi kao novo"
           }
         }
       }
     },
-    "Übernommen wird ins Formular, gespeichert erst mit „Sichern“. Notizen, Bewertungen und Bestand bleiben unberührt." : {
+    "In den Keller legen" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Changes go into the form and are saved only with “Save”. Notes, ratings and stock stay untouched."
+            "value" : "Add to cellar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les changements vont dans le formulaire et ne sont enregistrés qu’avec « Enregistrer ». Notes, évaluations et stock restent intacts."
+            "value" : "Mettre en cave"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le modifiche vanno nel modulo e vengono salvate solo con «Salva». Note, valutazioni e scorta restano intatte."
+            "value" : "Metti in cantina"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Promene idu u obrazac i čuvaju se tek sa „Sačuvaj“. Beleške, ocene i zalihe ostaju netaknute."
+            "value" : "Stavi u podrum"
           }
         }
       }
     },
-    "Tippe auf ein Land, um seine Weine zu sehen." : {
+    "Anderen Strichcode scannen" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap a country to see its wines."
+            "value" : "Scan another barcode"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touchez un pays pour voir ses vins."
+            "value" : "Scanner un autre code-barres"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tocca un paese per vedere i suoi vini."
+            "value" : "Scansiona un altro codice a barre"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dodirnite zemlju da vidite njena vina."
+            "value" : "Skeniraj drugi bar-kod"
           }
         }
       }
     },
-    "Berater" : {
+    "Noch nicht im Katalog" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Advisor"
+            "value" : "Not in the catalog yet"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conseiller"
+            "value" : "Pas encore dans le catalogue"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Consulente"
+            "value" : "Non ancora nel catalogo"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Savetnik"
+            "value" : "Još nije u katalogu"
           }
         }
       }
     },
-    "Getrunken? Nach rechts wischen" : {
+    "Erfasse den Wein mit einem Foto vom Etikett. Der Strichcode wird mitgespeichert, damit ihn der Nächste findet." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drank one? Swipe right"
+            "value" : "Add the wine with a photo of the label. The barcode is saved with it so the next person finds it."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu une bouteille ? Balaie vers la droite"
+            "value" : "Enregistre le vin avec une photo de l’étiquette. Le code-barres est enregistré avec, pour que le suivant le trouve."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bevuta una bottiglia? Scorri verso destra"
+            "value" : "Registra il vino con una foto dell’etichetta. Il codice a barre viene salvato insieme, così il prossimo lo trova."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Popijeno? Prevuci udesno"
+            "value" : "Unesi vino uz fotografiju etikete. Bar-kod se čuva uz njega, da bi ga sledeći pronašao."
           }
         }
       }
     },
-    "Jede Zeile zeigt, wie viele Flaschen da sind. Wischst du eine Zeile nach rechts, buchst du eine getrunkene Flasche ab. Bei der letzten fragt die App, ob der Wein ins Archiv soll. Über „Filter“ grenzt du nach Land, Alkoholgehalt oder Trinkreife ein, unter „Bewertungen“ siehst du, was euch geschmeckt hat." : {
+    "Eine Flasche dazugebucht" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each row shows how many bottles there are. Swipe a row to the right to take off a bottle you drank. For the last one, the app asks whether the wine should go to the archive. Use “Filter” to narrow down by country, alcohol content or drinking window, and under “Ratings” you see what you both liked."
+            "value" : "One bottle added"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque ligne indique combien de bouteilles il y a. Balaie une ligne vers la droite pour retirer une bouteille bue. Pour la dernière, l’app demande si le vin doit aller aux archives. Avec « Filtre », tu restreins par pays, teneur en alcool ou maturité, et sous « Notes » tu vois ce qui vous a plu."
+            "value" : "Une bouteille ajoutée"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogni riga mostra quante bottiglie ci sono. Scorri una riga verso destra per scaricare una bottiglia bevuta. Per l’ultima l’app chiede se il vino deve andare in archivio. Con «Filtro» restringi per paese, gradazione o maturità, e sotto «Valutazioni» vedi che cosa vi è piaciuto."
+            "value" : "Una bottiglia aggiunta"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Svaki red pokazuje koliko je flaša tu. Prevlačenjem reda udesno skidaš popijenu flašu sa zalihe. Kod poslednje aplikacija pita da li vino ide u arhivu. Preko „Filter“ sužavaš izbor po zemlji, alkoholu ili zrelosti za piće, a pod „Ocene“ vidiš šta vam se dopalo."
+            "value" : "Dodata jedna boca"
           }
         }
       }
     },
-    "Tipp schliessen" : {
+    "%@: jetzt %lld Flaschen im Keller." : {
       "extractionState" : "manual",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: jetzt %lld Flasche im Keller."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: jetzt %lld Flaschen im Keller."
+                }
+              }
+            }
+          }
+        },
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close tip"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: now %lld bottle in the cellar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: now %lld bottles in the cellar."
+                }
+              }
+            }
           }
         },
         "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fermer l’astuce"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ : désormais %lld bouteille en cave."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ : désormais %lld bouteilles en cave."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ : désormais %lld bouteilles en cave."
+                }
+              }
+            }
           }
         },
         "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiudi suggerimento"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: ora %lld bottiglia in cantina."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: ora %lld bottiglie in cantina."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: ora %lld bottiglie in cantina."
+                }
+              }
+            }
           }
         },
         "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zatvori savet"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: sada %lld boca u podrumu."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: sada %lld boce u podrumu."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: sada %lld boca u podrumu."
+                }
+              }
+            }
           }
         }
       }
     },
-    "Ändern" : {
+    "Neue Weine: Flasche unten rechts" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change"
+            "value" : "New wines: bottle at bottom right"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modifier"
+            "value" : "Nouveaux vins : bouteille en bas à droite"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Modifica"
+            "value" : "Nuovi vini: bottiglia in basso a destra"
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Izmeni"
+            "value" : "Nova vina: boca dole desno"
           }
         }
       }
     },
-    "Namen eintragen" : {
+    "Dort stehen alle Wege: Etikett fotografieren, Strichcode scannen, ein Foto aus der Mediathek oder ganz ohne Foto." : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add name"
+            "value" : "Every way is there: photograph the label, scan the barcode, pick a photo from your library or add one without a photo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saisir le nom"
+            "value" : "Tous les chemins y sont : photographier l’étiquette, scanner le code-barres, une photo de la photothèque ou sans photo."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci il nome"
+            "value" : "Lì trovi tutte le strade: fotografare l’etichetta, scansionare il codice a barre, una foto dalla libreria o senza foto."
           }
         },
         "sr-Latn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unesi ime"
-          }
-        }
-      }
-    },
-    "Ohne Namen sieht niemand, von wem die Bewertung stammt." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Without a name, nobody can see who gave the rating."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sans nom, personne ne voit de qui vient la note."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Senza nome nessuno vede di chi è la valutazione."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez imena niko ne vidi čija je ocena."
-          }
-        }
-      }
-    },
-    "Weitere Angaben" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "More details"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autres indications"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Altri dati"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ostali podaci"
-          }
-        }
-      }
-    },
-    "bis" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "to"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "à"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "a"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "do"
-          }
-        }
-      }
-    },
-    "Alkohol und Strichcode liest der Scan vom Etikett. Die Trinkreife sagt dem Berater, welche Flaschen dran sind." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The scan reads alcohol and barcode from the label. The drinking window tells the advisor which bottles are due."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le scan lit l’alcool et le code-barres sur l’étiquette. La maturité indique au conseiller quelles bouteilles sont à boire."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La scansione legge alcol e codice a barre dall’etichetta. La maturità dice al consulente quali bottiglie sono da bere."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skeniranje čita alkohol i bar-kod sa etikete. Zrelost za piće kaže savetniku koje flaše su na redu."
-          }
-        }
-      }
-    },
-    "Lege dein Regal an, dann kannst du deine Flaschen darin einräumen und später wiederfinden." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Set up your rack, then you can place your bottles in it and find them again later."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crée ton casier, puis tu pourras y ranger tes bouteilles et les retrouver plus tard."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crea il tuo scaffale: potrai collocarvi le bottiglie e ritrovarle in seguito."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Napravi svoj stalak, pa u njega možeš složiti flaše i kasnije ih naći."
-          }
-        }
-      }
-    },
-    "Hast du auf einem anderen Gerät schon eines eingerichtet, warte kurz – es kommt über iCloud von selbst." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If you have already set one up on another device, wait a moment – it arrives by itself via iCloud."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si tu en as déjà configuré un sur un autre appareil, patiente un instant – il arrive tout seul via iCloud."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se ne hai già impostato uno su un altro dispositivo, aspetta un momento: arriva da solo tramite iCloud."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ako si već podesio stalak na drugom uređaju, sačekaj malo – stiže sam preko iCloud-a."
-          }
-        }
-      }
-    },
-    "Bis zu drei Weine aus deinem Keller, mit Begründung und Serviertipp." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Up to three wines from your cellar, with reasons and a serving tip."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jusqu’à trois vins de ta cave, avec explication et conseil de service."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fino a tre vini dalla tua cantina, con motivazione e consiglio di servizio."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do tri vina iz tvog podruma, sa obrazloženjem i savetom za služenje."
-          }
-        }
-      }
-    },
-    "Mein Keller" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My cellar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ma cave"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La mia cantina"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moj podrum"
-          }
-        }
-      }
-    },
-    "Katalog" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Catalogue"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Catalogue"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Catalogo"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Katalog"
-          }
-        }
-      }
-    },
-    "Bewertung im Schnitt" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Average rating"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Note moyenne"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Valutazione media"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prosečna ocena"
-          }
-        }
-      }
-    },
-    "Weinarten" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wine types"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Types de vin"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tipi di vino"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vrste vina"
-          }
-        }
-      }
-    },
-    "Noch lagern" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep ageing"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "À garder"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Da conservare"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Još da odleži"
-          }
-        }
-      }
-    },
-    "Ohne Angabe" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not specified"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sans indication"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Senza indicazione"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez podatka"
-          }
-        }
-      }
-    },
-    "Länder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Countries"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pays"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Paesi"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zemlje"
-          }
-        }
-      }
-    },
-    "Jahrgänge" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vintages"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Millésimes"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annate"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Berbe"
-          }
-        }
-      }
-    },
-    "Zeigen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prikaži"
-          }
-        }
-      }
-    },
-    "Weine" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wines"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vins"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vini"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vina"
-          }
-        }
-      }
-    },
-    "Ohne Key" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No key needed"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sans clé"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Senza chiave"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez ključa"
-          }
-        }
-      }
-    },
-    "Weitere Wege: Plus oben rechts" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "More ways: plus at the top right"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autres possibilités : le plus en haut à droite"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Altre possibilità: il più in alto a destra"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drugi načini: plus gore desno"
-          }
-        }
-      }
-    },
-    "Tippe unten rechts auf die Kamera und fotografiere die Flasche, wie sie steht. Die App findet das Etikett selbst, liest Name, Jahrgang, Rebsorte und Region und füllt alles vor. Fotografierst du auch die Rückseite, kommen die Notizen gleich mit. Über das Plus oben rechts wählst du Fotos aus oder erfasst ohne Foto." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap the camera at the bottom right and photograph the bottle as it stands. The app finds the label itself, reads name, vintage, grape and region and fills everything in. If you photograph the back label too, the notes come along. Use the plus at the top right to choose photos or to add a wine without a photo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touche l’appareil photo en bas à droite et photographie la bouteille telle qu’elle est. L’app trouve elle-même l’étiquette, lit le nom, le millésime, le cépage et la région et remplit tout. Si tu photographies aussi le verso, les notes suivent. Avec le plus en haut à droite, tu choisis des photos ou tu saisis sans photo."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tocca la fotocamera in basso a destra e fotografa la bottiglia così com’è. L’app trova da sola l’etichetta, legge nome, annata, vitigno e regione e compila tutto. Se fotografi anche il retro, arrivano anche le note. Con il più in alto a destra scegli le foto o inserisci senza foto."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dodirni kameru dole desno i fotografiši flašu onako kako stoji. Aplikacija sama pronalazi etiketu, čita naziv, berbu, sortu i region i sve unapred popunjava. Ako fotografišeš i zadnju stranu, stižu i beleške. Preko plusa gore desno biraš fotografije ili uneseš vino bez fotografije."
-          }
-        }
-      }
-    },
-    "Flaschenfoto" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bottle photo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Photo de la bouteille"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Foto della bottiglia"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotografija flaše"
-          }
-        }
-      }
-    },
-    "In deinem Keller" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In your cellar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dans ta cave"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nella tua cantina"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "U tvom podrumu"
-          }
-        }
-      }
-    },
-    "Öffnen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otvori"
-          }
-        }
-      }
-    },
-    "Andere Jahrgänge im Katalog" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Other vintages in the catalogue"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autres millésimes dans le catalogue"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Altre annate nel catalogo"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Druge berbe u katalogu"
-          }
-        }
-      }
-    },
-    "In meinen Keller aufnehmen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add to my cellar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter à ma cave"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiungi alla mia cantina"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dodaj u moj podrum"
-          }
-        }
-      }
-    },
-    "Öffnet das Formular, alles vorausgefüllt samt Foto." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens the form with everything filled in, photo included."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvre le formulaire, tout est prérempli, photo comprise."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apre il modulo con tutto già compilato, foto inclusa."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otvara formular sa svim popunjenim podacima, uključujući fotografiju."
-          }
-        }
-      }
-    },
-    "Wein, Produzent, Rebsorte, Region" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wine, producer, grape, region"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vin, producteur, cépage, région"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vino, produttore, vitigno, regione"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vino, proizvođač, sorta, region"
-          }
-        }
-      }
-    },
-    "Nichts gefunden" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing found"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun résultat"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessun risultato"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ništa nije pronađeno"
-          }
-        }
-      }
-    },
-    "Versuch es mit einem Teil des Namens, dem Produzenten, einer Rebsorte oder einer Region." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try part of the name, the producer, a grape or a region."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Essaie une partie du nom, le producteur, un cépage ou une région."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prova con una parte del nome, il produttore, un vitigno o una regione."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokušaj sa delom imena, proizvođačem, sortom ili regionom."
-          }
-        }
-      }
-    },
-    "Die ersten %lld Treffer. Mit einem weiteren Wort wird die Liste kürzer." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The first %lld results. Another word makes the list shorter."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les %lld premiers résultats. Un mot de plus raccourcit la liste."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I primi %lld risultati. Un'altra parola accorcia l'elenco."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prvih %lld rezultata. Još jedna reč skraćuje listu."
-          }
-        }
-      }
-    },
-    "· ähnlich geschrieben" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "· similar spelling"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "· orthographe proche"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "· grafia simile"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "· slično napisano"
+            "value" : "Tu su svi načini: fotografiši etiketu, skeniraj bar-kod, fotografija iz biblioteke ili bez fotografije."
           }
         }
       }

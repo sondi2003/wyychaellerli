@@ -1,0 +1,47 @@
+{
+  "name": "Katalog pruefen (nur lesen)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "name": "Von Hand starten",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Katalog pruefen (nur lesen): zaehlt in einer Umgebung die Eintraege je Herkunft, mit und ohne Strichcode,\n// und zeigt auf Wunsch die Eintraege, deren Name oder Strichcode SUCHE enthaelt. Schreibt nichts.\n// Umgebungsvariablen: Production CK_KEY_ID + CK_PRIVATE_KEY, Development CK_KEY_ID_DEV + CK_PRIVATE_KEY_DEV.\n// Benoetigt: NODE_FUNCTION_ALLOW_BUILTIN=crypto\n\n// ===== Einstellungen =====\nconst ZIEL = 'production';   // oder 'development'\nconst SUCHE = '';            // z. B. ein Teil des Weinnamens oder ein Strichcode; leer = keine Liste\n// ==========================\n\nconst crypto = require('crypto');\nconst DEV = ZIEL === 'development';\nconst KEY_ID = DEV ? $env.CK_KEY_ID_DEV : $env.CK_KEY_ID;\nconst RAW = DEV ? $env.CK_PRIVATE_KEY_DEV : $env.CK_PRIVATE_KEY;\nconst BASE = `/database/1/iCloud.com.sondinetwork.weinkeller.app/${ZIEL}/public`;\n\nconst loadKey = raw => {\n  let s = String(raw || '').replace(/\\\\n/g, '\\n').trim().replace(/^[\"']|[\"']$/g, '').trim();\n  const m = s.match(/-----BEGIN ([A-Z ]+)-----([\\s\\S]*?)-----END \\1-----/);\n  const body = (m ? m[2] : s).replace(/\\s+/g, '');\n  for (const kind of (m ? [m[1]] : ['EC PRIVATE KEY', 'PRIVATE KEY'])) {\n    const pem = `-----BEGIN ${kind}-----\\n${body.match(/.{1,64}/g)?.join('\\n') || ''}\\n-----END ${kind}-----\\n`;\n    try { crypto.createPrivateKey(pem); return pem; } catch (e) { /* naechste Form */ }\n  }\n  throw new Error('Privater Schluessel nicht lesbar (' + (DEV ? 'CK_PRIVATE_KEY_DEV' : 'CK_PRIVATE_KEY') + ').');\n};\n\nconst fold = s => String(s || '').normalize('NFD').replace(/\\p{M}/gu, '').toLowerCase();\n\ntry {\n  if (!KEY_ID) throw new Error((DEV ? 'CK_KEY_ID_DEV' : 'CK_KEY_ID') + ' fehlt.');\n  const PEM = loadKey(RAW);\n  const ck = async (subpath, payload) => {\n    const body = JSON.stringify(payload);\n    const date = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');\n    const hash = crypto.createHash('sha256').update(body).digest('base64');\n    const signature = crypto.createSign('sha256').update(`${date}:${hash}:${BASE}${subpath}`).sign(PEM, 'base64');\n    const res = await this.helpers.httpRequest({\n      method: 'POST', url: 'https://api.apple-cloudkit.com' + BASE + subpath, body, json: false,\n      ignoreHttpStatusErrors: true, returnFullResponse: true,\n      headers: { 'Content-Type': 'text/plain', 'X-Apple-CloudKit-Request-KeyID': KEY_ID,\n        'X-Apple-CloudKit-Request-ISO8601Date': date, 'X-Apple-CloudKit-Request-SignatureV1': signature },\n    });\n    const text = Buffer.isBuffer(res.body) ? res.body.toString('utf8') : res.body;\n    const parsed = typeof text === 'string' ? JSON.parse(text) : (text || {});\n    if (parsed.serverErrorCode || res.statusCode >= 400) throw new Error(`CloudKit ${ZIEL} ${res.statusCode}: ${parsed.serverErrorCode || ''} ${parsed.reason || ''}`);\n    return parsed;\n  };\n\n  const all = [];\n  let marker;\n  do {\n    const payload = { query: { recordType: 'CatalogWine' }, resultsLimit: 200,\n      desiredKeys: ['name', 'producer', 'vintage', 'source', 'gtins', 'adminEdited'] };\n    if (marker) payload.continuationMarker = marker;\n    const res = await ck('/records/query', payload);\n    for (const r of res.records || []) {\n      if (r.serverErrorCode) continue;\n      const v = k => r.fields?.[k]?.value;\n      all.push({ id: r.recordName, name: v('name') || '', producer: v('producer') || '', vintage: Number(v('vintage') || 0),\n        source: v('source') || '(leer)', gtins: v('gtins') || [], geaendert: new Date(r.modified?.timestamp || 0).toISOString().slice(0, 16) });\n    }\n    marker = res.continuationMarker;\n  } while (marker);\n\n  const proHerkunft = {};\n  for (const e of all) {\n    const p = proHerkunft[e.source] ||= { mitStrichcode: 0, ohne: 0 };\n    e.gtins.length ? p.mitStrichcode++ : p.ohne++;\n  }\n  const q = fold(SUCHE).trim();\n  const treffer = q ? all.filter(e => fold(e.producer + ' ' + e.name).includes(q) || e.gtins.some(g => g.includes(q))) : [];\n  const zuletzt = [...all].sort((a, b) => b.geaendert.localeCompare(a.geaendert)).slice(0, 5)\n    .map(e => `${e.geaendert}  ${e.source}  ${e.name} ${e.vintage || ''}  [${e.gtins.join(', ')}]`);\n\n  return [{ json: {\n    ziel: ZIEL, eintraege: all.length,\n    mitStrichcode: all.filter(e => e.gtins.length).length,\n    proHerkunft, zuletztGeaendert: zuletzt,\n    suche: SUCHE, treffer: treffer.slice(0, 50).map(e => `${e.source}  ${e.producer ? e.producer + ' | ' : ''}${e.name} ${e.vintage || 'o. J.'}  [${e.gtins.join(', ') || 'kein Strichcode'}]  ${e.id}`),\n  } }];\n} catch (e) {\n  return [{ json: { ziel: ZIEL, fehler: String(e.message) } }];\n}\n"
+      },
+      "id": "a1000000-0000-4000-8000-000000000002",
+      "name": "Katalog lesen und zaehlen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Von Hand starten": {
+      "main": [
+        [
+          {
+            "node": "Katalog lesen und zaehlen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
