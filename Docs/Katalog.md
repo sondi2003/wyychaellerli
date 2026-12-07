@@ -172,7 +172,7 @@ Cicero aus dem Test ist nur in Development.
 
 ## Strichcode (seit 3.11.2026)
 
-- **Lesen**: `BarcodeReader` (Vision, `VNDetectBarcodesRequest`, EAN-13 und EAN-8) liest den
+- **Lesen**: `BarcodeReader` (Vision, `VNDetectBarcodesRequest`, EAN-13 und EAN-8, dazu QR und DataMatrix nach GS1) liest den
   Code aus denselben Fotos wie den Text, Rückseite zuerst. Gespeichert wird nur, was die
   Prüfziffer besteht (`Barcode.normalized`); UPC-A wird zum EAN-13 mit führender Null.
 - **Felder**: `Wine.barcode` (Core Data, Standard leer), `CatalogWine.gtins` (Liste),

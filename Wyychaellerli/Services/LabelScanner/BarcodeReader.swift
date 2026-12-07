@@ -3,7 +3,8 @@ import Foundation
 import OSLog
 import Vision
 
-/// Liest den Strichcode (EAN-13, EAN-8) aus den Etikettfotos – auf dem Gerät, ohne Netz.
+/// Liest den Strichcode (EAN-13, EAN-8) oder die Artikelnummer aus einem 2D-Code nach GS1
+/// (QR, DataMatrix) aus den Etikettfotos – auf dem Gerät, ohne Netz.
 ///
 /// Er steht meist auf der Rückseite und kommt aus denselben Fotos wie der Text: Der Scan
 /// verlangt keinen zusätzlichen Schritt. Eine Amerika-Flasche mit UPC-A liest die Kamera
@@ -32,7 +33,7 @@ enum BarcodeReader {
 
     private static func detect(in image: CGImage, orientation: CGImagePropertyOrientation) -> String? {
         let request = VNDetectBarcodesRequest()
-        request.symbologies = [.ean13, .ean8]
+        request.symbologies = [.ean13, .ean8, .qr, .dataMatrix]
         let handler = VNImageRequestHandler(cgImage: image, orientation: orientation)
         do {
             try handler.perform([request])
@@ -40,8 +41,14 @@ enum BarcodeReader {
             logger.info("Strichcode-Suche fehlgeschlagen: \(error.localizedDescription, privacy: .public)")
             return nil
         }
-        for observation in request.results ?? [] {
-            let code = Barcode.normalized(observation.payloadStringValue ?? "")
+        // Strichcodes zuerst; ein QR zum E-Label trägt meist keine Nummer.
+        let twoDimensional: Set<VNBarcodeSymbology> = [.qr, .dataMatrix]
+        let ordered = (request.results ?? []).sorted {
+            !twoDimensional.contains($0.symbology) && twoDimensional.contains($1.symbology)
+        }
+        for observation in ordered {
+            let code = Barcode.fromScan(observation.payloadStringValue ?? "",
+                                        isTwoDimensional: twoDimensional.contains(observation.symbology))
             if !code.isEmpty { return code }
         }
         return nil

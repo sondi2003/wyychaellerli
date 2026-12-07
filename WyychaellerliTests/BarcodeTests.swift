@@ -207,3 +207,49 @@ struct BarcodeTests {
         #expect(bad.barcode.isEmpty)
     }
 }
+
+/// 2D-Codes nach GS1 (QR mit Digital Link, DataMatrix): nur die Artikelnummer zählt.
+@Suite("Strichcode: 2D-Codes")
+struct TwoDimensionalCodeTests {
+
+    @Test("GS1 Digital Link: die Nummer nach /01/")
+    func digitalLink() {
+        #expect(Barcode.fromTwoDimensional("https://id.gs1.org/01/04006381333931") == "4006381333931")
+        #expect(Barcode.fromTwoDimensional("https://wein.example.ch/01/04006381333931/10/L23?17=281231") == "4006381333931")
+        #expect(Barcode.fromTwoDimensional("https://wein.example.ch/01/4006381333931") == "4006381333931")
+        #expect(Barcode.fromTwoDimensional("https://wein.example.ch/01/00000096385074") == "96385074")
+    }
+
+    @Test("GS1-Elementfolge aus DataMatrix, roh und lesbar")
+    func elementString() {
+        #expect(Barcode.fromTwoDimensional("]d20104006381333931\u{1D}10L23") == "4006381333931")
+        #expect(Barcode.fromTwoDimensional("\u{1D}010400638133393117281231") == "4006381333931")
+        #expect(Barcode.fromTwoDimensional("0104006381333931") == "4006381333931")
+        #expect(Barcode.fromTwoDimensional("(01)04006381333931(10)L23") == "4006381333931")
+    }
+
+    @Test("E-Label und andere Adressen ohne /01/ fallen weg, auch mit 13 Ziffern darin")
+    func noArticleNumber() {
+        #expect(Barcode.fromTwoDimensional("https://elabel.example.com/p/4006381333931").isEmpty)
+        #expect(Barcode.fromTwoDimensional("https://weingut.example.ch/?code=4006381333931").isEmpty)
+        #expect(Barcode.fromTwoDimensional("4006381333931").isEmpty)
+        #expect(Barcode.fromTwoDimensional("ftp://example.com/01/04006381333931").isEmpty)
+        #expect(Barcode.fromTwoDimensional("").isEmpty)
+    }
+
+    @Test("Falsche Prüfziffer oder Karton statt Flasche fallen weg")
+    func invalid() {
+        #expect(Barcode.fromTwoDimensional("https://id.gs1.org/01/04006381333932").isEmpty)
+        #expect(Barcode.fromTwoDimensional("0104006381333932").isEmpty)
+        // Führende 1: Gebinde. Die Prüfziffer stimmt, gemeint ist aber nicht die Flasche.
+        #expect(Barcode.fromTwoDimensional("https://id.gs1.org/01/14006381333938").isEmpty)
+        #expect(Barcode.fromTwoDimensional("01040063813339").isEmpty)
+    }
+
+    @Test("Strichcodes aus der Kamera werden weiter wie getippte geprüft")
+    func fromScan() {
+        #expect(Barcode.fromScan("4006381333931", isTwoDimensional: false) == "4006381333931")
+        #expect(Barcode.fromScan("4006381333931", isTwoDimensional: true).isEmpty)
+        #expect(Barcode.fromScan("]d20104006381333931", isTwoDimensional: true) == "4006381333931")
+    }
+}
