@@ -67,16 +67,6 @@ struct CatalogSettingsSection: View {
                 } label: {
                     Label("Katalog verwalten", systemImage: "books.vertical")
                 }
-                NavigationLink {
-                    ReferenceSettingsView()
-                } label: {
-                    HStack {
-                        Label("Quellenabgleich", systemImage: "arrow.left.arrow.right")
-                        Spacer()
-                        Text(ReferenceLookupSettings.isConfigured ? tr("Eingerichtet") : tr("Nicht eingerichtet"))
-                            .foregroundStyle(.secondary)
-                    }
-                }
                 // Dass dieser Bereich **sichtbar** ist, beweist nichts: Er hängt an einem
                 // Datensatz, den jeder lesen darf. Ob die Rolle „Admin“ wirkt, zeigt nur ein
                 // Schreibversuch.

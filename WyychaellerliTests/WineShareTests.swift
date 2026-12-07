@@ -39,9 +39,9 @@ struct WineShareTests {
     @Test("Der eigene Hinweis und der Absender stehen dabei")
     func commentAndSender() {
         let context = TestStack.makeContext()
-        let share = makeShare(in: context, comment: "Gibt's bei Denner für 12.90", sender: "Richard")
+        let share = makeShare(in: context, comment: "Gibt's im Angebot für 12.90", sender: "Richard")
 
-        #expect(share.messageText.contains("Gibt's bei Denner für 12.90"))
+        #expect(share.messageText.contains("Gibt's im Angebot für 12.90"))
         #expect(share.messageText.contains("Von Richard"))
     }
 

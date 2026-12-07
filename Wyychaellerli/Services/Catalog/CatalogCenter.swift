@@ -351,10 +351,9 @@ final class CatalogCenter {
     }
 
     /// Nimmt alle Vorschläge einer Gruppe als einen Eintrag auf.
-    /// - `photo`: ein vom Admin gewähltes Foto (aus der Quelle); es ersetzt ein vorhandenes im Katalog.
-    func accept(_ group: [CatalogSubmission], as entry: CatalogWine, photo: Data? = nil) async throws {
-        let image = photo ?? group.lazy.compactMap(\.labelImageData).first
-        try await store.accept(group.map(\.id), as: entry, labelImageData: image, replacingImage: photo != nil)
+    func accept(_ group: [CatalogSubmission], as entry: CatalogWine) async throws {
+        let image = group.lazy.compactMap(\.labelImageData).first
+        try await store.accept(group.map(\.id), as: entry, labelImageData: image)
         markDecided(group)
         applyLocally(adding: entry)
     }

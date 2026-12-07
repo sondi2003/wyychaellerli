@@ -168,9 +168,6 @@ struct AdminSubmissionEditor: View {
     @State private var isWorking = false
     @State private var isConfirmingReject = false
     @State private var errorMessage: String?
-    @State private var isShowingReference = false
-    /// Foto der Quelle, das beim Aufnehmen im Katalog gespeichert wird (auch wenn schon eines da ist).
-    @State private var referencePhoto: Data?
 
     init(group: SubmissionGroup, onDecided: @escaping (SubmissionGroup) -> Void) {
         self.group = group
@@ -180,7 +177,7 @@ struct AdminSubmissionEditor: View {
 
     var body: some View {
         Form {
-            if let data = referencePhoto ?? group.labelImageData, let image = UIImage(data: data) {
+            if let data = group.labelImageData, let image = UIImage(data: data) {
                 Section {
                     Image(uiImage: image)
                         .resizable()
@@ -188,12 +185,6 @@ struct AdminSubmissionEditor: View {
                         .frame(maxWidth: .infinity, maxHeight: 200)
                         .clipShape(RoundedRectangle(cornerRadius: Brand.Radius.medium, style: .continuous))
                         .labelLens(data)
-                    if referencePhoto != nil {
-                        Label("Foto der Quelle: wird im Katalog gespeichert und ersetzt ein vorhandenes.", systemImage: "photo.badge.checkmark")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                        Button("Foto der Quelle nicht verwenden", role: .destructive) { referencePhoto = nil }
-                    }
                 }
             }
 
@@ -212,21 +203,6 @@ struct AdminSubmissionEditor: View {
                         }
                     }
                 }
-            }
-
-            Section {
-                Button {
-                    isShowingReference = true
-                } label: {
-                    Label("Mit der Quelle abgleichen", systemImage: "arrow.left.arrow.right")
-                }
-                if let url = ReferenceLookupSettings.browserURL(for: ReferenceLookupSettings.browserTerm(for: entry)) {
-                    Link(destination: url) {
-                        Label("Im Browser suchen", systemImage: "safari")
-                    }
-                }
-            } footer: {
-                Text("„Abgleichen“ holt die Treffer der Quelle und stellt sie dem Vorschlag gegenüber; übernommen wird nur, was du wählst. „Im Browser suchen“ öffnet dieselbe Suche zum Vergleichen von Hand.")
             }
 
             CatalogFormFields(entry: $entry)
@@ -256,9 +232,6 @@ struct AdminSubmissionEditor: View {
         } message: {
             Text("Wer den Wein vorgeschlagen hat, bekommt eine Mitteilung, dass er nicht aufgenommen wurde.")
         }
-        .sheet(isPresented: $isShowingReference) {
-            ReferenceCompareSheet(entry: $entry, photo: $referencePhoto, currentPhoto: group.labelImageData)
-        }
         .task {
             existing = await catalog.existingEntry(for: group.id)
             if existing != nil {
@@ -271,7 +244,7 @@ struct AdminSubmissionEditor: View {
     /// Vorhandenes ändert oder nichts Neues bringt.
     private var supplement: [String]? {
         guard let existing, var added = entry.additions(over: existing) else { return nil }
-        if (group.labelImageData != nil && !existingHasImage) || referencePhoto != nil { added.append(tr("Foto")) }
+        if group.labelImageData != nil && !existingHasImage { added.append(tr("Foto")) }
         return added.isEmpty ? nil : added
     }
 
@@ -328,7 +301,7 @@ struct AdminSubmissionEditor: View {
             final.sourceID = existing.sourceID
         }
         do {
-            try await catalog.accept(group.items, as: final, photo: referencePhoto)
+            try await catalog.accept(group.items, as: final)
             onDecided(group)
             dismiss()
         } catch {

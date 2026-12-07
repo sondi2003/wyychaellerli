@@ -22,8 +22,7 @@ struct WineShareSheet: View {
     private let suggestions = [
         tr("Den kann ich empfehlen."),
         tr("Gerade im Angebot."),
-        tr("Gibt's bei Coop."),
-        tr("Gibt's bei Denner."),
+        tr("Gibt's im Laden um die Ecke."),
         tr("Der passt gut zum Essen.")
     ]
 
@@ -42,7 +41,7 @@ struct WineShareSheet: View {
                 }
 
                 Section {
-                    TextField("z. B. gibt's bei Denner für 12.90", text: $comment, axis: .vertical)
+                    TextField("z. B. gibt's im Angebot für 12.90", text: $comment, axis: .vertical)
                         .lineLimit(2...4)
                         .focused($isCommentFocused)
                     ScrollView(.horizontal, showsIndicators: false) {

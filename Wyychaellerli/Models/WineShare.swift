@@ -40,7 +40,7 @@ struct WineShare: Codable, Equatable, Sendable, Identifiable {
     var labelImageData: Data?
     var backLabelImageData: Data?
 
-    /// Was der Absender dazuschreibt: „Gibt's bei Denner für 12.90“.
+    /// Was der Absender dazuschreibt: „Gibt's im Angebot für 12.90“.
     var comment: String
     /// Name des Absenders, damit beim Empfänger nicht nur ein Wein auftaucht.
     var senderName: String
