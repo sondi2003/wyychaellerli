@@ -1,0 +1,79 @@
+{
+  "name": "Preise in CloudKit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "0e0846de-6a7d-45f1-b8d4-60ea78687d92",
+      "name": "Von Hand starten",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 5 * * *"
+            }
+          ]
+        }
+      },
+      "id": "8c6b8e95-47ba-4cd6-8173-2d570371623d",
+      "name": "Taeglich 05:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -400,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Preise der Haendler nach CloudKit schreiben (Datensatztyp CatalogPrice, oeffentliche Datenbank).\n// Liest cloudkit_prices_ready.json aus merge_catalog.py (Konzept: Docs/Preisalarm.md, 2.4 und 2.5).\n// Ein Datensatz je Wein und Haendler, Name <wineKey>__<Haendler>; er wird ganz ersetzt (forceReplace).\n// Fehlt ein Feld in der Datei (z. B. kein Aktionsende), bleibt es in CloudKit leer.\n// Zuerst ZIEL = 'development'. Typ und Felder vorher in der Konsole von Hand anlegen (Docs/Preisalarm.md, 2.5):\n// Der Server-Schluessel legt kein Schema an, auch nicht in Development. Dann Indizes und Rechte setzen,\n// fuer Production per \"Deploy Schema Changes\".\n// Benoetigt: NODE_FUNCTION_ALLOW_BUILTIN=crypto,fs\n\n// ===== Einstellungen =====\nconst ZIEL = 'development';   // oder 'production' (nur nach Pruefung in Development)\nconst TROCKENLAUF = true;     // true: nur lesen und berichten, nichts schreiben\nconst KEY_ID_PROD = 'HIER_KEY_ID_EINTRAGEN';   // Schluessel-ID aus der CloudKit-Konsole (Production)\nconst KEY_ID_DEV = 'HIER_KEY_ID_EINTRAGEN';    // Schluessel-ID aus der CloudKit-Konsole (Development)\nconst DATA_DIR = '/home/node/wein_import';\nconst PEM_PROD = `${DATA_DIR}/ck-prod.pem`;\nconst PEM_DEV = `${DATA_DIR}/ck-dev.pem`;\nconst BLOCK = 200;            // Datensaetze je Anfrage (Grenze von CloudKit: 200)\n// ==========================\n\nconst crypto = require('crypto');\nconst fs = require('fs');\nconst DEV = ZIEL === 'development';\nconst KEY_ID = String(DEV ? KEY_ID_DEV : KEY_ID_PROD).trim();\nconst PEM_DATEI = DEV ? PEM_DEV : PEM_PROD;\nconst BASE = `/database/1/iCloud.com.sondinetwork.weinkeller.app/${ZIEL}/public`;\nconst DATEI = `${DATA_DIR}/cloudkit_prices_ready.json`;\nconst ERLEDIGT = `${DATA_DIR}/cloudkit_prices_geschrieben.json`;\nconst STATUS = `${DATA_DIR}/status.json`;\n\nconst loadKey = raw => {\n  let s = String(raw || '').replace(/\\\\n/g, '\\n').trim().replace(/^[\"']|[\"']$/g, '').trim();\n  const m = s.match(/-----BEGIN ([A-Z ]+)-----([\\s\\S]*?)-----END \\1-----/);\n  const body = (m ? m[2] : s).replace(/\\s+/g, '');\n  for (const kind of (m ? [m[1]] : ['EC PRIVATE KEY', 'PRIVATE KEY'])) {\n    const pem = `-----BEGIN ${kind}-----\\n${body.match(/.{1,64}/g)?.join('\\n') || ''}\\n-----END ${kind}-----\\n`;\n    try { crypto.createPrivateKey(pem); return pem; } catch (e) { /* naechste Form */ }\n  }\n  throw new Error('Privater Schluessel in ' + PEM_DATEI + ' nicht lesbar.');\n};\n\n// Ein Datum ohne Uhrzeit (JJJJ-MM-TT) als 12:00 UTC: Der Tag bleibt in jeder Zeitzone von\n// Europa derselbe. Die App liest nur den Tag.\nconst tag = d => {\n  const t = Date.parse(String(d) + 'T12:00:00Z');\n  return Number.isFinite(t) ? t : null;\n};\nconst zeit = d => {\n  const t = Date.parse(String(d));\n  return Number.isFinite(t) ? t : null;\n};\n\nfunction felder(r) {\n  const f = {};\n  const put = (key, value, type) => {\n    if (value === null || value === undefined || value === '' || (Array.isArray(value) && !value.length)) return;\n    f[key] = { value, type };\n  };\n  put('wineKey', String(r.wineKey || ''), 'STRING');\n  put('wineGroup', String(r.wineGroup || ''), 'STRING');\n  put('retailer', String(r.retailer || ''), 'STRING');\n  put('price', Number(r.price || 0), 'DOUBLE');\n  put('regularPrice', Number(r.regularPrice || 0), 'DOUBLE');\n  put('memberPrice', Number(r.memberPrice || 0), 'DOUBLE');\n  put('isPromo', r.isPromo ? 1 : 0, 'INT64');\n  put('promoLabel', r.promoLabel || '', 'STRING');\n  put('promoFrom', r.promoFrom ? tag(r.promoFrom) : null, 'TIMESTAMP');\n  put('promoUntil', r.promoUntil ? tag(r.promoUntil) : null, 'TIMESTAMP');\n  put('sizeMl', Math.round(Number(r.sizeMl || 0)), 'INT64');\n  put('available', r.available === 0 ? 0 : 1, 'INT64');\n  put('productURL', r.productURL || '', 'STRING');\n  // Verlauf: beide Listen gleich lang, sonst lieber keinen Verlauf als einen verschobenen.\n  const dates = (r.historyDates || []).map(tag);\n  const prices = (r.historyPrices || []).map(Number);\n  if (dates.length === prices.length && dates.every(t => t !== null) && prices.every(Number.isFinite)) {\n    put('historyDates', dates, 'TIMESTAMP_LIST');\n    put('historyPrices', prices, 'DOUBLE_LIST');\n  }\n  put('fetchedAt', zeit(r.fetchedAt) ?? Date.now(), 'TIMESTAMP');\n  return f;\n}\n\nfunction pruefen(r) {\n  // Katalogeintraege heissen wine_<md5> oder ean_<Ziffern> (CatalogKey.make).\n  if (!/^(wine|ean)_[0-9a-z]+$/.test(String(r.wineKey || ''))) return 'wineKey';\n  if (!/^[a-z]+$/.test(String(r.retailer || ''))) return 'retailer';\n  if (r.recordName !== `${r.wineKey}__${r.retailer}`) return 'Name passt nicht zu wineKey/retailer';\n  if (!/^grp_[0-9a-f]{32}$/.test(String(r.wineGroup || ''))) return 'wineGroup';\n  if (!(Number(r.price) > 0)) return 'Preis';\n  return '';\n}\n\ntry {\n  if (fs.existsSync(STATUS)) {\n    const st = JSON.parse(fs.readFileSync(STATUS, 'utf8'));\n    if (st.status === 'error') throw new Error(`Abruf fehlgeschlagen (${st.script || '?'}, ${st.zeit || '?'}), nichts geschrieben.`);\n  }\n  if (!fs.existsSync(DATEI)) {\n    return [{ json: { ziel: ZIEL, trockenlauf: TROCKENLAUF, hinweis: 'Keine Preisdatei (' + DATEI + '), nichts zu tun.' } }];\n  }\n  const records = JSON.parse(fs.readFileSync(DATEI, 'utf8'));\n\n  const ungueltig = [];\n  const ops = [];\n  for (const r of records) {\n    const fehler = pruefen(r);\n    if (fehler) { ungueltig.push(`${r.recordName || '(ohne Name)'}: ${fehler}`); continue; }\n    ops.push({ operationType: 'forceReplace',\n      record: { recordType: 'CatalogPrice', recordName: r.recordName, fields: felder(r) } });\n  }\n\n  const jeHaendler = {};\n  for (const o of ops) {\n    const f = o.record.fields;\n    const h = jeHaendler[f.retailer.value] ||= { preise: 0, aktion: 0, nichtMehrErhaeltlich: 0 };\n    h.preise++;\n    if (f.isPromo.value) h.aktion++;\n    if (!f.available.value) h.nichtMehrErhaeltlich++;\n  }\n  const bericht = { ziel: ZIEL, trockenlauf: TROCKENLAUF, datensaetze: records.length,\n    zuSchreiben: ops.length, ungueltig: ungueltig.length, beispieleUngueltig: ungueltig.slice(0, 20), jeHaendler };\n\n  if (TROCKENLAUF) {\n    return [{ json: { ...bericht, beispiel: ops[0]?.record || null } }];\n  }\n\n  if (!KEY_ID || KEY_ID.startsWith('HIER_')) throw new Error('Bitte oben im Code die KEY_ID fuer ' + ZIEL + ' eintragen.');\n  if (!fs.existsSync(PEM_DATEI)) throw new Error('Schluesseldatei fehlt: ' + PEM_DATEI);\n  const PEM = loadKey(fs.readFileSync(PEM_DATEI, 'utf8'));\n  const ck = async (subpath, payload) => {\n    const body = JSON.stringify(payload);\n    const date = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');\n    const hash = crypto.createHash('sha256').update(body).digest('base64');\n    const signature = crypto.createSign('sha256').update(`${date}:${hash}:${BASE}${subpath}`).sign(PEM, 'base64');\n    const res = await this.helpers.httpRequest({\n      method: 'POST', url: 'https://api.apple-cloudkit.com' + BASE + subpath, body, json: false,\n      ignoreHttpStatusErrors: true, returnFullResponse: true,\n      headers: { 'Content-Type': 'text/plain', 'X-Apple-CloudKit-Request-KeyID': KEY_ID,\n        'X-Apple-CloudKit-Request-ISO8601Date': date, 'X-Apple-CloudKit-Request-SignatureV1': signature },\n    });\n    const text = Buffer.isBuffer(res.body) ? res.body.toString('utf8') : res.body;\n    const parsed = typeof text === 'string' ? JSON.parse(text) : (text || {});\n    if (parsed.serverErrorCode || res.statusCode >= 400) throw new Error(`CloudKit ${ZIEL} ${res.statusCode}: ${parsed.serverErrorCode || ''} ${parsed.reason || ''}`);\n    return parsed;\n  };\n\n  let geschrieben = 0;\n  const fehler = [];\n  for (let i = 0; i < ops.length; i += BLOCK) {\n    const res = await ck('/records/modify', { operations: ops.slice(i, i + BLOCK), atomic: false });\n    for (const r of res.records || []) {\n      if (r.serverErrorCode) fehler.push(`${r.recordName}: ${r.serverErrorCode} ${r.reason || ''}`);\n      else geschrieben++;\n    }\n  }\n\n  // Nur nach einem fehlerfreien Lauf weglegen; sonst schreibt der naechste Lauf dieselbe Datei nochmals.\n  if (!fehler.length) fs.renameSync(DATEI, ERLEDIGT);\n  return [{ json: { ...bericht, geschrieben, fehler: fehler.length, beispieleFehler: fehler.slice(0, 20),\n    datei: fehler.length ? 'liegt noch da (Fehler)' : 'umbenannt in ' + ERLEDIGT } }];\n} catch (e) {\n  return [{ json: { ziel: ZIEL, trockenlauf: TROCKENLAUF, fehler: String(e.message) } }];\n}\n"
+      },
+      "id": "184e347b-9776-430d-b0d7-bc5a5d8416a8",
+      "name": "Preise nach CloudKit schreiben",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Von Hand starten": {
+      "main": [
+        [
+          {
+            "node": "Preise nach CloudKit schreiben",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taeglich 05:30": {
+      "main": [
+        [
+          {
+            "node": "Preise nach CloudKit schreiben",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Zurich"
+  },
+  "active": false
+}

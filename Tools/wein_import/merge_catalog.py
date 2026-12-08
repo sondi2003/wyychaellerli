@@ -1,6 +1,10 @@
 import re
 import json
 import os
+import time
+from datetime import datetime, timezone
+
+import preise
 
 BASE_DIR = os.environ.get("WEIN_IMPORT_DIR", "/root/wein_import")
 SOURCES = [
@@ -21,6 +25,11 @@ UPDATE_FILES = [
 
 OUT_NEW = os.path.join(BASE_DIR, "cloudkit_new_wines_ready.json")
 OUT_UPDATES = os.path.join(BASE_DIR, "cloudkit_barcode_updates_ready.json")
+OUT_PRICES = os.path.join(BASE_DIR, "cloudkit_prices_ready.json")
+# Verlauf und zuletzt gesehene Preise; nie löschen, sonst beginnt der Verlauf neu.
+PRICE_STATE = os.path.join(BASE_DIR, "preise_stand.json")
+# Nur Felder für die Preisdatei, nicht für CatalogWine.
+PRICE_ONLY_FIELDS = ("isNewForCloudKit", "price", "catalogMatch")
 
 def split_eans(val):
     return [x.strip() for x in str(val or "").split(",") if x.strip()]
@@ -30,14 +39,25 @@ def merge_eans(a, b):
 
 merged_new = {}
 ean_to_record = {}
+new_target = {}        # Datensatzname eines neuen Weins -> Eintrag, in dem er aufgeht
+priced = []            # alle Einträge mit Preis, neu oder schon im Katalog
+active_retailers = set()
 
 for src_name, path in SOURCES:
     if not os.path.exists(path):
         continue
+    # Nur heute abgerufene Händler zählen; eine liegengebliebene Datei liesse sonst alte
+    # Preise als aktuell erscheinen.
+    fresh = time.time() - os.path.getmtime(path) < 20 * 3600
     with open(path, "r", encoding="utf-8") as f:
         wines = json.load(f)
+    if fresh:
+        active_retailers.add(src_name)
 
     for w in wines:
+        if fresh and w.get("price"):
+            priced.append(w)
+            active_retailers.add(w["price"]["retailer"])
         if not w.get("isNewForCloudKit", True):
             continue
 
@@ -52,8 +72,9 @@ for src_name, path in SOURCES:
                     target_key = ean_to_record[e]
                     break
 
+        new_target[rname] = target_key or rname
         if not target_key:
-            clean_rec = {k: v for k, v in w.items() if k != "isNewForCloudKit"}
+            clean_rec = {k: v for k, v in w.items() if k not in PRICE_ONLY_FIELDS}
             merged_new[rname] = clean_rec
             for e in eans:
                 ean_to_record[e] = rname
@@ -176,6 +197,44 @@ with open(OUT_NEW, "w", encoding="utf-8") as f:
 with open(OUT_UPDATES, "w", encoding="utf-8") as f:
     json.dump(final_updates, f, ensure_ascii=False, indent=2)
 
+# ---------- Preise ----------
+# Ein Preis hängt am Datensatznamen des Katalogeintrags (siehe preise.py, Docs/Preisalarm.md).
+current = {}
+unmatched = {}
+for w in priced:
+    entry = w["price"]
+    cm = w.get("catalogMatch")
+    if cm and cm.get("recordName"):
+        wine_key = new_target.get(cm["recordName"], cm["recordName"])
+        target = merged_new.get(wine_key) or cm
+    elif w.get("isNewForCloudKit") and w.get("recordName") in new_target:
+        wine_key = new_target[w["recordName"]]
+        target = merged_new[wine_key]
+    else:
+        unmatched[entry["retailer"]] = unmatched.get(entry["retailer"], 0) + 1
+        continue
+    rname = preise.price_record_name(wine_key, entry["retailer"])
+    best = preise.prefer(current.get(rname), entry)
+    current[rname] = dict(best, wineKey=wine_key,
+                          wineGroup=preise.group_key(target.get("producer", ""), target.get("name", "")))
+
+state = {}
+if os.path.exists(PRICE_STATE):
+    with open(PRICE_STATE, "r", encoding="utf-8") as f:
+        state = json.load(f)
+try:
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo("Europe/Zurich")).date().isoformat()
+except Exception:
+    today = datetime.now(timezone.utc).date().isoformat()
+now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+price_records, new_state = preise.build_records(current, state, today, now_iso, active_retailers)
+
+with open(OUT_PRICES, "w", encoding="utf-8") as f:
+    json.dump(price_records, f, ensure_ascii=False, indent=2)
+with open(PRICE_STATE, "w", encoding="utf-8") as f:
+    json.dump(new_state, f, ensure_ascii=False)
+
 with_ean = sum(1 for w in final_new if w.get("barcode"))
 with_img = sum(1 for w in final_new if w.get("imageURL"))
 
@@ -184,5 +243,13 @@ print(f"Neue eindeutige Weine für CloudKit:  {len(final_new)}")
 print(f"  -> davon mit EAN-Barcode:          {with_ean}")
 print(f"  -> davon mit Flaschenbild:         {with_img}")
 print(f"Bestehende CK-Weine mit EAN-Update:  {len(final_updates)}")
+print("Preise:")
+for r in sorted({e["retailer"] for e in current.values()} | set(unmatched)):
+    mine = [e for e in current.values() if e["retailer"] == r]
+    print(f"  {r:<7} {len(mine):4d} Preise, davon Aktion {sum(1 for e in mine if e['isPromo']):3d}, "
+          f"ohne Katalogeintrag {unmatched.get(r, 0)}")
+gone = sum(1 for e in price_records if not e["available"])
+print(f"  Datensätze für CloudKit: {len(price_records)} (davon nicht mehr erhältlich: {gone})")
 print(f"\nImportdatei (Neu):     {OUT_NEW}")
 print(f"Importdatei (Updates): {OUT_UPDATES}")
+print(f"Importdatei (Preise):  {OUT_PRICES}")

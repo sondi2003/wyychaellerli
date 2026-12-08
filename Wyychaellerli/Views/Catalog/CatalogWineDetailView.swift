@@ -21,6 +21,7 @@ struct CatalogWineDetailView: View {
     @State private var backImageData: Data?
     @State private var isLoadingImage = false
     @State private var isAdding = false
+    @State private var priceSelection = CatalogPriceCard.Selection()
 
     @Environment(CatalogCenter.self) private var catalog
     @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "createdAt", ascending: false)])
@@ -42,6 +43,7 @@ struct CatalogWineDetailView: View {
                 header
                 factTiles
                 if !matches.isEmpty { cellarCard }
+                if !priceSelection.prices.isEmpty { CatalogPriceCard(selection: priceSelection) }
                 if !wine.foodPairings.isEmpty { pairingCard }
                 if vintages.count > 1 { vintagesCard }
                 factsCard
@@ -54,6 +56,7 @@ struct CatalogWineDetailView: View {
         .toolbar(.visible, for: .navigationBar)
         // Neuer Jahrgang gewählt: dessen Foto holen.
         .task(id: wine.id) { await loadImage() }
+        .loadsCatalogPrices(.entry(wine), into: $priceSelection)
         .sheet(isPresented: $isAdding) {
             WineFormView(mode: .add, catalogEntry: wine,
                          catalogImages: CatalogStore.Images(front: imageData, back: backImageData))

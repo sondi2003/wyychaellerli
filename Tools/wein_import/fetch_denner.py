@@ -7,6 +7,8 @@ import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+import preise
+
 OUT_RAW = os.path.expanduser("/root/wein_import/denner_raw.json")
 OUT_CATALOG = os.path.expanduser("/root/wein_import/denner_catalog_wines.json")
 OUT_CK_UPDATES = os.path.expanduser("/root/wein_import/denner_existing_barcode_updates.json")
@@ -80,6 +82,32 @@ xml = fetch_url("https://www.denner.ch/sitemap.product.xml")
 wine_urls = sorted(set(re.findall(r"https://www\.denner\.ch/de/weinshop/[^<]+", xml)))
 print(f"    -> {len(wine_urls)} deutsche Denner-Wein-URLs gefunden.")
 
+def denner_price(page: str, prod: dict, url: str):
+    """Preis je Flasche aus den Seitendaten (__NUXT_DATA__), Objekt mit «priceSingleUnit».
+
+    Das JSON-LD nennt nur den Kartonpreis (6 Flaschen) und fehlt auf Aktionsseiten ganz.
+    insteadPrice ist der Normalpreis während einer Aktion, percentage die Bezeichnung («25%»).
+    Inhalt der Flasche aus der Beschreibung («Frankreich, Rhonetal, 75 cl»)."""
+    payload = preise.nuxt_payload(page)
+    sales = preise.nuxt_find(payload, "amount", "priceSingleUnit") if payload else None
+    single = (sales or {}).get("priceSingleUnit") or {}
+    price = single.get("raw")
+    if not price:
+        return None
+    instead = (single.get("insteadPrice") or {}).get("raw") or 0
+    label = (single.get("percentage") or {}).get("formatted") or ""
+    promo_info = (preise.nuxt_find(payload, "promotionLabel") or {}) if payload else {}
+    _, ml = preise.parse_pack(prod.get("description") or "")
+    if not ml and payload:
+        ml = int(preise.to_float((preise.nuxt_find(payload, "unit_base_measure_ml") or {}).get("unit_base_measure_ml")))
+    promo = preise.to_float(instead) > preise.to_float(price)
+    return preise.price_entry(
+        "denner", price, regular=instead, promo=promo,
+        label=(promo_info.get("promotionLabel") or label or "Aktion"),
+        promo_from=str(promo_info.get("promotionFrom") or "")[:10] or None,
+        promo_until=str(promo_info.get("promotionTo") or "")[:10] or None,
+        size_ml=ml, url=url)
+
 def scrape_denner_page(url: str):
     try:
         page = fetch_url(url)
@@ -144,7 +172,8 @@ def scrape_denner_page(url: str):
         "alcoholPercent": alc,
         "description": clean_text(prod.get("description") or ""),
         "imageURL": img_url,
-        "props": props
+        "props": props,
+        "price": denner_price(page, prod, url),
     }
 
 print("2/4 Lade Denner-Produktseiten parallel (12 Threads)...")
@@ -213,7 +242,10 @@ for d in raw_denner:
         "source": "denner",
         "sourceID": d["sku"],
         "imageURL": d["imageURL"],
-        "isNewForCloudKit": matched_ck is None
+        "isNewForCloudKit": matched_ck is None,
+        # Nur für merge_catalog.py (Preisdatei), nicht für CloudKit.
+        "price": d.get("price"),
+        "catalogMatch": preise.catalog_match(matched_ck),
     })
 
 with open(OUT_CATALOG, "w", encoding="utf-8") as f:

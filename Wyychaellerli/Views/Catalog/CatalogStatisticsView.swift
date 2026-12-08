@@ -20,6 +20,9 @@ struct CatalogStatisticsView: View {
     /// Die Liste, aus der die Zahlen gerechnet sind: Quelle der Weinliste im Blatt.
     @State private var entries: [CatalogWine] = []
     @State private var selection: CatalogSelection?
+    /// Höhe und Navigation des Länderblatts, hier statt im Blatt (siehe `CatalogSelectionList`).
+    @State private var sheetDetent: PresentationDetent = .medium
+    @State private var sheetPath = NavigationPath()
     /// Suche über Name, Produzent, Rebsorte, Region und Land (`CatalogSearch`).
     @State private var query = ""
     @State private var search = CatalogSearch(entries: [])
@@ -60,6 +63,9 @@ struct CatalogStatisticsView: View {
                         }
                         // Die gewählte Kachel soll nicht unter dem Blatt verschwinden.
                         .onChange(of: selection?.id) { _, id in
+                            // Neues Land: Blatt wieder halb hoch und bei der Liste.
+                            sheetDetent = .medium
+                            sheetPath = NavigationPath()
                             guard let id else { return }
                             withAnimation { proxy.scrollTo(id, anchor: UnitPoint(x: 0.5, y: 0.25)) }
                         }
@@ -83,7 +89,8 @@ struct CatalogStatisticsView: View {
                 set: { if !$0 { selection = nil } }
             )) {
                 if let selection {
-                    CatalogSelectionList(selection: selection, entries: entries)
+                    CatalogSelectionList(selection: selection, entries: entries,
+                                         path: $sheetPath, detent: $sheetDetent)
                         .presentationDragIndicator(.visible)
                         .presentationBackgroundInteraction(.enabled(upThrough: .medium))
                 }

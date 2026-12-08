@@ -371,6 +371,25 @@ final class CatalogCenter {
 
     // MARK: Katalog verwalten
 
+    // MARK: Preise
+
+    /// Die Preise eines Katalogweins über alle Jahrgänge; leer bei jedem Fehler. Ohne Netz oder
+    /// ohne Datensatztyp in dieser Umgebung bleibt die Karte einfach weg.
+    func prices(for entry: CatalogWine) async -> [CatalogPrice] {
+        #if DEBUG
+        // Vorführung ohne iCloud: `CATALOG_DEMO_PRICES=1` liefert für jeden Wein dieselben Preise.
+        if ProcessInfo.processInfo.environment["CATALOG_DEMO_PRICES"] == "1" {
+            return CatalogPrice.demo(wineKey: entry.id)
+        }
+        #endif
+        do {
+            return try await store.prices(group: CatalogKey.group(producer: entry.producer, name: entry.name))
+        } catch {
+            Self.logger.info("Preise nicht geladen: \(error.localizedDescription, privacy: .public)")
+            return []
+        }
+    }
+
     func allCatalogWines() async throws -> [CatalogWine] {
         try await store.allWines()
     }

@@ -1,0 +1,79 @@
+{
+  "name": "Katalog fuer den Import exportieren",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c7ef8e50-9d6e-4a37-96d5-cf543726f12c",
+      "name": "Von Hand starten",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 3 * * *"
+            }
+          ]
+        }
+      },
+      "id": "9cc44cde-f831-4989-81cf-ba51ba99f64b",
+      "name": "Taeglich 03:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -400,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Katalog aus CloudKit exportieren (nur lesen) und als cloudkit_weine.json in den Import-Ordner legen.\n// Gegen diese Datei gleichen die Abruf-Skripte ab (Tools/wein_import): Was dort steht, gilt als\n// \"schon im Katalog\", und Preise haengen an diesen Datensatznamen. Fehlt sie, gilt jeder Wein als neu.\n// Immer derselbe Dateiname; zuerst in eine Zwischendatei, dann umbenannt, damit ein Skript nie\n// eine halbe Datei liest. Ist der Export deutlich kleiner als der vorige, bleibt der vorige stehen.\n// Benoetigt: NODE_FUNCTION_ALLOW_BUILTIN=crypto,fs\n\n// ===== Einstellungen =====\nconst ZIEL = 'production';   // Die Skripte gleichen gegen Production ab; 'development' nur zum Testen\nconst KEY_ID_PROD = 'HIER_KEY_ID_EINTRAGEN';   // Schluessel-ID aus der CloudKit-Konsole (Production)\nconst KEY_ID_DEV = '';                          // nur fuer ZIEL = 'development'\nconst DATA_DIR = '/home/node/wein_import';\nconst PEM_PROD = `${DATA_DIR}/ck-prod.pem`;\nconst PEM_DEV = `${DATA_DIR}/ck-dev.pem`;\nconst MIN_ANTEIL = 0.9;      // neuer Export muss mindestens so viele Eintraege haben wie 90 % des vorigen\n// ==========================\n\nconst crypto = require('crypto');\nconst fs = require('fs');\nconst DEV = ZIEL === 'development';\nconst KEY_ID = String(DEV ? KEY_ID_DEV : KEY_ID_PROD).trim();\nconst PEM_DATEI = DEV ? PEM_DEV : PEM_PROD;\nconst BASE = `/database/1/iCloud.com.sondinetwork.weinkeller.app/${ZIEL}/public`;\n// Die Skripte lesen /root/wein_import/cloudkit_weine.json; n8n sieht den Ordner als DATA_DIR.\nconst DATEI = `${DATA_DIR}/${DEV ? 'cloudkit_weine_development.json' : 'cloudkit_weine.json'}`;\nconst ZWISCHEN = `${DATEI}.neu`;\n\nconst sleep = ms => new Promise(r => setTimeout(r, ms));\n\nconst loadKey = raw => {\n  let s = String(raw || '').replace(/\\\\n/g, '\\n').trim().replace(/^[\"']|[\"']$/g, '').trim();\n  const m = s.match(/-----BEGIN ([A-Z ]+)-----([\\s\\S]*?)-----END \\1-----/);\n  const body = (m ? m[2] : s).replace(/\\s+/g, '');\n  for (const kind of (m ? [m[1]] : ['EC PRIVATE KEY', 'PRIVATE KEY'])) {\n    const pem = `-----BEGIN ${kind}-----\\n${body.match(/.{1,64}/g)?.join('\\n') || ''}\\n-----END ${kind}-----\\n`;\n    try { crypto.createPrivateKey(pem); return pem; } catch (e) { /* naechste Form */ }\n  }\n  throw new Error('Privater Schluessel in ' + PEM_DATEI + ' nicht lesbar.');\n};\n\ntry {\n  if (!KEY_ID || KEY_ID.startsWith('HIER_')) throw new Error('Bitte oben im Code die KEY_ID fuer ' + ZIEL + ' eintragen.');\n  if (!fs.existsSync(PEM_DATEI)) throw new Error('Schluesseldatei fehlt: ' + PEM_DATEI);\n  const PEM = loadKey(fs.readFileSync(PEM_DATEI, 'utf8'));\n\n  const ck = async (subpath, payload) => {\n    const body = JSON.stringify(payload);\n    for (let versuch = 1; ; versuch++) {\n      const date = new Date().toISOString().replace(/\\.\\d{3}Z$/, 'Z');\n      const hash = crypto.createHash('sha256').update(body).digest('base64');\n      const signature = crypto.createSign('sha256').update(`${date}:${hash}:${BASE}${subpath}`).sign(PEM, 'base64');\n      const res = await this.helpers.httpRequest({\n        method: 'POST', url: 'https://api.apple-cloudkit.com' + BASE + subpath, body, json: false,\n        ignoreHttpStatusErrors: true, returnFullResponse: true,\n        headers: { 'Content-Type': 'text/plain', 'X-Apple-CloudKit-Request-KeyID': KEY_ID,\n          'X-Apple-CloudKit-Request-ISO8601Date': date, 'X-Apple-CloudKit-Request-SignatureV1': signature },\n      });\n      const text = Buffer.isBuffer(res.body) ? res.body.toString('utf8') : res.body;\n      let parsed = {};\n      try { parsed = typeof text === 'string' ? JSON.parse(text) : (text || {}); } catch (e) { parsed = {}; }\n      const gedrosselt = parsed.serverErrorCode === 'THROTTLED' || [429, 502, 503].includes(res.statusCode);\n      if (gedrosselt && versuch < 5) {\n        await sleep(Math.min(30, Number(parsed.retryAfter) || versuch * 2) * 1000);\n        continue;\n      }\n      if (parsed.serverErrorCode || res.statusCode >= 400) {\n        throw new Error(`CloudKit ${ZIEL} ${res.statusCode}: ${parsed.serverErrorCode || ''} ${parsed.reason || ''}`);\n      }\n      return parsed;\n    }\n  };\n\n  const desiredKeys = ['name', 'producer', 'vintage', 'grape', 'region', 'country', 'typeRaw',\n    'alcoholPercent', 'foodPairings', 'source', 'sourceID', 'gtins', 'adminEdited'];\n  const wines = [];\n  let marker = null;\n  let seiten = 0;\n  do {\n    seiten++;\n    const payload = { query: { recordType: 'CatalogWine' }, resultsLimit: 200, desiredKeys };\n    if (marker) payload.continuationMarker = marker;\n    const res = await ck('/records/query', payload);\n    for (const r of res.records || []) {\n      if (r.serverErrorCode) continue;\n      const v = k => r.fields?.[k]?.value;\n      // Strichcodes stehen in CatalogWine.gtins (Liste). Die Skripte erwarten sie als Text\n      // mit Komma (\"barcode\"), wie in ihren eigenen Dateien.\n      const gtins = (v('gtins') || []).map(g => String(g).trim()).filter(Boolean);\n      wines.push({\n        recordName: r.recordName,\n        recordChangeTag: r.recordChangeTag,\n        name: v('name') || '',\n        producer: v('producer') || '',\n        vintage: Number(v('vintage') || 0),\n        typeRaw: v('typeRaw') || '',\n        grape: v('grape') || '',\n        region: v('region') || '',\n        country: v('country') || '',\n        alcoholPercent: Number(v('alcoholPercent') || 0),\n        foodPairings: v('foodPairings') || [],\n        barcode: [...new Set(gtins)].join(', '),\n        source: v('source') || '',\n        sourceID: v('sourceID') || '',\n        adminEdited: Number(v('adminEdited') || 0),\n      });\n    }\n    marker = res.continuationMarker || null;\n  } while (marker);\n\n  let vorher = 0;\n  if (fs.existsSync(DATEI)) {\n    try { vorher = Number(JSON.parse(fs.readFileSync(DATEI, 'utf8')).count) || 0; } catch (e) { vorher = 0; }\n  }\n  const bericht = { ziel: ZIEL, seiten, eintraege: wines.length, vorher,\n    mitCode: wines.filter(w => w.barcode).length,\n    jeHerkunft: wines.reduce((m, w) => { const k = w.source || '(leer)'; m[k] = (m[k] || 0) + 1; return m; }, {}) };\n\n  if (!wines.length || wines.length < vorher * MIN_ANTEIL) {\n    return [{ json: { ...bericht, fehler: `Export mit ${wines.length} Eintraegen deutlich kleiner als vorher (${vorher}); ${DATEI} bleibt unveraendert.` } }];\n  }\n\n  const inhalt = { exportedAt: new Date().toISOString(), env: ZIEL, pages: seiten, count: wines.length, wines };\n  fs.writeFileSync(ZWISCHEN, JSON.stringify(inhalt));\n  fs.renameSync(ZWISCHEN, DATEI);\n  return [{ json: { ...bericht, datei: DATEI } }];\n} catch (e) {\n  return [{ json: { ziel: ZIEL, fehler: String(e.message), datei: 'unveraendert' } }];\n}\n"
+      },
+      "id": "10631aed-a0e6-4fae-b82c-fe02093ea9d6",
+      "name": "Katalog exportieren",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Von Hand starten": {
+      "main": [
+        [
+          {
+            "node": "Katalog exportieren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Taeglich 03:30": {
+      "main": [
+        [
+          {
+            "node": "Katalog exportieren",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Zurich"
+  },
+  "active": false
+}

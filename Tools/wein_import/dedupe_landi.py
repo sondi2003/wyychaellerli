@@ -28,6 +28,8 @@ import unicodedata
 from collections import defaultdict
 from rapidfuzz import fuzz
 
+import preise
+
 BASE = os.environ.get("WEIN_IMPORT_DIR", "/root/wein_import")
 LANDI_IN = os.path.join(BASE, "landi_catalog_wines_ungeprueft.json")   # von fetch_landi.py
 LANDI_OUT = os.path.join(BASE, "landi_catalog_wines.json")             # für merge_catalog.py
@@ -165,6 +167,10 @@ for w, status, top in results:
 
     entry = dict(w)
     entry["isNewForCloudKit"] = final == "neu"
+    # Preis: «gleich» nennt kein Ziel. Eindeutig ist es nur bei genau einem Kandidaten;
+    # bei mehreren bleibt der Preis ohne Katalogeintrag (merge_catalog.py zählt ihn).
+    if final == "vorhanden" and not entry.get("catalogMatch") and len(top) == 1:
+        entry["catalogMatch"] = preise.catalog_match(top[0][2])
     if not KEEP_BARCODES:
         entry["barcode"] = ""
     out.append(entry)

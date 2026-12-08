@@ -8,6 +8,8 @@ import urllib.request
 import urllib.error
 from datetime import datetime, timezone
 
+import preise
+
 OUT_RAW = os.path.expanduser("/root/wein_import/migros_raw.json")
 OUT_CATALOG = os.path.expanduser("/root/wein_import/migros_catalog_wines.json")
 OUT_CK_UPDATES = os.path.expanduser("/root/wein_import/migros_existing_barcode_updates.json")
@@ -99,6 +101,35 @@ def extract_vintage_and_clean_name(brand_line: str, title: str):
         clean = raw[:m.start()].strip()
         return clean, year
     return raw, 0
+
+def migros_price(p):
+    """Preis je Flasche. Der Preis gilt fürs ganze Gebinde («6 × 75 cl», multiplier 6).
+    promotionPrice ist eine Aktion; die Bezeichnung steht im Badge PERCENTAGE_PROMOTION.
+    Auch Einträge mit DENNER-Badge tragen den Preis dieses Händlers, nicht den von Händler D."""
+    offer = p.get("offer") or {}
+    count, ml = preise.parse_pack(offer.get("quantity") or "")
+    base = offer.get("price") or {}
+    count = max(1, count if count > 1 else int(base.get("multiplier") or 1))
+    promo_obj = offer.get("promotionPrice") or {}
+    regular = base.get("effectiveValue") or base.get("advertisedValue")
+    promo_value = promo_obj.get("effectiveValue") or promo_obj.get("advertisedValue")
+    label = next((b.get("description") or "" for b in offer.get("badges") or []
+                  if b.get("type") == "PERCENTAGE_PROMOTION"), "")
+    dates = offer.get("promotionDateRange") or {}
+    def day(key):
+        value = dates.get(key) if isinstance(dates, dict) else None
+        return str(value)[:10] if value else None
+    url = p.get("productUrls") or ""
+    if isinstance(url, list):
+        url = url[0] if url else ""
+    if isinstance(url, dict):
+        url = url.get("de") or next(iter(url.values()), "")
+    if promo_value and preise.to_float(promo_value) < preise.to_float(regular):
+        return preise.price_entry("migros", preise.to_float(promo_value) / count,
+                                  regular=preise.to_float(regular) / count, promo=True,
+                                  label=label or "Aktion", promo_from=day("startDate"),
+                                  promo_until=day("endDate"), size_ml=ml, url=url)
+    return preise.price_entry("migros", preise.to_float(regular) / count, size_ml=ml, url=url)
 
 print("1/4 Hole Migros Gast-Token...")
 token = get_guest_token()
@@ -265,7 +296,10 @@ for p in full_products:
         "source": source,
         "sourceID": source_id,
         "imageURL": img_url,
-        "isNewForCloudKit": matched_ck is None
+        "isNewForCloudKit": matched_ck is None,
+        # Nur für merge_catalog.py (Preisdatei), nicht für CloudKit.
+        "price": migros_price(p),
+        "catalogMatch": preise.catalog_match(matched_ck),
     })
 
 with open(OUT_CATALOG, "w", encoding="utf-8") as f:

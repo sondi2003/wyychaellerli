@@ -17,6 +17,7 @@ final class CatalogStore: Sendable {
         static let wine = "CatalogWine"
         static let submission = "WineSubmission"
         static let admin = "CatalogAdmin"
+        static let price = "CatalogPrice"
     }
 
     /// Kennungen der Abos. Fest, damit ein erneutes Anlegen das alte ersetzt statt
@@ -90,6 +91,19 @@ final class CatalogStore: Sendable {
     /// zu hundert Fotos, von denen keines gebraucht wird. Die Bilder holt `wineImages(_:)`.
     static let wineKeys = ["name", "producer", "vintage", "grape", "region", "country", "typeRaw",
                            "alcoholPercent", "source", "sourceID", "adminEdited", "gtins", "foodPairings"]
+
+    // MARK: Preise
+
+    /// Die Preise aller Jahrgänge eines Weins (`wineGroup`), höchstens einige Dutzend.
+    /// Der Verlauf bleibt weg, die Karte zeigt ihn nicht.
+    func prices(group: String) async throws -> [CatalogPrice] {
+        let query = CKQuery(recordType: RecordType.price, predicate: NSPredicate(format: "wineGroup == %@", group))
+        let (results, _) = try await database.records(matching: query, desiredKeys: Self.priceKeys, resultsLimit: 60)
+        return results.compactMap { try? $0.1.get() }.map(Self.catalogPrice)
+    }
+
+    static let priceKeys = ["wineKey", "wineGroup", "retailer", "price", "regularPrice", "memberPrice", "isPromo",
+                            "promoLabel", "promoFrom", "promoUntil", "sizeMl", "available", "productURL", "fetchedAt"]
 
     // MARK: Vorschläge
 
@@ -483,6 +497,27 @@ final class CatalogStore: Sendable {
             adminEdited: (record["adminEdited"] as? Int64 ?? 0) == 1,
             gtins: record["gtins"] as? [String] ?? [],
             foodPairings: record["foodPairings"] as? [String] ?? []
+        )
+    }
+
+    private static func catalogPrice(_ record: CKRecord) -> CatalogPrice {
+        CatalogPrice(
+            id: record.recordID.recordName,
+            wineKey: record["wineKey"] as? String ?? "",
+            wineGroup: record["wineGroup"] as? String ?? "",
+            retailer: record["retailer"] as? String ?? "",
+            price: record["price"] as? Double ?? 0,
+            regularPrice: record["regularPrice"] as? Double ?? 0,
+            memberPrice: record["memberPrice"] as? Double ?? 0,
+            isPromo: (record["isPromo"] as? Int64 ?? 0) == 1,
+            promoLabel: record["promoLabel"] as? String ?? "",
+            promoFrom: record["promoFrom"] as? Date,
+            promoUntil: record["promoUntil"] as? Date,
+            sizeMl: Int(record["sizeMl"] as? Int64 ?? 0),
+            // Fehlt das Feld, gilt der Preis als erhältlich: so schreibt ihn der Abruf.
+            available: (record["available"] as? Int64 ?? 1) != 0,
+            productURL: record["productURL"] as? String ?? "",
+            fetchedAt: record["fetchedAt"] as? Date
         )
     }
 

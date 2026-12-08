@@ -16,9 +16,12 @@ struct CatalogSelectionList: View {
     let selection: CatalogSelection
     let entries: [CatalogWine]
 
-    @State private var path = NavigationPath()
+    /// Höhe des Blatts und geöffneter Wein gehören dem Aufrufer (`CatalogStatisticsView`): Beim
+    /// Hochziehen auf volle Höhe baut iOS den Inhalt des Blatts neu auf, eigener `@State` fiele
+    /// dabei auf „halb hoch“ zurück, und das Blatt spränge sofort wieder herunter.
+    @Binding var path: NavigationPath
     /// Halb hoch für die Liste; ein geöffneter Wein bekommt die volle Höhe.
-    @State private var detent: PresentationDetent = .medium
+    @Binding var detent: PresentationDetent
 
     var body: some View {
         NavigationStack(path: $path) {

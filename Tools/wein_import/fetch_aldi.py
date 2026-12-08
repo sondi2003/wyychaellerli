@@ -6,6 +6,9 @@ import hashlib
 import unicodedata
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+
+import preise
 
 OUT_RAW = os.path.expanduser("/root/wein_import/aldi_raw.json")
 OUT_CATALOG = os.path.expanduser("/root/wein_import/aldi_catalog_wines.json")
@@ -58,6 +61,21 @@ def curl_json(url: str):
         stderr=subprocess.DEVNULL
     )
     return json.loads(raw)
+
+
+def aldi_price(p):
+    """Preis je Flasche in Rappen (amountRelevant). wasPriceDisplay ist ein Streichpreis ohne
+    Aktionsangabe: Er wird Normalpreis, aber keine Aktion. Ein Verkaufsbeginn in der Zukunft
+    («verfügbar ab») heisst: heute noch nicht im Laden, also kein Preis."""
+    on_sale = str(p.get("onSaleDate") or "")[:10]
+    if on_sale and on_sale > date.today().isoformat():
+        return None
+    pr = p.get("price") or {}
+    _, ml = preise.parse_pack(p.get("sellingSize") or "")
+    canonical = str(p.get("canonical") or "").strip("/")
+    url = f"https://www.aldi-suisse.ch/de/product/{canonical}" if canonical else ""
+    return preise.price_entry("aldi", (pr.get("amountRelevant") or pr.get("amount") or 0) / 100,
+                              regular=preise.to_float(pr.get("wasPriceDisplay")), size_ml=ml, url=url)
 
 print("1/4 Lade ALDI-Weinliste über commerce/v3/product-search...")
 # Oberkategorie 1588161418433036 = Alkohol & Tabakwaren (enthält alle Unterkategorien!)
@@ -221,7 +239,10 @@ for p in raw_aldi:
         "source": "aldi",
         "sourceID": sku,
         "imageURL": img_url,
-        "isNewForCloudKit": matched_ck is None
+        "isNewForCloudKit": matched_ck is None,
+        # Nur für merge_catalog.py (Preisdatei), nicht für CloudKit.
+        "price": aldi_price(p),
+        "catalogMatch": preise.catalog_match(matched_ck),
     })
 
 with open(OUT_CATALOG, "w", encoding="utf-8") as f:

@@ -20,6 +20,7 @@ struct WineDetailView: View {
     @State private var isTakingFromRack = false
     /// Die Kachel „Etikett“ im Kopf öffnet das Formular gleich mit dem Scanner.
     @State private var isAddingLabel = false
+    @State private var priceSelection = CatalogPriceCard.Selection()
 
     var body: some View {
         ScrollView {
@@ -28,6 +29,7 @@ struct WineDetailView: View {
                 stockCard
                 WineRackCard(wine: wine)
                 RatingCard(wine: wine) { isRating = true }
+                if !priceSelection.prices.isEmpty { CatalogPriceCard(selection: priceSelection) }
                 // Was man vor dem Öffnen wissen will, steht oben: wozu er passt. Der
                 // gemeinsame Katalog ist Beiwerk und steht am Schluss.
                 if !wine.foodPairings.isEmpty {
@@ -44,6 +46,7 @@ struct WineDetailView: View {
             .padding()
         }
         .background(Color(.systemGroupedBackground))
+        .loadsCatalogPrices(.cellar(wine), into: $priceSelection)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {

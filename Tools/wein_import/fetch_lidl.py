@@ -6,6 +6,8 @@ import hashlib
 import unicodedata
 import subprocess
 
+import preise
+
 OUT_RAW = os.path.expanduser("/root/wein_import/lidl_raw.json")
 OUT_CATALOG = os.path.expanduser("/root/wein_import/lidl_catalog_wines.json")
 OUT_CK_UPDATES = os.path.expanduser("/root/wein_import/lidl_existing_barcode_updates.json")
@@ -98,6 +100,47 @@ def extract_grid_items(raw_html: str):
                 pass
     return items
 
+def plus_offer(it):
+    """Preis mit Kundenkarte und Normalpreis aus einem Eintrag mit «lidlPlus» -> (Kundenpreis, Normalpreis)."""
+    for lp in it.get("lidlPlus") or []:
+        p = (lp or {}).get("price") or {}
+        if p.get("price"):
+            deleted = (p.get("discount") or {}).get("deletedPrice") or p.get("oldPrice") or 0
+            return p.get("price"), deleted
+    return 0, 0
+
+def lidl_price(it, kf_lis, plus):
+    """Preis je Flasche. Der Händler nennt Aktionen mit Datum (storeStartDate/-EndDate, Unix) und
+    gibt Gebinde als «Pro 0,75 l» oder «Pro 6 x 0,75 l» an; der Preis gilt fürs ganze Gebinde.
+    Ein Preis nur mit Kundenkarte steht als eigener Eintrag mit «lidlPlus» und ohne eigenen Preis da:
+    Er wird Kundenpreis, nie Aktion."""
+    pack = next((li for li in kf_lis if li.lower().startswith("pro ")), "")
+    count, ml = preise.parse_pack(pack)
+    count = max(1, count)
+    p = it.get("price") or {}
+    disc = p.get("discount") or {}
+    member, plus_regular = plus
+    price = p.get("price") or plus_regular
+    if not price:
+        return None
+    regular = p.get("oldPrice") or disc.get("deletedPrice") or 0
+    promo = bool(disc.get("showDiscount")) and preise.to_float(regular) > preise.to_float(price)
+    label = (disc.get("discountText") or "").replace("﹪", "%").replace("\xa0", " ").strip()
+    # «(Aktion nur in der Westschweiz gültig)» im Titel: Hinweis an die Bezeichnung hängen.
+    m_reg = re.search(r"\(Aktion nur ([^)]*?) gültig\)", it.get("fullTitle") or "")
+    if promo and m_reg:
+        label = f"{label} (nur {re.sub(r'^(in der|im|in) ', '', m_reg.group(1))})".strip()
+    return preise.price_entry(
+        "lidl", preise.to_float(price) / count,
+        regular=preise.to_float(regular) / count,
+        member=preise.to_float(member) / count if member else 0,
+        promo=promo, label=label,
+        promo_from=preise.iso_date_from_unix(it.get("storeStartDate")),
+        promo_until=preise.iso_date_from_unix(it.get("storeEndDate")),
+        size_ml=ml,
+        url=("https://www.lidl.ch" + it["canonicalUrl"]) if str(it.get("canonicalUrl") or "").startswith("/") else (it.get("canonicalUrl") or ""),
+    )
+
 print("1/3 Lade Lidl Schweiz Weinsortiment über Kategorieseiten...")
 raw_by_id = {}
 cat_ids = ["10096268", "10096272", "10096274"]
@@ -146,7 +189,15 @@ lidl_catalog = []
 existing_updates = []  # bleibt leer: ohne eigene Codes keine Code-Ergänzungen (merge_catalog liest die Datei)
 seen_records = set()
 
+# Kundenkarten-Preise stehen als eigener Eintrag mit demselben Titel da.
+plus_by_title = {}
 for it in raw_lidl:
+    if it.get("lidlPlus"):
+        plus_by_title[clean_text(it.get("fullTitle") or it.get("title") or "")] = plus_offer(it)
+
+# Einträge mit eigenem Preis zuerst: Bei doppeltem Titel gewinnt der Eintrag mit Normal- oder
+# Aktionspreis, nicht der reine Kundenkarten-Eintrag.
+for it in sorted(raw_lidl, key=lambda x: not (x.get("price") or {}).get("price")):
     full_title = clean_text(it.get("fullTitle") or it.get("title") or "")
     if not full_title:
         continue
@@ -248,7 +299,10 @@ for it in raw_lidl:
         "source": "lidl",
         "sourceID": item_id,
         "imageURL": img_url,
-        "isNewForCloudKit": matched_ck is None
+        "isNewForCloudKit": matched_ck is None,
+        # Nur für merge_catalog.py (Preisdatei), nicht für CloudKit.
+        "price": lidl_price(it, li_items, plus_by_title.get(full_title, (0, 0))),
+        "catalogMatch": preise.catalog_match(matched_ck),
     })
 
 with open(OUT_CATALOG, "w", encoding="utf-8") as f:

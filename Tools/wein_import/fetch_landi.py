@@ -25,6 +25,8 @@ import unicodedata
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+import preise
+
 BASE_DIR = os.environ.get("WEIN_IMPORT_DIR", "/root/wein_import")
 OUT_RAW = os.path.join(BASE_DIR, "landi_raw.json")
 OUT_CATALOG = os.path.join(BASE_DIR, "landi_catalog_wines_ungeprueft.json")
@@ -142,6 +144,18 @@ def parse_info_rows(page: str) -> dict:
     return rows
 
 
+def is_top_offer(page: str, price) -> bool:
+    """LANDI kennzeichnet Aktionen als «Top Angebot», ohne Normalpreis und ohne Datum. Verlässlich
+    ist das Preisbild des Artikels (landiprice.ashx?p=4.95&…&ta=True); der Text «Top Angebot»
+    steht dagegen auf jeder Seite im Menü. Das Preisbild muss zum Preis im JSON-LD passen."""
+    m = re.search(r"landiprice\.ashx\?p=([\d.]+)[^\"']*?ta=(True|False)", page or "")
+    if not m:
+        return False
+    if price and abs(preise.to_float(m.group(1)) - preise.to_float(price)) > 0.005:
+        return False
+    return m.group(2) == "True"
+
+
 def scrape_landi_page(url: str):
     time.sleep(0.5)  # LANDI schonen: 3 Threads mit Pause
     try:
@@ -195,6 +209,7 @@ def scrape_landi_page(url: str):
         "alcoholPercent": alc,
         "price": offer.get("price") if isinstance(offer, dict) else None,
         "priceDate": time.strftime("%Y-%m-%d"),
+        "topAngebot": is_top_offer(page, offer.get("price") if isinstance(offer, dict) else None),
         "imageURL": img_url,
         "props": rows,
     }
@@ -246,6 +261,7 @@ else:
 
 print("2/3 Lade CloudKit-Bestand...")
 existing_records = set()
+existing_by_record = {}
 existing_by_source_id = {}
 if os.path.exists(CK_FILE):
     with open(CK_FILE, "r", encoding="utf-8") as f:
@@ -253,6 +269,7 @@ if os.path.exists(CK_FILE):
     ck_wines = raw_ck[0]["wines"] if isinstance(raw_ck, list) else raw_ck["wines"]
     for w in ck_wines:
         existing_records.add(w.get("recordName", ""))
+        existing_by_record[w.get("recordName", "")] = w
         if "landi" in str(w.get("source", "")).split(",") and w.get("sourceID"):
             existing_by_source_id[str(w["sourceID"]).strip()] = w
 
@@ -282,7 +299,8 @@ for d in raw_landi:
         continue
     seen_records.add(rec_name)
 
-    found = existing_by_source_id.get(d["sku"]) or (rec_name in existing_records)
+    matched_ck = existing_by_source_id.get(d["sku"]) or existing_by_record.get(rec_name)
+    found = matched_ck is not None
 
     landi_catalog.append({
         "recordName": rec_name,
@@ -300,6 +318,11 @@ for d in raw_landi:
         "sourceID": d["sku"],
         "imageURL": d["imageURL"],
         "isNewForCloudKit": not found,
+        # Nur für merge_catalog.py (Preisdatei), nicht für CloudKit.
+        "price": preise.price_entry(
+            "landi", d.get("price"), promo=bool(d.get("topAngebot")), label="Top Angebot",
+            size_ml=preise.parse_pack(props.get("Flaschengrösse", "") or d["name"])[1], url=d.get("url", "")),
+        "catalogMatch": preise.catalog_match(matched_ck),
     })
 
 with open(OUT_CATALOG, "w", encoding="utf-8") as f:
