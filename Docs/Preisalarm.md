@@ -232,12 +232,13 @@ Der Tipp öffnet die Detailseite des Weins mit dem Abschnitt „Preise“. Das l
 
 ## 5. Oberfläche
 
-- **Abschnitt „Preise“** auf den Detailseiten von Keller- und Katalogwein (gebaut 8.12.2026, Variante „volle Liste“; `CatalogPriceCard`, Modell `CatalogPrice`, Tests `CatalogPriceTests`):
+- **Abschnitt „Preise“** auf den Detailseiten von Keller- und Katalogwein (gebaut 8.12.2026, eingeklappt mit „ab“-Preis; `CatalogPriceCard`, Modell `CatalogPrice`, Tests `CatalogPriceTests`):
   - Platz: Katalogseite nach „In deinem Keller“, Kellerseite nach der Bewertung. Ohne Preis keine Karte.
-  - je Händler eine Zeile; die günstigste oben, verglichen über den Preis je 75 cl; nicht mehr erhältliche grau zuunterst;
+  - **eingeklappt** (Vorgabe, bei jedem Öffnen der Seite): nur „Preise“, rechts „ab 12.95“ und ein Pfeil. Der „ab“-Preis ist der tiefste erhältliche Flaschenpreis, 75 cl vor anderen Grössen; ist er eine Aktion, steht er in der Akzentfarbe. Ist nichts mehr erhältlich: „nicht mehr erhältlich“. Ein Tipp auf die Kopfzeile klappt auf und zu (Test `collapsedSummaryUsesTheCheapestBottle`);
+  - **aufgeklappt** darunter je Händler eine Zeile; die günstigste oben, verglichen über den Preis je 75 cl; nicht mehr erhältliche grau zuunterst;
   - Aktion: Preis in der Akzentfarbe, alter Preis durchgestrichen, Kennzeichen „Aktion −25 % bis Mo., 14.12.“ (ein eigener Name des Händlers wie „Top Angebot“ steht ohne „Aktion“); nach dem Enddatum gilt der Preis als gewöhnlicher;
   - andere Grösse: „1 l · 11.93 je 75 cl“; Kundenkartenpreis als graue Zeile;
-  - oben rechts der Stand („heute 5:30“), unten „Laut Onlineshops. Im Laden kann der Preis abweichen.“; ein Tipp auf die Zeile öffnet den Onlineshop;
+  - unten „Laut Onlineshops, Stand heute 5:30. Im Laden kann der Preis abweichen.“; ein Tipp auf die Zeile öffnet den Onlineshop. Die Karte schneidet nicht zu (`.clipped()` kappte den Schatten an den Ecken);
   - **Abfrage über `wineGroup`** (`CatalogKey.group`, Test gegen Werte aus `preise.py`): Hat der Jahrgang keinen Preis, zeigt die Karte andere Jahrgänge desselben Weins, je Händler den günstigsten, mit Hinweis. Die Läden führen oft nur den aktuellen Jahrgang;
   - Kellerwein: Der Katalogeintrag kommt aus `CatalogCenter.lookup` (Strichcode, Schlüssel, Suchwort), wie bei der Karte „Gemeinsamer Katalog“;
   - Laden über `.loadsCatalogPrices(_:into:)` an der Seite, nicht in der Karte: Ein leerer Platzhalter für die `.task` gab im `VStack` eine doppelte Lücke;

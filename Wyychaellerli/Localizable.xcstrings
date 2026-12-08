@@ -433,6 +433,35 @@
         }
       }
     },
+    "%@ · %@ je 75 cl" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ per 75 cl"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ les 75 cl"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ per 75 cl"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ za 75 cl"
+          }
+        }
+      }
+    },
     "%@ · %lld/%lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -601,6 +630,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Izaberi iz fotografija: %@"
+          }
+        }
+      }
+    },
+    "%@ bis %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ until %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ jusqu’au %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ fino a %@"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ do %2$@"
           }
         }
       }
@@ -949,6 +1007,119 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@ alkohola"
+          }
+        }
+      }
+    },
+    "%@: jetzt %lld Flaschen im Keller." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: jetzt %lld Flasche im Keller."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: jetzt %lld Flaschen im Keller."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: now %lld bottle in the cellar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: now %lld bottles in the cellar."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ : désormais %lld bouteilles en cave."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ : désormais %lld bouteille en cave."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ : désormais %lld bouteilles en cave."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: ora %lld bottiglie in cantina."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: ora %lld bottiglia in cantina."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: ora %lld bottiglie in cantina."
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: sada %lld boce u podrumu."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: sada %lld boca u podrumu."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@: sada %lld boca u podrumu."
+                }
+              }
+            }
           }
         }
       }
@@ -3818,6 +3989,35 @@
         }
       }
     },
+    "ab %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "from %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dès %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "da %@"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "od %@"
+          }
+        }
+      }
+    },
     "Ab iPhone 15 Pro, Apple Intelligence eingeschaltet" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4102,6 +4302,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proveri administratorska prava"
+          }
+        }
+      }
+    },
+    "Aktion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promotion"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offerta"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akcija"
+          }
+        }
+      }
+    },
+    "Aktion %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offer %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promotion %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offerta %@"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Akcija %@"
           }
         }
       }
@@ -4773,6 +5031,35 @@
         }
       }
     },
+    "Anderen Strichcode scannen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan another barcode"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner un autre code-barres"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona un altro codice a barre"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skeniraj drugi bar-kod"
+          }
+        }
+      }
+    },
     "Anderer Wein" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4943,6 +5230,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Podaci"
+          }
+        }
+      }
+    },
+    "Angaben von Open Food Facts übernommen. Bitte kurz prüfen, vor allem den Jahrgang." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Details taken from Open Food Facts. Please check them, especially the vintage."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informations reprises d’Open Food Facts. Vérifie-les rapidement, surtout le millésime."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati ripresi da Open Food Facts. Controllali, soprattutto l’annata."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaci preuzeti sa Open Food Facts. Proveri ih, naročito berbu."
           }
         }
       }
@@ -6307,6 +6622,34 @@
         }
       }
     },
+    "Bei Open Food Facts gefunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found on Open Food Facts"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvé sur Open Food Facts"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trovato su Open Food Facts"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronađeno na Open Food Facts"
+          }
+        }
+      }
+    },
     "Beim ersten Mal muss der geführte Zugriff eingeschaltet werden: iPhone-Einstellungen → Bedienungshilfen → Geführter Zugriff. Dort auch einen Code oder Face ID festlegen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6829,6 +7172,35 @@
         }
       }
     },
+    "Blendet die Händler aus." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hides the retailers."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masque les commerçants."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasconde i rivenditori."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sakriva trgovce."
+          }
+        }
+      }
+    },
     "Bringt nur einen neuen Strichcode für den bestehenden Eintrag mit. Aufnehmen fügt ihn hinzu und ändert sonst nichts." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -7259,6 +7631,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Klasično bi odgovaralo"
+          }
+        }
+      }
+    },
+    "Daten: Open Food Facts (ODbL)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data: Open Food Facts (ODbL)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données : Open Food Facts (ODbL)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dati: Open Food Facts (ODbL)"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaci: Open Food Facts (ODbL)"
+          }
+        }
+      }
+    },
+    "Datenquelle und Lizenz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data source and license"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source des données et licence"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonte dei dati e licenza"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izvor podataka i licenca"
           }
         }
       }
@@ -8307,6 +8735,35 @@
         }
       }
     },
+    "Die 13 oder 8 Ziffern stehen unter den Strichen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The 13 or 8 digits are printed below the bars."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les 13 ou 8 chiffres figurent sous les barres."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le 13 o 8 cifre si trovano sotto le barre."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "13 ili 8 cifara stoji ispod crtica."
+          }
+        }
+      }
+    },
     "Die Anfrage wurde vom Anbieter abgelehnt." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8361,6 +8818,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "URL zahteva nije mogao da se napravi."
+          }
+        }
+      }
+    },
+    "Die Angaben sind ein Vorschlag. Ins Formular kommen sie erst, wenn du sie übernimmst; den Jahrgang setzt die App nie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The details are a suggestion. They only go into the form when you take them; the app never sets the vintage."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces informations sont une suggestion. Elles n’entrent dans le formulaire que si tu les reprends ; l’app ne fixe jamais le millésime."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati sono un suggerimento. Entrano nel modulo solo se li riprendi; l’app non imposta mai l’annata."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podaci su predlog. U formular ulaze tek kada ih preuzmeš; berbu aplikacija nikad ne postavlja."
           }
         }
       }
@@ -8568,6 +9053,62 @@
         }
       }
     },
+    "Die Daten werden von Freiwilligen erfasst und können unvollständig oder falsch sein. Open Food Facts und diese App übernehmen keine Gewähr. Prüfe übernommene Angaben am Etikett." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The data is entered by volunteers and may be incomplete or wrong. Neither Open Food Facts nor this app gives any warranty. Check details you take against the label."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les données sont saisies par des bénévoles et peuvent être incomplètes ou fausses. Ni Open Food Facts ni cette app n’offrent de garantie. Vérifie les informations reprises sur l’étiquette."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I dati sono inseriti da volontari e possono essere incompleti o errati. Né Open Food Facts né questa app danno garanzie. Controlla i dati ripresi sull’etichetta."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podatke unose volonteri i mogu biti nepotpuni ili pogrešni. Ni Open Food Facts ni ova aplikacija ne daju garanciju. Proveri preuzete podatke na etiketi."
+          }
+        }
+      }
+    },
+    "Die Datenbank von Open Food Facts steht unter der Open Database License. Sie erlaubt, die Daten frei zu nutzen, auch kommerziell, wenn die Quelle genannt wird." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Open Food Facts database is licensed under the Open Database License. It allows the data to be used freely, including commercially, as long as the source is credited."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La base de données d’Open Food Facts est sous Open Database License. Elle permet d’utiliser librement les données, y compris à des fins commerciales, à condition de citer la source."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La banca dati di Open Food Facts è distribuita con la Open Database License. Permette di usare liberamente i dati, anche a scopo commerciale, se si cita la fonte."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baza podataka Open Food Facts je pod licencom Open Database License. Ona dozvoljava slobodno korišćenje podataka, i u komercijalne svrhe, uz navođenje izvora."
+          }
+        }
+      }
+    },
     "Die Einführung sind die Seiten vom ersten Start. Die Tipps sind die kleinen Hinweise am Ort – im Regal, beim Scannen, an der Liste –, die nach dem ersten Mal verschwinden." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8622,6 +9163,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pošiljaoci dobijaju obaveštenje o odluci."
+          }
+        }
+      }
+    },
+    "Die einzelnen Einträge stehen unter der Database Contents License (DbCL) 1.0." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Individual entries are licensed under the Database Contents License (DbCL) 1.0."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les fiches individuelles sont sous Database Contents License (DbCL) 1.0."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le singole schede sono sotto Database Contents License (DbCL) 1.0."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pojedinačni unosi su pod licencom Database Contents License (DbCL) 1.0."
           }
         }
       }
@@ -8881,6 +9450,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VI dvaput nije dala upotrebljivu preporuku (rezervisana mesta ili nepoznata vina). Pokušaj ponovo ili preciznije opiši jelo."
+          }
+        }
+      }
+    },
+    "Die Quelle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The source"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La source"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fonte"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Izvor"
           }
         }
       }
@@ -9145,6 +9742,35 @@
         }
       }
     },
+    "Dort stehen alle Wege: Etikett fotografieren, Strichcode scannen, ein Foto aus der Mediathek oder ganz ohne Foto." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every way is there: photograph the label, scan the barcode, pick a photo from your library or add one without a photo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tous les chemins y sont : photographier l’étiquette, scanner le code-barres, une photo de la photothèque ou sans photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lì trovi tutte le strade: fotografare l’etichetta, scansionare il codice a barre, una foto dalla libreria o senza foto."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu su svi načini: fotografiši etiketu, skeniraj bar-kod, fotografija iz biblioteke ili bez fotografije."
+          }
+        }
+      }
+    },
     "Drücke jetzt **dreimal die Seitentaste** und tippe auf „Starten“. Dann bleibt das Gerät auf dieser App, bis du es wieder freigibst – niemand kommt in andere Apps." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -9348,6 +9974,7 @@
       }
     },
     "Ein Foto aus der Mediathek nehmen oder einen Wein ganz ohne Foto erfassen." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -9429,6 +10056,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Popij jednu flašu: %@"
+          }
+        }
+      }
+    },
+    "Eine Flasche dazu" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add one bottle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une bouteille"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi una bottiglia"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaj jednu bocu"
+          }
+        }
+      }
+    },
+    "Eine Flasche dazugebucht" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One bottle added"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une bouteille ajoutée"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una bottiglia aggiunta"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodata jedna boca"
           }
         }
       }
@@ -9893,6 +10578,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukloni"
+          }
+        }
+      }
+    },
+    "Erfasse den Wein mit einem Foto vom Etikett. Der Strichcode wird mitgespeichert, damit ihn der Nächste findet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the wine with a photo of the label. The barcode is saved with it so the next person finds it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistre le vin avec une photo de l’étiquette. Le code-barres est enregistré avec, pour que le suivant le trouve."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registra il vino con una foto dell’etichetta. Il codice a barre viene salvato insieme, così il prossimo lo trova."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unesi vino uz fotografiju etikete. Bar-kod se čuva uz njega, da bi ga sledeći pronašao."
           }
         }
       }
@@ -11539,6 +12253,35 @@
         }
       }
     },
+    "Für diesen Jahrgang gibt es keinen Preis. Gezeigt sind andere Jahrgänge desselben Weins." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There's no price for this vintage. Showing other vintages of the same wine."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun prix pour ce millésime. Voici d’autres millésimes du même vin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun prezzo per questa annata. Sono mostrate altre annate dello stesso vino."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Za ovu berbu nema cene. Prikazane su druge berbe istog vina."
+          }
+        }
+      }
+    },
     "Für Vorschläge braucht es ein iCloud-Konto. Melde dich in den Einstellungen von iOS bei iCloud an." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11593,6 +12336,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Garaža"
+          }
+        }
+      }
+    },
+    "Gefragt wird nur, wenn der gemeinsame Katalog einen gescannten Strichcode nicht kennt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It is only asked when the shared catalog doesn’t know a scanned barcode."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle n’est interrogée que si le catalogue commun ne connaît pas un code-barres scanné."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viene interpellata solo se il catalogo condiviso non conosce un codice a barre scansionato."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pita se samo kada zajednički katalog ne zna skenirani bar-kod."
           }
         }
       }
@@ -12002,6 +12773,63 @@
         }
       }
     },
+    "Gesendet wird nur die Nummer des Strichcodes – kein Konto, kein Name, kein Standort, nichts aus deinem Keller." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the barcode number is sent – no account, no name, no location, nothing from your cellar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seul le numéro du code-barres est envoyé : ni compte, ni nom, ni position, rien de ta cave."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viene inviato solo il numero del codice a barre: nessun account, nessun nome, nessuna posizione, niente della tua cantina."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šalje se samo broj bar-koda – bez naloga, imena, lokacije i bilo čega iz tvog podruma."
+          }
+        }
+      }
+    },
+    "gestern %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yesterday %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hier %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ieri %@"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "juče %@"
+          }
+        }
+      }
+    },
     "Geteilt aus Wyychällerli" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12085,6 +12913,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Popijeno? Prevuci udesno"
+          }
+        }
+      }
+    },
+    "Gibt's im Laden um die Ecke." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available at the shop around the corner."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disponible au magasin du coin."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si trova nel negozio sotto casa."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ima u radnji iza ćoška."
           }
         }
       }
@@ -12611,6 +13467,35 @@
         }
       }
     },
+    "heute %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "today %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aujourd’hui %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "oggi %@"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "danas %@"
+          }
+        }
+      }
+    },
     "Hilfe" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -12929,6 +13814,64 @@
         }
       }
     },
+    "Im Katalog gefunden" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found in the catalog"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouvé dans le catalogue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trovato nel catalogo"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronađeno u katalogu"
+          }
+        }
+      }
+    },
+    "Im Katalog suchen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search the catalog"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chercher dans le catalogue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca nel catalogo"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traži u katalogu"
+          }
+        }
+      }
+    },
     "Im Keller behalten" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13189,6 +14132,35 @@
         }
       }
     },
+    "In den Keller legen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to cellar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre en cave"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metti in cantina"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stavi u podrum"
+          }
+        }
+      }
+    },
     "In Karten öffnen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13272,6 +14244,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preuzmi u moj podrum"
+          }
+        }
+      }
+    },
+    "Inhalte und Bedingungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contents and terms"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenus et conditions"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenuti e condizioni"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sadržaj i uslovi"
           }
         }
       }
@@ -13823,6 +14823,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jelo nije prepoznato"
+          }
+        }
+      }
+    },
+    "Kein gültiger Strichcode: 13 oder 8 Ziffern, und die letzte muss stimmen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not a valid barcode: 13 or 8 digits, and the last one must match."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code-barres non valable : 13 ou 8 chiffres, et le dernier doit être juste."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codice a barre non valido: 13 o 8 cifre, e l’ultima deve essere giusta."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nije ispravan bar-kod: 13 ili 8 cifara, a poslednja mora da odgovara."
           }
         }
       }
@@ -14522,6 +15551,34 @@
         }
       }
     },
+    "Kennt der gemeinsame Katalog einen Strichcode nicht, fragt die App die offene Produktdatenbank Open Food Facts. Gesendet wird nur die Nummer des Strichcodes." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the shared catalog doesn’t know a barcode, the app asks the open product database Open Food Facts. Only the barcode number is sent."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si le catalogue commun ne connaît pas un code-barres, l’app interroge la base de produits ouverte Open Food Facts. Seul le numéro du code-barres est envoyé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se il catalogo condiviso non conosce un codice a barre, l’app chiede alla banca dati aperta Open Food Facts. Viene inviato solo il numero del codice."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako zajednički katalog ne zna bar-kod, aplikacija pita otvorenu bazu proizvoda Open Food Facts. Šalje se samo broj bar-koda."
+          }
+        }
+      }
+    },
     "Key anzeigen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -14957,6 +16014,64 @@
         }
       }
     },
+    "Laut Onlineshops, Stand %@. Im Laden kann der Preis abweichen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "According to online shops, as of %@. In store the price may differ."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selon les boutiques en ligne, état %@. En magasin, le prix peut différer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secondo i negozi online, aggiornato %@. In negozio il prezzo può variare."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prema onlajn prodavnicama, stanje %@. U prodavnici cena može da se razlikuje."
+          }
+        }
+      }
+    },
+    "Laut Onlineshops. Im Laden kann der Preis abweichen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "According to online shops. In store the price may differ."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selon les boutiques en ligne. En magasin, le prix peut différer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secondo i negozi online. In negozio il prezzo può variare."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prema onlajn prodavnicama. U prodavnici cena može da se razlikuje."
+          }
+        }
+      }
+    },
     "leer" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15243,6 +16358,63 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leži na: %@"
+          }
+        }
+      }
+    },
+    "Liest alles vom Etikett" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reads everything from the label"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lit tout sur l’étiquette"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legge tutto dall’etichetta"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čita sve sa etikete"
+          }
+        }
+      }
+    },
+    "Lizenz der Datenbank" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Database license"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence de la base de données"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenza della banca dati"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licenca baze podataka"
           }
         }
       }
@@ -15623,6 +16795,34 @@
         }
       }
     },
+    "Mit diesen Angaben erfassen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add with these details"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter avec ces informations"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi con questi dati"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unesi sa ovim podacima"
+          }
+        }
+      }
+    },
     "Mit diesen Angaben steht schon „%@“ im Katalog. Ändere Name, Produzent oder Jahrgang, oder lösche einen der beiden Einträge." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -15648,6 +16848,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sa ovim podacima „%@“ je već u katalogu. Promeni naziv, proizvođača ili berbu, ili obriši jedan od dva unosa."
+          }
+        }
+      }
+    },
+    "Mit Kundenkarte %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With loyalty card %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avec carte client %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con carta fedeltà %@"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sa karticom lojalnosti %@"
           }
         }
       }
@@ -16000,6 +17229,34 @@
         }
       }
     },
+    "Namensnennung: Die App nennt Open Food Facts als Quelle und weist auf die Lizenz hin – hier und an jedem Treffer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribution: the app credits Open Food Facts as the source and refers to the license – here and on every match."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribution : l’app cite Open Food Facts comme source et mentionne la licence, ici et à chaque résultat."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attribuzione: l’app cita Open Food Facts come fonte e indica la licenza, qui e a ogni risultato."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Navođenje izvora: aplikacija navodi Open Food Facts kao izvor i upućuje na licencu – ovde i kod svakog pogotka."
+          }
+        }
+      }
+    },
     "Netzwerkfehler: %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16054,6 +17311,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Predlaži nova vina"
+          }
+        }
+      }
+    },
+    "Neue Weine: Flasche unten rechts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New wines: bottle at bottom right"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouveaux vins : bouteille en bas à droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuovi vini: bottiglia in basso a destra"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nova vina: boca dole desno"
           }
         }
       }
@@ -16145,6 +17431,34 @@
         }
       }
     },
+    "Nicht im gemeinsamen Katalog. Den Jahrgang kennt Open Food Facts nicht – den liest das Etikett." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not in the shared catalog. Open Food Facts doesn’t know the vintage – the label provides it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Absent du catalogue commun. Open Food Facts ne connaît pas le millésime : c’est l’étiquette qui le donne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è nel catalogo condiviso. Open Food Facts non conosce l’annata: la legge l’etichetta."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nije u zajedničkom katalogu. Open Food Facts ne zna berbu – nju čita etiketa."
+          }
+        }
+      }
+    },
     "Nicht im Keller gefunden" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16170,6 +17484,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nije pronađeno u podrumu"
+          }
+        }
+      }
+    },
+    "nicht mehr erhältlich" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no longer available"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "plus disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non più disponibile"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "više nije dostupno"
           }
         }
       }
@@ -16460,6 +17803,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Još nije ocenjeno"
+          }
+        }
+      }
+    },
+    "Noch nicht im Katalog" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not in the catalog yet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore dans le catalogue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ancora nel catalogo"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Još nije u katalogu"
           }
         }
       }
@@ -16783,6 +18155,34 @@
         }
       }
     },
+    "Nutzungsbedingungen von Open Food Facts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts terms of use"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions d’utilisation d’Open Food Facts"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condizioni d’uso di Open Food Facts"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uslovi korišćenja Open Food Facts"
+          }
+        }
+      }
+    },
     "Öffnen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16899,6 +18299,35 @@
         }
       }
     },
+    "Öffnet den Onlineshop." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the online shop."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre la boutique en ligne."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre il negozio online."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvara onlajn prodavnicu."
+          }
+        }
+      }
+    },
     "Ohne Angabe" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16952,6 +18381,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unesi bez fotografije"
+          }
+        }
+      }
+    },
+    "Ohne Gewähr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No warranty"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans garantie"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Senza garanzia"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez garancije"
           }
         }
       }
@@ -17126,6 +18583,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bez imena niko ne vidi čija je ocena."
+          }
+        }
+      }
+    },
+    "Open Food Facts ist eine freie, gemeinschaftlich gepflegte Datenbank für Lebensmittel und Getränke. Getragen wird sie vom gemeinnützigen Verein Open Food Facts in Frankreich; erfasst werden die Daten von Freiwilligen auf der ganzen Welt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts is a free, collaboratively maintained database of food and drinks. It is run by the non-profit association Open Food Facts in France; the data is entered by volunteers around the world."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts est une base de données libre et collaborative d’aliments et de boissons. Elle est portée par l’association à but non lucratif Open Food Facts, en France ; les données sont saisies par des bénévoles du monde entier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts è una banca dati libera e collaborativa di alimenti e bevande. È gestita dall’associazione senza scopo di lucro Open Food Facts in Francia; i dati sono inseriti da volontari di tutto il mondo."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Food Facts je slobodna baza podataka o hrani i pićima koju zajednički održavaju korisnici. Vodi je neprofitno udruženje Open Food Facts u Francuskoj; podatke unose volonteri iz celog sveta."
           }
         }
       }
@@ -17697,6 +19182,35 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Portogallo"
+          }
+        }
+      }
+    },
+    "Preise" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prices"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prix"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prezzi"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cene"
           }
         }
       }
@@ -18587,6 +20101,148 @@
         }
       }
     },
+    "Schon im Keller" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already in the cellar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjà dans la cave"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Già in cantina"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Već u podrumu"
+          }
+        }
+      }
+    },
+    "Schon im Keller: %lld Flaschen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Schon im Keller: %lld Flasche"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Schon im Keller: %lld Flaschen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Already in the cellar: %lld bottle"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Already in the cellar: %lld bottles"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Déjà dans la cave : %lld bouteilles"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Déjà dans la cave : %lld bouteille"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Déjà dans la cave : %lld bouteilles"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Già in cantina: %lld bottiglie"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Già in cantina: %lld bottiglia"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Già in cantina: %lld bottiglie"
+                }
+              }
+            }
+          }
+        },
+        "sr-Latn" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Već u podrumu: %lld boce"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Već u podrumu: %lld boca"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Već u podrumu: %lld boca"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Schrank" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19004,6 +20660,35 @@
         }
       }
     },
+    "statt %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "instead of %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "au lieu de %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "invece di %@"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "umesto %@"
+          }
+        }
+      }
+    },
     "Statt des Bestands erscheinen die archivierten Weine." : {
       "localizations" : {
         "en" : {
@@ -19230,6 +20915,178 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bar kod"
+          }
+        }
+      }
+    },
+    "Strichcode in den Rahmen halten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold the barcode inside the frame"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place le code-barres dans le cadre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inquadra il codice a barre nella cornice"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drži bar-kod unutar okvira"
+          }
+        }
+      }
+    },
+    "Strichcode scannen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan barcode"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner le code-barres"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona codice a barre"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skeniraj bar-kod"
+          }
+        }
+      }
+    },
+    "Strichcodes nachschlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look up barcodes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher les codes-barres"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca i codici a barre"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traži bar-kodove"
+          }
+        }
+      }
+    },
+    "Suche bei Open Food Facts …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching Open Food Facts …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche sur Open Food Facts…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca su Open Food Facts …"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretraga na Open Food Facts …"
+          }
+        }
+      }
+    },
+    "Suche im Katalog …" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Searching the catalog …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche dans le catalogue …"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca nel catalogo …"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pretraga kataloga …"
+          }
+        }
+      }
+    },
+    "Sucht den Wein im Katalog" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looks the wine up in the catalog"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cherche le vin dans le catalogue"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca il vino nel catalogo"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traži vino u katalogu"
           }
         }
       }
@@ -20098,6 +21955,35 @@
         }
       }
     },
+    "Trotzdem neu erfassen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add as new wine anyway"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer quand même comme nouveau"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registra comunque come nuovo"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ipak unesi kao novo"
+          }
+        }
+      }
+    },
     "Trotzdem übernehmen" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -20268,6 +22154,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preuzmi"
+          }
+        }
+      }
+    },
+    "Übernimmt Name und Produzent und füllt leere Felder. Den Jahrgang nie. Daten: Open Food Facts (ODbL)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takes the name and producer and fills empty fields. Never the vintage. Data: Open Food Facts (ODbL)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprend le nom et le producteur et remplit les champs vides. Jamais le millésime. Données : Open Food Facts (ODbL)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprende nome e produttore e compila i campi vuoti. Mai l’annata. Dati: Open Food Facts (ODbL)."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preuzima naziv i proizvođača i popunjava prazna polja. Berbu nikad. Podaci: Open Food Facts (ODbL)."
           }
         }
       }
@@ -20609,6 +22523,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Možda bolja od tvoje fotografije."
+          }
+        }
+      }
+    },
+    "Volltext der DbCL" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full text of the DbCL"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte intégral de la DbCL"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo completo della DbCL"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pun tekst DbCL"
+          }
+        }
+      }
+    },
+    "Volltext der ODbL" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full text of the ODbL"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte intégral de l’ODbL"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo completo della ODbL"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pun tekst ODbL"
           }
         }
       }
@@ -21012,6 +22982,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Čeka proveru"
+          }
+        }
+      }
+    },
+    "Was die App davon nutzt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the app uses"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que l’app en utilise"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa usa l’app"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Šta aplikacija koristi"
           }
         }
       }
@@ -21998,6 +23996,35 @@
         }
       }
     },
+    "Welcher Jahrgang?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which vintage?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quel millésime ?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quale annata?"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koja berba?"
+          }
+        }
+      }
+    },
     "Wenig Aroma" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22456,6 +24483,34 @@
         }
       }
     },
+    "z. B. gibt's im Angebot für 12.90" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. on offer for 12.90"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "p. ex. en promotion à 12,90"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ad es. in offerta a 12,90"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "npr. na akciji za 12,90"
+          }
+        }
+      }
+    },
     "z. B. Raclette, Spaghetti Bolognese …" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22539,6 +24594,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prikaži"
+          }
+        }
+      }
+    },
+    "Zeigt alle Händler." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows all retailers."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche tous les commerçants."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra tutti i rivenditori."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prikazuje sve trgovce."
+          }
+        }
+      }
+    },
+    "Ziffern eintippen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type the digits"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisir les chiffres"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digita le cifre"
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukucaj cifre"
           }
         }
       }
@@ -23092,6 +25205,34 @@
         }
       }
     },
+    "Zurück kommen Name, Marke, Weinart, Herkunftsland und Alkoholgehalt, sofern bekannt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It returns the name, brand, wine type, country of origin and alcohol content, if known."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En retour : nom, marque, type de vin, pays d’origine et teneur en alcool, s’ils sont connus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tornano nome, marca, tipo di vino, paese d’origine e gradazione alcolica, se noti."
+          }
+        },
+        "sr-Latn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraćaju se naziv, brend, vrsta vina, zemlja porekla i sadržaj alkohola, ako su poznati."
+          }
+        }
+      }
+    },
     "Zurück zur Flaschenauswahl" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -23175,2030 +25316,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dodatno pitaj VI"
-          }
-        }
-      }
-    },
-    "Liest alles vom Etikett" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reads everything from the label"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lit tout sur l’étiquette"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Legge tutto dall’etichetta"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čita sve sa etikete"
-          }
-        }
-      }
-    },
-    "Strichcode scannen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scan barcode"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scanner le code-barres"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scansiona codice a barre"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skeniraj bar-kod"
-          }
-        }
-      }
-    },
-    "Sucht den Wein im Katalog" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Looks the wine up in the catalog"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cherche le vin dans le catalogue"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerca il vino nel catalogo"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Traži vino u katalogu"
-          }
-        }
-      }
-    },
-    "Strichcode in den Rahmen halten" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hold the barcode inside the frame"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Place le code-barres dans le cadre"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inquadra il codice a barre nella cornice"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Drži bar-kod unutar okvira"
-          }
-        }
-      }
-    },
-    "Ziffern eintippen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type the digits"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saisir les chiffres"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Digita le cifre"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ukucaj cifre"
-          }
-        }
-      }
-    },
-    "Suche im Katalog …" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Searching the catalog …"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche dans le catalogue …"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ricerca nel catalogo …"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pretraga kataloga …"
-          }
-        }
-      }
-    },
-    "Kein gültiger Strichcode: 13 oder 8 Ziffern, und die letzte muss stimmen." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not a valid barcode: 13 or 8 digits, and the last one must match."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Code-barres non valable : 13 ou 8 chiffres, et le dernier doit être juste."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Codice a barre non valido: 13 o 8 cifre, e l’ultima deve essere giusta."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nije ispravan bar-kod: 13 ili 8 cifara, a poslednja mora da odgovara."
-          }
-        }
-      }
-    },
-    "Die 13 oder 8 Ziffern stehen unter den Strichen." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The 13 or 8 digits are printed below the bars."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les 13 ou 8 chiffres figurent sous les barres."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le 13 o 8 cifre si trovano sotto le barre."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "13 ili 8 cifara stoji ispod crtica."
-          }
-        }
-      }
-    },
-    "Im Katalog suchen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search the catalog"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chercher dans le catalogue"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerca nel catalogo"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Traži u katalogu"
-          }
-        }
-      }
-    },
-    "Schon im Keller" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Already in the cellar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Déjà dans la cave"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Già in cantina"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Već u podrumu"
-          }
-        }
-      }
-    },
-    "Im Katalog gefunden" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Found in the catalog"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trouvé dans le catalogue"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trovato nel catalogo"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pronađeno u katalogu"
-          }
-        }
-      }
-    },
-    "Welcher Jahrgang?" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Which vintage?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quel millésime ?"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quale annata?"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Koja berba?"
-          }
-        }
-      }
-    },
-    "Schon im Keller: %lld Flaschen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Schon im Keller: %lld Flasche"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Schon im Keller: %lld Flaschen"
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Already in the cellar: %lld bottle"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Already in the cellar: %lld bottles"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Déjà dans la cave : %lld bouteille"
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Déjà dans la cave : %lld bouteilles"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Déjà dans la cave : %lld bouteilles"
-                }
-              }
-            }
-          }
-        },
-        "it" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Già in cantina: %lld bottiglia"
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Già in cantina: %lld bottiglie"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Già in cantina: %lld bottiglie"
-                }
-              }
-            }
-          }
-        },
-        "sr-Latn" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Već u podrumu: %lld boca"
-                }
-              },
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Već u podrumu: %lld boce"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Već u podrumu: %lld boca"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Eine Flasche dazu" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add one bottle"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter une bouteille"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiungi una bottiglia"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dodaj jednu bocu"
-          }
-        }
-      }
-    },
-    "Trotzdem neu erfassen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add as new wine anyway"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistrer quand même comme nouveau"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registra comunque come nuovo"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ipak unesi kao novo"
-          }
-        }
-      }
-    },
-    "In den Keller legen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add to cellar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mettre en cave"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Metti in cantina"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stavi u podrum"
-          }
-        }
-      }
-    },
-    "Anderen Strichcode scannen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scan another barcode"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scanner un autre code-barres"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scansiona un altro codice a barre"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skeniraj drugi bar-kod"
-          }
-        }
-      }
-    },
-    "Noch nicht im Katalog" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not in the catalog yet"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pas encore dans le catalogue"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non ancora nel catalogo"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Još nije u katalogu"
-          }
-        }
-      }
-    },
-    "Erfasse den Wein mit einem Foto vom Etikett. Der Strichcode wird mitgespeichert, damit ihn der Nächste findet." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add the wine with a photo of the label. The barcode is saved with it so the next person finds it."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enregistre le vin avec une photo de l’étiquette. Le code-barres est enregistré avec, pour que le suivant le trouve."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Registra il vino con una foto dell’etichetta. Il codice a barre viene salvato insieme, così il prossimo lo trova."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unesi vino uz fotografiju etikete. Bar-kod se čuva uz njega, da bi ga sledeći pronašao."
-          }
-        }
-      }
-    },
-    "Eine Flasche dazugebucht" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One bottle added"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une bouteille ajoutée"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una bottiglia aggiunta"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dodata jedna boca"
-          }
-        }
-      }
-    },
-    "%@: jetzt %lld Flaschen im Keller." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: jetzt %lld Flasche im Keller."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: jetzt %lld Flaschen im Keller."
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: now %lld bottle in the cellar."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: now %lld bottles in the cellar."
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ : désormais %lld bouteille en cave."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ : désormais %lld bouteilles en cave."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@ : désormais %lld bouteilles en cave."
-                }
-              }
-            }
-          }
-        },
-        "it" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: ora %lld bottiglia in cantina."
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: ora %lld bottiglie in cantina."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: ora %lld bottiglie in cantina."
-                }
-              }
-            }
-          }
-        },
-        "sr-Latn" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: sada %lld boca u podrumu."
-                }
-              },
-              "few" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: sada %lld boce u podrumu."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%@: sada %lld boca u podrumu."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Neue Weine: Flasche unten rechts" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New wines: bottle at bottom right"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nouveaux vins : bouteille en bas à droite"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuovi vini: bottiglia in basso a destra"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nova vina: boca dole desno"
-          }
-        }
-      }
-    },
-    "Dort stehen alle Wege: Etikett fotografieren, Strichcode scannen, ein Foto aus der Mediathek oder ganz ohne Foto." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every way is there: photograph the label, scan the barcode, pick a photo from your library or add one without a photo."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tous les chemins y sont : photographier l’étiquette, scanner le code-barres, une photo de la photothèque ou sans photo."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lì trovi tutte le strade: fotografare l’etichetta, scansionare il codice a barre, una foto dalla libreria o senza foto."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu su svi načini: fotografiši etiketu, skeniraj bar-kod, fotografija iz biblioteke ili bez fotografije."
-          }
-        }
-      }
-    },
-    "Bei Open Food Facts gefunden" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Found on Open Food Facts"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trouvé sur Open Food Facts"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trovato su Open Food Facts"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pronađeno na Open Food Facts"
-          }
-        }
-      }
-    },
-    "Suche bei Open Food Facts …" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Searching Open Food Facts …"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recherche sur Open Food Facts…"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ricerca su Open Food Facts …"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pretraga na Open Food Facts …"
-          }
-        }
-      }
-    },
-    "Daten: Open Food Facts (ODbL)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data: Open Food Facts (ODbL)"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Données : Open Food Facts (ODbL)"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dati: Open Food Facts (ODbL)"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podaci: Open Food Facts (ODbL)"
-          }
-        }
-      }
-    },
-    "Nicht im gemeinsamen Katalog. Den Jahrgang kennt Open Food Facts nicht – den liest das Etikett." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not in the shared catalog. Open Food Facts doesn’t know the vintage – the label provides it."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Absent du catalogue commun. Open Food Facts ne connaît pas le millésime : c’est l’étiquette qui le donne."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non è nel catalogo condiviso. Open Food Facts non conosce l’annata: la legge l’etichetta."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nije u zajedničkom katalogu. Open Food Facts ne zna berbu – nju čita etiketa."
-          }
-        }
-      }
-    },
-    "Mit diesen Angaben erfassen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add with these details"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter avec ces informations"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiungi con questi dati"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unesi sa ovim podacima"
-          }
-        }
-      }
-    },
-    "Übernimmt Name und Produzent und füllt leere Felder. Den Jahrgang nie. Daten: Open Food Facts (ODbL)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Takes the name and producer and fills empty fields. Never the vintage. Data: Open Food Facts (ODbL)."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reprend le nom et le producteur et remplit les champs vides. Jamais le millésime. Données : Open Food Facts (ODbL)."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Riprende nome e produttore e compila i campi vuoti. Mai l’annata. Dati: Open Food Facts (ODbL)."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preuzima naziv i proizvođača i popunjava prazna polja. Berbu nikad. Podaci: Open Food Facts (ODbL)."
-          }
-        }
-      }
-    },
-    "Angaben von Open Food Facts übernommen. Bitte kurz prüfen, vor allem den Jahrgang." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Details taken from Open Food Facts. Please check them, especially the vintage."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Informations reprises d’Open Food Facts. Vérifie-les rapidement, surtout le millésime."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dati ripresi da Open Food Facts. Controllali, soprattutto l’annata."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podaci preuzeti sa Open Food Facts. Proveri ih, naročito berbu."
-          }
-        }
-      }
-    },
-    "Strichcodes nachschlagen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Look up barcodes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechercher les codes-barres"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerca i codici a barre"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Traži bar-kodove"
-          }
-        }
-      }
-    },
-    "Datenquelle und Lizenz" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data source and license"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source des données et licence"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fonte dei dati e licenza"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izvor podataka i licenca"
-          }
-        }
-      }
-    },
-    "Kennt der gemeinsame Katalog einen Strichcode nicht, fragt die App die offene Produktdatenbank Open Food Facts. Gesendet wird nur die Nummer des Strichcodes." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If the shared catalog doesn’t know a barcode, the app asks the open product database Open Food Facts. Only the barcode number is sent."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si le catalogue commun ne connaît pas un code-barres, l’app interroge la base de produits ouverte Open Food Facts. Seul le numéro du code-barres est envoyé."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se il catalogo condiviso non conosce un codice a barre, l’app chiede alla banca dati aperta Open Food Facts. Viene inviato solo il numero del codice."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ako zajednički katalog ne zna bar-kod, aplikacija pita otvorenu bazu proizvoda Open Food Facts. Šalje se samo broj bar-koda."
-          }
-        }
-      }
-    },
-    "Open Food Facts ist eine freie, gemeinschaftlich gepflegte Datenbank für Lebensmittel und Getränke. Getragen wird sie vom gemeinnützigen Verein Open Food Facts in Frankreich; erfasst werden die Daten von Freiwilligen auf der ganzen Welt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Food Facts is a free, collaboratively maintained database of food and drinks. It is run by the non-profit association Open Food Facts in France; the data is entered by volunteers around the world."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Food Facts est une base de données libre et collaborative d’aliments et de boissons. Elle est portée par l’association à but non lucratif Open Food Facts, en France ; les données sont saisies par des bénévoles du monde entier."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Food Facts è una banca dati libera e collaborativa di alimenti e bevande. È gestita dall’associazione senza scopo di lucro Open Food Facts in Francia; i dati sono inseriti da volontari di tutto il mondo."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Food Facts je slobodna baza podataka o hrani i pićima koju zajednički održavaju korisnici. Vodi je neprofitno udruženje Open Food Facts u Francuskoj; podatke unose volonteri iz celog sveta."
-          }
-        }
-      }
-    },
-    "Die Quelle" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The source"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La source"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La fonte"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Izvor"
-          }
-        }
-      }
-    },
-    "Gefragt wird nur, wenn der gemeinsame Katalog einen gescannten Strichcode nicht kennt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It is only asked when the shared catalog doesn’t know a scanned barcode."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elle n’est interrogée que si le catalogue commun ne connaît pas un code-barres scanné."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viene interpellata solo se il catalogo condiviso non conosce un codice a barre scansionato."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pita se samo kada zajednički katalog ne zna skenirani bar-kod."
-          }
-        }
-      }
-    },
-    "Gesendet wird nur die Nummer des Strichcodes – kein Konto, kein Name, kein Standort, nichts aus deinem Keller." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only the barcode number is sent – no account, no name, no location, nothing from your cellar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seul le numéro du code-barres est envoyé : ni compte, ni nom, ni position, rien de ta cave."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viene inviato solo il numero del codice a barre: nessun account, nessun nome, nessuna posizione, niente della tua cantina."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Šalje se samo broj bar-koda – bez naloga, imena, lokacije i bilo čega iz tvog podruma."
-          }
-        }
-      }
-    },
-    "Die Angaben sind ein Vorschlag. Ins Formular kommen sie erst, wenn du sie übernimmst; den Jahrgang setzt die App nie." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The details are a suggestion. They only go into the form when you take them; the app never sets the vintage."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ces informations sont une suggestion. Elles n’entrent dans le formulaire que si tu les reprends ; l’app ne fixe jamais le millésime."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I dati sono un suggerimento. Entrano nel modulo solo se li riprendi; l’app non imposta mai l’annata."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podaci su predlog. U formular ulaze tek kada ih preuzmeš; berbu aplikacija nikad ne postavlja."
-          }
-        }
-      }
-    },
-    "Was die App davon nutzt" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What the app uses"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce que l’app en utilise"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cosa usa l’app"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Šta aplikacija koristi"
-          }
-        }
-      }
-    },
-    "Volltext der ODbL" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Full text of the ODbL"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texte intégral de l’ODbL"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Testo completo della ODbL"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pun tekst ODbL"
-          }
-        }
-      }
-    },
-    "Lizenz der Datenbank" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Database license"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licence de la base de données"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licenza della banca dati"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licenca baze podataka"
-          }
-        }
-      }
-    },
-    "Volltext der DbCL" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Full text of the DbCL"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texte intégral de la DbCL"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Testo completo della DbCL"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pun tekst DbCL"
-          }
-        }
-      }
-    },
-    "Nutzungsbedingungen von Open Food Facts" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Food Facts terms of use"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conditions d’utilisation d’Open Food Facts"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Condizioni d’uso di Open Food Facts"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uslovi korišćenja Open Food Facts"
-          }
-        }
-      }
-    },
-    "Inhalte und Bedingungen" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contents and terms"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contenus et conditions"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contenuti e condizioni"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sadržaj i uslovi"
-          }
-        }
-      }
-    },
-    "Die Daten werden von Freiwilligen erfasst und können unvollständig oder falsch sein. Open Food Facts und diese App übernehmen keine Gewähr. Prüfe übernommene Angaben am Etikett." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The data is entered by volunteers and may be incomplete or wrong. Neither Open Food Facts nor this app gives any warranty. Check details you take against the label."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les données sont saisies par des bénévoles et peuvent être incomplètes ou fausses. Ni Open Food Facts ni cette app n’offrent de garantie. Vérifie les informations reprises sur l’étiquette."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I dati sono inseriti da volontari e possono essere incompleti o errati. Né Open Food Facts né questa app danno garanzie. Controlla i dati ripresi sull’etichetta."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podatke unose volonteri i mogu biti nepotpuni ili pogrešni. Ni Open Food Facts ni ova aplikacija ne daju garanciju. Proveri preuzete podatke na etiketi."
-          }
-        }
-      }
-    },
-    "Ohne Gewähr" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No warranty"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sans garantie"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Senza garanzia"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bez garancije"
-          }
-        }
-      }
-    },
-    "Zurück kommen Name, Marke, Weinart, Herkunftsland und Alkoholgehalt, sofern bekannt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It returns the name, brand, wine type, country of origin and alcohol content, if known."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En retour : nom, marque, type de vin, pays d’origine et teneur en alcool, s’ils sont connus."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tornano nome, marca, tipo di vino, paese d’origine e gradazione alcolica, se noti."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vraćaju se naziv, brend, vrsta vina, zemlja porekla i sadržaj alkohola, ako su poznati."
-          }
-        }
-      }
-    },
-    "Die Datenbank von Open Food Facts steht unter der Open Database License. Sie erlaubt, die Daten frei zu nutzen, auch kommerziell, wenn die Quelle genannt wird." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The Open Food Facts database is licensed under the Open Database License. It allows the data to be used freely, including commercially, as long as the source is credited."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La base de données d’Open Food Facts est sous Open Database License. Elle permet d’utiliser librement les données, y compris à des fins commerciales, à condition de citer la source."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La banca dati di Open Food Facts è distribuita con la Open Database License. Permette di usare liberamente i dati, anche a scopo commerciale, se si cita la fonte."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baza podataka Open Food Facts je pod licencom Open Database License. Ona dozvoljava slobodno korišćenje podataka, i u komercijalne svrhe, uz navođenje izvora."
-          }
-        }
-      }
-    },
-    "Namensnennung: Die App nennt Open Food Facts als Quelle und weist auf die Lizenz hin – hier und an jedem Treffer." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Attribution: the app credits Open Food Facts as the source and refers to the license – here and on every match."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Attribution : l’app cite Open Food Facts comme source et mentionne la licence, ici et à chaque résultat."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Attribuzione: l’app cita Open Food Facts come fonte e indica la licenza, qui e a ogni risultato."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Navođenje izvora: aplikacija navodi Open Food Facts kao izvor i upućuje na licencu – ovde i kod svakog pogotka."
-          }
-        }
-      }
-    },
-    "Die einzelnen Einträge stehen unter der Database Contents License (DbCL) 1.0." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Individual entries are licensed under the Database Contents License (DbCL) 1.0."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les fiches individuelles sont sous Database Contents License (DbCL) 1.0."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le singole schede sono sotto Database Contents License (DbCL) 1.0."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pojedinačni unosi su pod licencom Database Contents License (DbCL) 1.0."
-          }
-        }
-      }
-    },
-    "Gibt's im Laden um die Ecke." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Available at the shop around the corner."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disponible au magasin du coin."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si trova nel negozio sotto casa."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ima u radnji iza ćoška."
-          }
-        }
-      }
-    },
-    "z. B. gibt's im Angebot für 12.90" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "e.g. on offer for 12.90"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "p. ex. en promotion à 12,90"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ad es. in offerta a 12,90"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "npr. na akciji za 12,90"
-          }
-        }
-      }
-    },
-    "%@ bis %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ until %2$@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ jusqu’au %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ fino a %@"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ do %2$@"
-          }
-        }
-      }
-    },
-    "%@ · %@ je 75 cl" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$@ per 75 cl"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %@ les 75 cl"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ · %@ per 75 cl"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ · %2$@ za 75 cl"
-          }
-        }
-      }
-    },
-    "Aktion" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Offer"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Promotion"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Offerta"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Akcija"
-          }
-        }
-      }
-    },
-    "Aktion %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Offer %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Promotion %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Offerta %@"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Akcija %@"
-          }
-        }
-      }
-    },
-    "Für diesen Jahrgang gibt es keinen Preis. Gezeigt sind andere Jahrgänge desselben Weins." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "There's no price for this vintage. Showing other vintages of the same wine."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aucun prix pour ce millésime. Voici d’autres millésimes du même vin."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessun prezzo per questa annata. Sono mostrate altre annate dello stesso vino."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Za ovu berbu nema cene. Prikazane su druge berbe istog vina."
-          }
-        }
-      }
-    },
-    "Laut Onlineshops. Im Laden kann der Preis abweichen." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "According to online shops. In store the price may differ."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selon les boutiques en ligne. En magasin, le prix peut différer."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Secondo i negozi online. In negozio il prezzo può variare."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prema onlajn prodavnicama. U prodavnici cena može da se razlikuje."
-          }
-        }
-      }
-    },
-    "Mit Kundenkarte %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "With loyalty card %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avec carte client %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Con carta fedeltà %@"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sa karticom lojalnosti %@"
-          }
-        }
-      }
-    },
-    "Preise" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prices"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prix"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prezzi"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cene"
-          }
-        }
-      }
-    },
-    "gestern %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "yesterday %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hier %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ieri %@"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "juče %@"
-          }
-        }
-      }
-    },
-    "heute %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "today %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "aujourd’hui %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "oggi %@"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "danas %@"
-          }
-        }
-      }
-    },
-    "nicht mehr erhältlich" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no longer available"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "plus disponible"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "non più disponibile"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "više nije dostupno"
-          }
-        }
-      }
-    },
-    "statt %@" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "instead of %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "au lieu de %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "invece di %@"
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "umesto %@"
-          }
-        }
-      }
-    },
-    "Öffnet den Onlineshop." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens the online shop."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvre la boutique en ligne."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apre il negozio online."
-          }
-        },
-        "sr-Latn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otvara onlajn prodavnicu."
           }
         }
       }

@@ -55,6 +55,18 @@ struct CatalogPriceTests {
         #expect(!selection.otherVintage)
     }
 
+    @Test func collapsedSummaryUsesTheCheapestBottle() {
+        // Der Liter ist auf 75 cl gerechnet günstiger, „ab“ nennt aber den Flaschenpreis.
+        let prices = [price("landi", 15.90, size: 1000), price("migros", 14.50),
+                      price("denner", 12.95, promo: true), price("lidl", 5, available: false)]
+        #expect(CatalogPriceList.lowestBottlePrice(prices) == 12.95)
+        #expect(CatalogPriceList.lowestIsPromo(prices))
+        // Nur andere Grössen: dann deren tiefster Preis.
+        #expect(CatalogPriceList.lowestBottlePrice([price("landi", 15.90, size: 1000)]) == 15.90)
+        // Nichts mehr erhältlich: kein „ab“.
+        #expect(CatalogPriceList.lowestBottlePrice([price("lidl", 5, available: false)]) == nil)
+    }
+
     @Test func groupKeyMatchesTheServer() {
         // Werte aus Tools/wein_import/preise.py (group_key). Weicht einer ab, findet die App
         // keine Preise mehr.

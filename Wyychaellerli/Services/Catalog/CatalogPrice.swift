@@ -84,6 +84,24 @@ enum CatalogPriceList {
         return (sorted(Array(best.values)), !best.isEmpty)
     }
 
+    /// Der „ab“-Preis der eingeklappten Karte: der tiefste Flaschenpreis unter den
+    /// erhältlichen, wenn möglich bei 75 cl – „ab 15.90“ für einen Liter wäre irreführend,
+    /// wenn die Flasche 14.50 kostet. `nil`, wenn nichts mehr erhältlich ist.
+    static func lowestBottlePrice(_ prices: [CatalogPrice]) -> Double? {
+        lowest(prices)?.price
+    }
+
+    /// Ist das günstigste Angebot eine laufende Aktion? Dann steht „ab …“ in der Akzentfarbe.
+    static func lowestIsPromo(_ prices: [CatalogPrice], on day: Date = .now) -> Bool {
+        lowest(prices)?.promoIsRunning(on: day) ?? false
+    }
+
+    private static func lowest(_ prices: [CatalogPrice]) -> CatalogPrice? {
+        let available = prices.filter(\.available)
+        let standard = available.filter { !$0.hasOtherSize }
+        return (standard.isEmpty ? available : standard).min { $0.price < $1.price }
+    }
+
     /// Wann zuletzt abgerufen: der jüngste Stand der gezeigten Preise.
     static func lastFetched(_ prices: [CatalogPrice]) -> Date? {
         prices.compactMap(\.fetchedAt).max()

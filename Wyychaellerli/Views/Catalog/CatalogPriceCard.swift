@@ -36,39 +36,81 @@ struct CatalogPriceCard: View {
     private var prices: [CatalogPrice] { selection.prices }
     private var otherVintage: Bool { selection.otherVintage }
 
+    /// Eingeklappt ist Standard (Richard, 8.12.2026): nur „Preise“ und „ab …“. Jede Seite
+    /// öffnet eingeklappt, gemerkt wird nichts.
+    @State private var isExpanded = false
+
     var body: some View { card }
 
     // MARK: Karte
 
     private var card: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
+            header
+            if isExpanded {
+                expanded
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
+    }
+
+    /// Die ganze Kopfzeile klappt auf und zu.
+    private var header: some View {
+        Button {
+            withAnimation(.snappy) { isExpanded.toggle() }
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Label("Preise", systemImage: "tag")
                     .font(.headline)
+                    .foregroundStyle(.primary)
                 Spacer()
-                if let fetched = CatalogPriceList.lastFetched(prices) {
-                    Text(verbatim: Self.stand(fetched))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
+                Text(verbatim: Self.summary(prices))
+                    .font(.subheadline.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(CatalogPriceList.lowestIsPromo(prices) ? Brand.accent : .primary)
+                Image(systemName: "chevron.down")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .rotationEffect(.degrees(isExpanded ? 180 : 0))
+                    .accessibilityHidden(true)
             }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(isExpanded ? Text("Blendet die Händler aus.") : Text("Zeigt alle Händler."))
+    }
+
+    private var expanded: some View {
+        VStack(alignment: .leading, spacing: 10) {
             if otherVintage {
                 Text("Für diesen Jahrgang gibt es keinen Preis. Gezeigt sind andere Jahrgänge desselben Weins.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
             VStack(spacing: 0) {
-                ForEach(Array(prices.enumerated()), id: \.element.id) { index, price in
-                    if index > 0 { Divider() }
+                ForEach(prices) { price in
+                    Divider()
                     PriceRow(price: price)
                 }
             }
-            Text("Laut Onlineshops. Im Laden kann der Preis abweichen.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            Group {
+                if let fetched = CatalogPriceList.lastFetched(prices) {
+                    Text(verbatim: tr("Laut Onlineshops, Stand \(Self.stand(fetched)). Im Laden kann der Preis abweichen."))
+                } else {
+                    Text("Laut Onlineshops. Im Laden kann der Preis abweichen.")
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cardStyle()
+    }
+
+    /// „ab 12.95“; ist nichts mehr erhältlich, „nicht mehr erhältlich“.
+    static func summary(_ prices: [CatalogPrice]) -> String {
+        guard let lowest = CatalogPriceList.lowestBottlePrice(prices) else { return tr("nicht mehr erhältlich") }
+        return tr("ab \(CatalogPrice.formatted(lowest))")
     }
 
     /// „heute 05:30“, „gestern 05:30“, sonst das Datum.
