@@ -17,6 +17,9 @@ struct CellarView: View {
         sortDescriptors: [NSSortDescriptor(key: "createdAt", ascending: false)],
         animation: .default
     ) private var fetchedWines: FetchedResults<Wine>
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)])
+    private var priceWatches: FetchedResults<PriceWatch>
+    @AppStorage(PriceAlarm.enabledKey) private var isPriceAlarmEnabled = true
     @State private var viewModel = CellarViewModel()
     @State private var isShowingFilters = false
     @State private var isShowingStatistics = false
@@ -151,6 +154,18 @@ struct CellarView: View {
                     .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 4, trailing: 16))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
+                }
+            }
+
+            // Preisalarm: nur wenn ein beobachteter Wein gerade günstiger ist, nicht beim Suchen
+            // und nicht im Archiv. Die Zahlen stammen aus der letzten Prüfung, die Liste fragt
+            // nie selbst ab.
+            if isPriceAlarmEnabled, viewModel.searchText.isEmpty, !viewModel.showArchived, !priceWatches.isEmpty {
+                let offers = PriceOfferStore.shared.offers(for: Array(priceWatches))
+                if !offers.isEmpty {
+                    Section {
+                        PriceOffersHint(offers: offers)
+                    }
                 }
             }
 

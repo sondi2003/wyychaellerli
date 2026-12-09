@@ -31,6 +31,8 @@ enum PriceAlarmChecker {
     static func checkOnOpen(in context: NSManagedObjectContext, now: Date = .now) async {
         if !isForced, let last = UserDefaults.standard.object(forKey: lastCheckKey) as? Date,
            now.timeIntervalSince(last) < openInterval {
+            // Erster Start mit der Seite „Angebote“: Die Kellerliste braucht einmal Preise.
+            if PriceOfferStore.shared.updatedAt == nil { await refreshOffers(in: context, now: now) }
             return
         }
         await check(in: context, now: now)
@@ -126,8 +128,29 @@ enum PriceAlarmChecker {
         memory.record(prices)
         memory.prune(now: now)
         saveMemory(memory)
+        PriceOfferStore.shared.update(prices: prices, memory: memory, now: now)
         logger.info("Preisalarm geprüft: \(watches.count) Weine, \(prices.count) Preise, \(sent) Mitteilungen.")
         return sent
+    }
+
+    /// Für die Seite „Angebote“: Preise holen und merken, ohne zu melden. `force` beim
+    /// Herunterziehen; sonst höchstens alle 15 Minuten.
+    static func refreshOffers(in context: NSManagedObjectContext, force: Bool = false, now: Date = .now) async {
+        guard PriceAlarm.isEnabled, !isRunning else { return }
+        if !force, let last = PriceOfferStore.shared.updatedAt, now.timeIntervalSince(last) < 15 * 60 {
+            return
+        }
+        let watches = PriceWatch.all(in: context).filter { !$0.excluded && !$0.isExpired(now: now) }
+        guard !watches.isEmpty else { return }
+        isRunning = true
+        defer { isRunning = false }
+        let groups = Array(Set(watches.map(\.wineGroup)))
+        guard let prices = await fetchPrices(groups: groups, watches: watches) else { return }
+        var memory = loadMemory()
+        memory.record(prices)
+        memory.prune(now: now)
+        saveMemory(memory)
+        PriceOfferStore.shared.update(prices: prices, memory: memory, now: now)
     }
 
     /// `nil` bei einem Fehler: Dann wird nichts gemerkt und beim nächsten Anlass neu versucht.

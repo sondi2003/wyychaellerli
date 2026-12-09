@@ -6,7 +6,7 @@ import Foundation
 ///
 /// Die App liest nur. Der Datensatzname ist `<wineKey>__<retailer>`; `wineKey` ist der
 /// Datensatzname des Katalogeintrags, `wineGroup` fasst alle Jahrgänge eines Weins zusammen.
-struct CatalogPrice: Identifiable, Equatable, Sendable {
+struct CatalogPrice: Identifiable, Equatable, Codable, Sendable {
     let id: String
     var wineKey: String
     var wineGroup: String = ""

@@ -1,0 +1,127 @@
+import CoreData
+import Foundation
+import Testing
+@testable import Wyychaellerli
+
+/// Seite „Angebote“ (Docs/Preisalarm.md 5): nur beobachtete Weine, nur was gerade günstiger ist,
+/// grösste Ersparnis oben. Hält fest, dass schon Gemeldetes trotzdem erscheint.
+@MainActor
+struct PriceOffersTests {
+
+    /// Sonntag, 13.12.2026, 05:30 – ein Sonntagslauf.
+    private let sunday = Date(timeIntervalSince1970: 1_797_136_200)
+
+    private func target(_ group: String, name: String) -> PriceWatchTarget {
+        PriceWatchTarget(wineKey: "\(group)_2024", wineGroup: group, name: name, producer: "Les Perlines", vintage: 2024)
+    }
+
+    private func price(
+        _ group: String, _ retailer: String, _ value: Double, promo: Bool = false, regular: Double = 0,
+        until: Date? = nil, fetched: Date? = nil
+    ) -> CatalogPrice {
+        CatalogPrice(id: "\(group)_2024__\(retailer)", wineKey: "\(group)_2024", wineGroup: group, retailer: retailer,
+                     price: value, regularPrice: regular, isPromo: promo, promoUntil: until, sizeMl: 750,
+                     fetchedAt: fetched ?? sunday)
+    }
+
+    private func watch(
+        _ group: String, name: String, _ settings: PriceWatchSettings = .init(), in context: NSManagedObjectContext
+    ) -> PriceWatch {
+        PriceWatch.save(settings, for: target(group, name: name), in: context, now: sunday)
+    }
+
+    @Test func largestSavingFirstAndOnlyCheaperWines() {
+        let context = TestStack.makeContext()
+        let a = watch("grp_a", name: "Humagne Rouge", in: context)
+        let b = watch("grp_b", name: "Dôle", in: context)
+        let c = watch("grp_c", name: "Fendant", in: context)
+        let prices = [
+            price("grp_a", "denner", 12.95, promo: true, regular: 16.95),   // −24 %
+            price("grp_b", "migros", 15.30, promo: true, regular: 18.00),   // −15 %
+            price("grp_c", "coop", 11.90)                                    // gewöhnlicher Preis
+        ]
+        let offers = PriceOffers.list(watches: [c, b, a], prices: prices, memory: .init(), now: sunday)
+        #expect(offers.map(\.name) == ["Humagne Rouge", "Dôle"])
+        #expect(offers.first?.savingText == "−24 %")
+        #expect(offers.first?.comparePrice == 16.95)
+    }
+
+    @Test func unwatchedWineNeverAppears() {
+        let context = TestStack.makeContext()
+        let a = watch("grp_a", name: "Humagne Rouge", in: context)
+        let prices = [price("grp_x", "denner", 9.95, promo: true, regular: 19.95)]
+        #expect(PriceOffers.list(watches: [a], prices: prices, memory: .init(), now: sunday).isEmpty)
+    }
+
+    @Test func bestOfferPerWine() {
+        let context = TestStack.makeContext()
+        let a = watch("grp_a", name: "Humagne Rouge", in: context)
+        let prices = [
+            price("grp_a", "denner", 14.95, promo: true, regular: 16.95),
+            price("grp_a", "migros", 12.50, promo: true, regular: 16.90)
+        ]
+        let offers = PriceOffers.list(watches: [a], prices: prices, memory: .init(), now: sunday)
+        #expect(offers.count == 1)
+        #expect(offers.first?.price.retailer == "migros")
+    }
+
+    @Test func alreadyAlertedStillShows() {
+        let context = TestStack.makeContext()
+        let a = watch("grp_a", name: "Humagne Rouge", in: context)
+        let prices = [price("grp_a", "denner", 12.95, promo: true, regular: 16.95)]
+        var memory = PriceAlarmMemory()
+        _ = PriceAlarmRules.evaluate(a, prices: prices, memory: &memory, now: sunday)
+        #expect(!memory.alerted.isEmpty)
+        #expect(PriceOffers.list(watches: [a], prices: prices, memory: memory, now: sunday).count == 1)
+    }
+
+    @Test func retailerFilterAndExpiryApply() {
+        let context = TestStack.makeContext()
+        var settings = PriceWatchSettings()
+        settings.retailers = ["migros"]
+        let a = watch("grp_a", name: "Humagne Rouge", settings, in: context)
+        let prices = [price("grp_a", "denner", 12.95, promo: true, regular: 16.95)]
+        #expect(PriceOffers.list(watches: [a], prices: prices, memory: .init(), now: sunday).isEmpty)
+
+        let b = watch("grp_b", name: "Dôle", in: context)
+        b.expiresAt = sunday.addingTimeInterval(-60)
+        let promo = [price("grp_b", "denner", 12.95, promo: true, regular: 16.95)]
+        #expect(PriceOffers.list(watches: [b], prices: promo, memory: .init(), now: sunday).isEmpty)
+    }
+
+    @Test func belowWatchShowsTargetAndPromoToo() {
+        let context = TestStack.makeContext()
+        var settings = PriceWatchSettings()
+        settings.condition = .below
+        settings.maxPrice = 20
+        let a = watch("grp_a", name: "Petite Arvine", settings, in: context)
+        let under = PriceOffers.list(watches: [a], prices: [price("grp_a", "aldi", 18.90)], memory: .init(), now: sunday)
+        #expect(under.first?.kind == .below(max: 20))
+        #expect(under.first?.comparePrice == nil)
+        // Über dem Zielpreis, aber in Aktion: günstiger ist günstiger.
+        let promo = PriceOffers.list(watches: [a], prices: [price("grp_a", "aldi", 22.00, promo: true, regular: 26.00)],
+                                     memory: .init(), now: sunday)
+        #expect(promo.first?.kind == .promo)
+    }
+
+    @Test func cheaperThanUsualComparesWithUsualPrice() {
+        let context = TestStack.makeContext()
+        let a = watch("grp_a", name: "Dôle", in: context)
+        var memory = PriceAlarmMemory()
+        for week in 1...4 {
+            memory.record([price("grp_a", "coop", 17.10, fetched: sunday.addingTimeInterval(Double(-week) * 7 * 86_400))])
+        }
+        let offers = PriceOffers.list(watches: [a], prices: [price("grp_a", "coop", 14.50)], memory: memory, now: sunday)
+        #expect(offers.first?.kind == .cheaper(usual: 17.10))
+        #expect(offers.first?.comparePrice == 17.10)
+    }
+
+    @Test func staleOrEndedNeverShows() {
+        let context = TestStack.makeContext()
+        let a = watch("grp_a", name: "Humagne Rouge", in: context)
+        let stale = price("grp_a", "denner", 12.95, promo: true, regular: 16.95,
+                          fetched: sunday.addingTimeInterval(-9 * 86_400))
+        let ended = price("grp_a", "migros", 12.95, promo: true, regular: 16.95, until: sunday.addingTimeInterval(-86_400))
+        #expect(PriceOffers.list(watches: [a], prices: [stale, ended], memory: .init(), now: sunday).isEmpty)
+    }
+}

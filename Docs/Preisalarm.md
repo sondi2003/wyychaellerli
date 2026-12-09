@@ -266,6 +266,13 @@ Gebaut 9.12.2026: Ziel `.priceWatch(group:)`, Schlüssel `priceAlarmGroup` in `u
   - Vorführung im Simulator: `SIMCTL_CHILD_CATALOG_DEMO_PRICES=1` liefert für jeden Katalogwein vier erfundene Preise (nur DEBUG);
   - darunter, auch eingeklappt sichtbar, die Zeile „Preis beobachten“ (Glocke) oder „Wird beobachtet · jeder Jahrgang“; ein Tipp öffnet das Blatt aus 3.2 (`PriceWatchSheet`, gebaut 9.12.2026). Ist der Hauptschalter aus, lädt die Karte nichts und erscheint nicht.
 - **Einstellungen → „Preisalarm“** wie in 3.3, unter „Gemeinsamer Katalog“ (`PriceAlarmView`, gebaut 9.12.2026). Die Uhrzeit „Mitteilungen ab“ steht seit Schritt 4 darin; noch nicht gebaut: „Ganzen Keller beobachten“ (Schritt 5).
+- **Seite „Angebote“** (Richard, 9.12.2026, gebaut 9.12.2026; `PriceOffersView`, Regeln `PriceOffers` in `Models/PriceOffers.swift`, Tests `PriceOffersTests`):
+  - **Nur beobachtete Weine** (entschieden 9.12.2026): Die Seite ist die Sammelansicht dessen, was auch die Mitteilungen melden. Weine aus Keller und Katalog, nicht beobachtete nie.
+  - Je Wein das beste Angebot: Aktion (laut Händler), mindestens 15 % unter dem üblichen Preis oder unter dem Zielpreis. Eine Aktion zählt auch bei „unter einem Preis“ und „wieder erhältlich“; „wieder erhältlich“ allein ist kein Angebot. Händlerfilter, Ablauf, alte Daten und abgelaufene Aktionen wie in 4.3. **Schon Gemeldetes erscheint trotzdem**: Die Seite zeigt, was jetzt gilt.
+  - Reihenfolge: grösste Ersparnis oben (Aktion gegen alten Preis, „günstiger“ gegen üblichen Preis, Zielpreis gegen Zielpreis; ohne Vergleichspreis zuunterst).
+  - Zeile: Symbol der Weinart, Name, „2024 · Denner · 1 l · Katalog“, Kennzeichen („Aktion −25 % bis …“, „27 % unter üblich“, „Unter 20.00“); rechts der Preis in der Akzentfarbe, darunter der Vergleichspreis durchgestrichen. Unten derselbe Hinweis wie in der Karte „Preise“. Ein Tipp öffnet `PriceAlarmWineSheet` wie die Mitteilung. Herunterziehen holt neu.
+  - **Zugang**: Hinweiszeile in der Kellerliste („2 beobachtete Weine sind gerade günstiger“, darunter bis drei Namen mit Ersparnis; eigene Section unter dem Tipp), nur mit Angebot, nicht beim Suchen und nicht im Archiv. Dazu die Zeile „Angebote“ mit Anzahl in Einstellungen → „Preisalarm“, unter dem Hauptschalter. Hauptschalter aus: weder Zeile noch Seite.
+  - **Daten**: Die Kellerliste fragt nie selbst ab. `PriceOfferStore` merkt sich die Preise der letzten Abfrage (`UserDefaults`, `priceAlarm.prices`) samt Gedächtnis; jede Prüfung (4.1) schreibt hinein. Die Seite holt beim Öffnen frisch (`PriceAlarmChecker.refreshOffers`, höchstens alle 15 Minuten, beim Herunterziehen immer; merkt sich die Stände, meldet nichts). Beim ersten Start mit dieser Version holt die Prüfung beim Öffnen einmal Preise, auch wenn sie sonst noch wartet. Eine neue Beobachtung erscheint in der Kellerliste erst nach der nächsten Abfrage.
 - Mitteilungen erst nach dem ersten Tipp auf „Beobachten“ erfragen, nicht beim Start. So ist es heute schon bei den Vorschlägen.
 - Vor dem Bau eine Vorschau der drei Stellen: Abschnitt „Preise“, Blatt „Beobachten“, Liste in den Einstellungen.
 
@@ -277,6 +284,11 @@ Gebaut 9.12.2026: Ziel `.priceWatch(group:)`, Schlüssel `priceAlarmGroup` in `u
 2. ~~Beobachtung über Jahrgänge~~ – entschieden 9.12.2026: jeder Jahrgang (4.2). Die Meldung nennt den Jahrgang des Angebots.
 3. **Schwelle „deutlich günstiger“.** 15 % unter dem Preis der letzten acht Wochen?
 4. ~~Preise auch ohne Beobachtung zeigen~~ – entschieden 8.12.2026: für jeden Katalogwein, damit sich prüfen lässt, ob die Daten taugen.
+5. **Meldung auch bei weggewischter App (CloudKit-Abo)** – vorerst nicht, entschieden 9.12.2026: Es bleibt bei der Prüfung auf dem iPhone (beim Öffnen und im Hintergrund). Der Weg bleibt offen.
+   - Grenze heute: Wird die App im App-Umschalter weggewischt, startet iOS sie im Hintergrund nicht mehr, bis sie wieder geöffnet wird. Im Stromsparmodus fällt die Prüfung im Hintergrund ebenfalls aus.
+   - Möglicher Weg: je Beobachtung ein `CKQuerySubscription` auf `CatalogPrice` in der öffentlichen Datenbank (Gruppe, Aktion oder Preis unter Zielpreis, „Meine Händler“) mit sichtbarer Mitteilung. Apple stellt sie zu, auch wenn die App nicht läuft. Server und Import bleiben unverändert.
+   - Geht auch unter TestFlight: TestFlight nutzt die Production-Umgebung von CloudKit und APNs. `aps-environment` steht schon in den Entitlements (für den Abgleich), beim Hochladen setzt Xcode es auf Production. Nötig wären: die abgefragten Felder von `CatalogPrice` in der Konsole als abfragbar indizieren und nach Production deployen.
+   - Nicht abbildbar: „günstiger als üblich“ (Median der letzten acht Wochen) bleibt auf dem Gerät. Die App muss Doppelmeldungen (Abo und eigene Prüfung) abfangen, der Text wird einfacher (ohne „statt …“).
 
 ---
 
@@ -288,8 +300,8 @@ Gebaut 9.12.2026: Ziel `.priceWatch(group:)`, Schlüssel `priceAlarmGroup` in `u
 | 1b | ~~n8n-Workflow für `CatalogPrice`~~ – gebaut 8.12.2026 (2.5), erster Lauf in Development 8.12.2026 (1426 Preise); Schema nach Production übertragen 9.12.2026 (Felder, Indizes `wineKey`/`wineGroup` geprüft); Rechte korrigiert 9.12.2026 (2.5); erster Schreiblauf in Production 9.12.2026 (1426 Preise, 0 Fehler); offen: Zeitplan nach dem Sonntagslauf, TestFlight-Build mit der Karte „Preise“. Preise nur mit dem Sonntagslauf (2.3, entschieden 9.12.2026) | Preise im Katalog |
 | 2 | ~~Abschnitt „Preise“ auf den Detailseiten~~ – gebaut 8.12.2026 (5) | sichtbar, ob die Daten taugen |
 | 3 | ~~`PriceWatch`, Blatt „Beobachten“, Rubrik „Preisalarm“ mit Keller, Katalog und Hauptschalter~~ – gebaut 9.12.2026 (3.4, 5), Schema-Deploy `CD_PriceWatch` erledigt 9.12.2026 | Beobachten ohne Meldung |
-| 4 | ~~Prüfung (Hintergrund und beim Öffnen), Regeln, lokale Mitteilungen, Sprung zum Wein, „Mitteilungen ab“~~ – gebaut 9.12.2026 (4.1–4.5), üblicher Preis auf dem Gerät (Weg A); Schema-Deploy erledigt; offen: Sprung zum Wein auf dem Gerät prüfen | Preisalarm |
-| 5 | Zusatz bei der letzten Flasche, „Ganzen Keller beobachten“, Sammelmitteilung, Feinschliff | Komfort |
+| 4 | ~~Prüfung (Hintergrund und beim Öffnen), Regeln, lokale Mitteilungen, Sprung zum Wein, „Mitteilungen ab“~~ – gebaut 9.12.2026 (4.1–4.5), üblicher Preis auf dem Gerät (Weg A); Schema-Deploy erledigt, Sprung zum Wein auf dem iPhone geprüft 9.12.2026 | Preisalarm |
+| 5 | Seite „Angebote“ mit Hinweiszeile im Keller (gebaut 9.12.2026, 5); offen: Zusatz bei der letzten Flasche, „Ganzen Keller beobachten“, Sammelmitteilung, Feinschliff | Komfort |
 
 Tests, die das Konzept festhalten sollen (Swift Testing, wie die übrigen):
 - Regeln aus 4.3: alte Daten melden nie, dieselbe Aktion meldet nur einmal, Händlerfilter, Ablauf;
