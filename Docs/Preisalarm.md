@@ -192,6 +192,8 @@ Neue Core-Data-Entität `PriceWatch` (privat, mit CloudKit synchronisiert, also 
 
 Alle Attribute mit Standardwert (CloudKit-Pflicht). Eine neue Entität braucht keine Migration bestehender Daten, aber ein Schema-Deploy: Die DEV-App auf einem Gerät mit iCloud legt `CD_PriceWatch` in Development an, danach „Deploy Schema Changes“ nach Production, **vor** dem nächsten TestFlight-Build. Die Entität liegt nur im privaten Speicher, nie im geteilten Keller (`PersistenceController.privateStore(of:)`).
 
+Deploy erledigt 9.12.2026: DEV-App auf dem iPhone installiert, danach „Deploy Schema Changes“ nach Production. `CD_PriceWatch` steht damit auch in Production; der nächste TestFlight-Build darf beobachten.
+
 Gebaut 9.12.2026: `Models/PriceWatch.swift` (Entität, `PriceWatchSettings`, `PriceWatchTarget`, `PriceAlarm` mit Hauptschalter `priceAlarm.enabled` und „Meine Händler“ `priceAlarm.myRetailers` in `UserDefaults`), Tests `PriceWatchTests`. „Aus meinem Keller“ heisst: derselbe Gruppenschlüssel wie ein Kellerwein (auch im Archiv) oder dessen `wineUUID`.
 
 Was schon gemeldet wurde, gehört **nicht** in die Synchronisation, sondern je Gerät in `UserDefaults`. Sonst meldet ein Gerät nichts, weil das andere schon gemeldet hat, das der Nutzer gerade nicht in der Hand hält.
@@ -285,8 +287,8 @@ Gebaut 9.12.2026: Ziel `.priceWatch(group:)`, Schlüssel `priceAlarmGroup` in `u
 | 1a | ~~Preisfelder in die Skripte, Preisdatei~~ – erledigt 8.12.2026 (2.4) | `cloudkit_prices_ready.json` |
 | 1b | ~~n8n-Workflow für `CatalogPrice`~~ – gebaut 8.12.2026 (2.5), erster Lauf in Development 8.12.2026 (1426 Preise); Schema nach Production übertragen 9.12.2026 (Felder, Indizes `wineKey`/`wineGroup` geprüft); Rechte korrigiert 9.12.2026 (2.5); erster Schreiblauf in Production 9.12.2026 (1426 Preise, 0 Fehler); offen: Zeitplan nach dem Sonntagslauf, TestFlight-Build mit der Karte „Preise“. Preise nur mit dem Sonntagslauf (2.3, entschieden 9.12.2026) | Preise im Katalog |
 | 2 | ~~Abschnitt „Preise“ auf den Detailseiten~~ – gebaut 8.12.2026 (5) | sichtbar, ob die Daten taugen |
-| 3 | ~~`PriceWatch`, Blatt „Beobachten“, Rubrik „Preisalarm“ mit Keller, Katalog und Hauptschalter~~ – gebaut 9.12.2026 (3.4, 5); offen: Schema-Deploy `CD_PriceWatch` vor TestFlight | Beobachten ohne Meldung |
-| 4 | ~~Prüfung (Hintergrund und beim Öffnen), Regeln, lokale Mitteilungen, Sprung zum Wein, „Mitteilungen ab“~~ – gebaut 9.12.2026 (4.1–4.5), üblicher Preis auf dem Gerät (Weg A); offen: Sprung zum Wein auf dem Gerät prüfen, Schema-Deploy `CD_PriceWatch` vor TestFlight | Preisalarm |
+| 3 | ~~`PriceWatch`, Blatt „Beobachten“, Rubrik „Preisalarm“ mit Keller, Katalog und Hauptschalter~~ – gebaut 9.12.2026 (3.4, 5), Schema-Deploy `CD_PriceWatch` erledigt 9.12.2026 | Beobachten ohne Meldung |
+| 4 | ~~Prüfung (Hintergrund und beim Öffnen), Regeln, lokale Mitteilungen, Sprung zum Wein, „Mitteilungen ab“~~ – gebaut 9.12.2026 (4.1–4.5), üblicher Preis auf dem Gerät (Weg A); Schema-Deploy erledigt; offen: Sprung zum Wein auf dem Gerät prüfen | Preisalarm |
 | 5 | Zusatz bei der letzten Flasche, „Ganzen Keller beobachten“, Sammelmitteilung, Feinschliff | Komfort |
 
 Tests, die das Konzept festhalten sollen (Swift Testing, wie die übrigen):
