@@ -21,7 +21,7 @@ Rahmen: Die App bleibt privat (TestFlight, siehe Plattformen-und-Release.md). Pr
 ## 1. Überblick
 
 ```
-Server (täglich)            CloudKit, öffentlich        Gerät
+Server (Sonntag)            CloudKit, öffentlich        Gerät
 fetch_*.py  ── Preise ──▶   CatalogPrice  ◀── lesen ──  Hintergrundprüfung
 merge/prices.py             (je Wein × Händler)         ├─ Beobachtungen (Core Data, privat)
 n8n schreibt                                            ├─ Vergleich mit zuletzt Gemeldetem
@@ -50,7 +50,7 @@ Grundlage: die Rohdateien aller fünf Skripte vom 8.12.2026 (`*_raw.json`, von R
 Folgerungen:
 
 - **Alle fünf liefern einen Preis.** Für „Aktion“ genügen die Händlerangaben bei L, M und D. LA kennzeichnet „Top Angebot“, nennt aber keinen Normalpreis; A nennt nur Streichpreise. Bei beiden hilft der Preisverlauf (2.4): Die App vergleicht mit dem üblichen Preis.
-- **Ein Enddatum gibt es nur bei L.** Bei M, A und D heisst es in der Meldung „Aktion, laut Onlineshop am <Datum>“ statt „bis …“. Der tägliche Lauf merkt, wann eine Aktion verschwindet.
+- **Ein Enddatum gibt es nur bei L.** Bei M, A und D heisst es in der Meldung „Aktion, laut Onlineshop am <Datum>“ statt „bis …“. Der Sonntagslauf merkt, wann eine Aktion verschwunden ist, spätestens eine Woche danach.
 - **Gebinde vereinheitlichen.** M nennt Preise fürs Gebinde (6 × 75 cl), D im JSON-LD den Kartonpreis. Gespeichert wird immer der **Preis je Flasche** und `sizeMl`; die App rechnet bei anderen Grössen auf 75 cl um.
 - **Kleine Preissenkungen sind keine Aktion.** Bei A sind die Streichpreise meist dauerhafte Senkungen um wenige Rappen (3.99 → 3.89). Deshalb gilt die Schwelle (3.2) auch hier. Gemeldet wird nur, was mindestens 15 % unter dem Normalpreis liegt oder vom Händler als Aktion bezeichnet wird **und** über der Schwelle liegt.
 - **Mitgliederpreise.** L hat zusätzlich einen Preis nur für Inhaber seiner Kundenkarte (`lidlPlus`). Vorschlag: nicht melden, aber im Abschnitt „Preise“ als Zusatz zeigen.
@@ -66,13 +66,13 @@ Gelesen werden Onlineshops. Preise und Aktionen im Laden können abweichen, etwa
 
 ### 2.3 Wann abrufen
 
-- Aktionen wechseln wöchentlich, aber nicht bei allen Händlern am selben Tag. Ein Abruf nur am Sonntag sieht eine Aktion ab Donnerstag erst drei Tage später, eine Aktion von Dienstag bis Montag fast gar nicht.
-- **Deshalb ein eigener täglicher Preislauf**, getrennt vom Sortiment am Sonntag:
-  - Er holt nur Preise, keine Bilder und keine neuen Weine.
-  - Er ist leicht und schnell.
-  - Er läuft früh morgens, damit die Mitteilung am Vormittag kommen kann.
-- Der Sonntagslauf bleibt, wie er ist.
-- **Stand 8.12.2026:** Die Preise kommen bereits aus dem Sonntagslauf (`merge_catalog.py` schreibt `cloudkit_prices_ready.json`). Der tägliche Lauf fehlt noch. Einfachste Variante: `run_all.py` per Cron täglich um 04:00 statt nur sonntags; der Workflow „Preise in CloudKit“ (2.5) läuft ohnehin täglich um 05:30 und tut nichts, wenn keine neue Preisdatei da ist. Der Sortimentsimport bleibt am Sonntag; die Ready-Dateien für neue Weine werden an den übrigen Tagen nur neu geschrieben. Dauert der Abruf länger als 90 Minuten, kommen die Preise erst am Folgetag. Bis dahin sind Preise bis zu sieben Tage alt, und Regel 1 aus 4.3 (höchstens 48 Stunden) lässt keine Meldung durch. Für Schritt 2 (Preise anzeigen) reicht der Sonntag.
+- **Einmal in der Woche, mit dem Sonntagslauf** (entschieden 9.12.2026, Richard). Aktionen auf Wein dauern meist eine Woche oder länger und schwanken weit weniger als etwa bei Elektrogeräten. Ein zusätzlicher Lauf lohnt sich dafür nicht.
+- Die Preise kommen aus `run_all.py` (`merge_catalog.py` schreibt `cloudkit_prices_ready.json`), danach schreibt der Workflow „Preise in CloudKit“ (2.5) sie nach CloudKit. Kein eigener Preislauf, keine zusätzlichen Abrufe bei den Händlern.
+- **Was das heisst:**
+  - Eine Aktion ab Montag erscheint erst am nächsten Sonntag. Eine Aktion, die kürzer als eine Woche läuft und zwischen zwei Sonntagen liegt, sieht die App nicht.
+  - Preise sind bis zu sieben Tage alt. Die App nennt deshalb immer den Stand (Tag des Laufs, unten in der aufgeklappten Karte), und die Regeln in 4.3 rechnen mit einer Woche statt mit Stunden.
+  - Eine Aktion ohne Enddatum (M, A, D) kann am Montag schon vorbei sein. Die Meldung sagt deshalb „laut Onlineshop am <Datum>“.
+- **Falls später doch häufiger:** nie `run_all.py` täglich. Es lädt jedes Mal das ganze Sortiment samt Detailseiten, bei A und D mit 10–12 Anfragen gleichzeitig; jede Nacht zur selben Zeit vom selben Server fällt auf und endet leicht in einer Sperre (403, 429, Captcha), die dann auch den Sonntagsimport trifft. Dann nur ein eigener, gedrosselter Preislauf, der nur Preise holt: M über die Produktkarten (je 100 pro Anfrage), L über die Kategorieseiten, A vermutlich über die Liste; D und LA haben den Preis nur auf der Produktseite (eine Anfrage je Wein) und kämen nur für beobachtete Weine in Frage. Höchstens zwei Anfragen gleichzeitig, zufällige Pausen, Abbruch je Händler bei 403 oder 429.
 
 ### 2.4 Datensatz `CatalogPrice` (öffentliche Datenbank)
 
@@ -106,18 +106,18 @@ Ein Datensatz je Wein und Händler. Er wird überschrieben, nicht angehängt.
 ### 2.5 Schema in CloudKit und n8n-Workflow
 
 **Workflow `Docs/n8n-preise.json` („Preise in CloudKit“, seit 8.12.2026):**
-- Von Hand oder täglich um 05:30 (Zeitzone Europe/Zurich); importiert ist er inaktiv.
+- Von Hand oder sonntags um 05:30 (Cron `30 5 * * 0`, Zeitzone Europe/Zurich); importiert ist er inaktiv. Ablauf am Sonntag: `run_all.py` um 03:00 per Cron auf dem Server (höchstens 10 Minuten, gleicht mit dem Katalog-Export vom Samstag ab), Katalog-Export 03:30, „Detailhandel in CloudKit (Prod)“ 04:00, „Preise in CloudKit“ 05:30. So hängen die Preise auch an den Weinen, die um 04:00 neu dazukommen.
 - Ein Code-Knoten. Oben stehen `ZIEL` (Vorgabe `development`), `TROCKENLAUF` (Vorgabe `true`: nur lesen und berichten) und die beiden Schlüssel-IDs (`KEY_ID_DEV`, `KEY_ID_PROD`; im Repo Platzhalter). Den privaten Schlüssel liest er wie die übrigen Workflows aus `/home/node/wein_import/ck-dev.pem` bzw. `ck-prod.pem`; nötig ist `NODE_FUNCTION_ALLOW_BUILTIN=crypto,fs`.
 - Bricht ab, wenn `status.json` einen Fehler meldet. Liest `cloudkit_prices_ready.json`, prüft jeden Datensatz (Name = `<wineKey>__<Händler>`, `wineKey` in der Form `wine_…` oder `ean_…`, Gruppenschlüssel, Preis > 0) und schreibt in Blöcken zu 200 mit `forceReplace`: Der Datensatz wird ganz ersetzt, ein fehlendes Feld (z. B. kein Aktionsende) ist danach leer.
 - Daten: Preise als `DOUBLE`, Kennzeichen und Inhalt als `INT64`, Tage ohne Uhrzeit (Aktion, Verlauf) als Zeitpunkt 12:00 UTC, damit der Tag in Europa nicht kippt; `fetchedAt` als genauer Zeitpunkt. Die Typen stehen ausdrücklich in der Anfrage, sonst legte CloudKit beim ersten Schreiben einen glatten Preis wie 10.0 als `INT64` an.
 - Nach einem fehlerfreien Lauf wird die Datei in `cloudkit_prices_geschrieben.json` umbenannt; bei Fehlern bleibt sie liegen und der nächste Lauf schreibt sie nochmals. Ergebnis als Bericht im Knoten (je Händler Preise, Aktionen, nicht mehr erhältlich; Fehlerbeispiele). Telegram ist nicht angehängt.
-- Geprüft am 8.12.2026 nur mit Testdaten und nachgebildeter CloudKit-Antwort, noch nicht gegen CloudKit.
+- Geprüft am 8.12.2026 mit Testdaten, dann gegen CloudKit: Development 8.12.2026 und Production 9.12.2026, je 1426 Preise ohne Fehler (zuerst Trockenlauf, dann Schreiblauf).
 
 
 - **Development:** Typ und Felder **von Hand** in der Konsole anlegen (Record Types → +), Namen und Typen wie in 2.4: Strings `wineKey`, `wineGroup`, `retailer`, `promoLabel`, `productURL`; Double `price`, `regularPrice`, `memberPrice`; Int(64) `isPromo`, `sizeMl`, `available`; Date/Time `promoFrom`, `promoUntil`, `fetchedAt`; Listen `historyDates` (Date/Time) und `historyPrices` (Double). Schreiben mit dem Server-Schlüssel legt **kein** Schema an, auch nicht in Development: Am 8.12.2026 kamen alle 1426 Datensätze mit „NOT_FOUND could not find record_type with name 'CatalogPrice'“ zurück. Danach:
   - Indizes: `wineKey` und `wineGroup` abfragbar (QUERYABLE), `recordName` abfragbar wie bei `CatalogWine`;
   - Indizes im Fenster „Add Index“: Record Type `CatalogPrice`, Name frei (am einfachsten wie das Feld), Type QUERYABLE, Field das Feld;
-  - Rechte wie bei `CatalogWine`; `_icloud` braucht **Create**, sonst kommt „ACCESS_DENIED CREATE operation not permitted“ (der Server-Schlüssel schreibt in dieser Rolle);
+  - Rechte wie bei `CatalogWine`: `_world` und `_icloud` nur **Read**, die eigene Rolle `Admin` **Create, Read, Write**. Der Server-Schlüssel schreibt als Benutzer mit der Rolle `Admin`. Fehlt `CatalogPrice` in dieser Rolle, kommt „ACCESS_DENIED CREATE operation not permitted“. **Nie Create bei `_icloud`**: Dann könnte jedes iCloud-Konto erfundene Preise in den öffentlichen Katalog schreiben (am 8.12.2026 so behelfsmässig gesetzt, am 9.12.2026 in beiden Umgebungen korrigiert);
   - Typen genau prüfen: `historyPrices` war zuerst als Date/Time-Liste angelegt, das gab „expected type TIMESTAMP_LIST“. Ein Feldtyp lässt sich nicht ändern, nur löschen und neu anlegen (in Development, vor dem ersten Deploy).
   - Stand 8.12.2026: erster Schreiblauf nach Development mit 1426 Preisen, 0 Fehler.
 - **Production:** „Deploy Schema Changes“ im Dashboard. Das hängt nicht an einer App-Version; alte App-Versionen kennen den Typ nicht und lassen ihn einfach liegen.
@@ -174,19 +174,25 @@ Neue Core-Data-Entität `PriceWatch` (privat, mit CloudKit synchronisiert, also 
 
 | Attribut | Typ | Standard |
 |---|---|---|
-| `id` | UUID | – |
-| `wineKey` | String | "" |
-| `wineGroup` | String | "" |
+| `uuid` | UUID | optional |
+| `wineKey` | String | "" (Katalogeintrag, an dem beobachtet wurde) |
+| `wineGroup` | String | "" (je Gruppe höchstens eine Beobachtung) |
 | `name` | String | "" (für die Anzeige, falls der Katalog fehlt) |
+| `producer` | String | "" |
+| `vintage` | Integer 64 | 0 (Jahrgang des Eintrags; 0 = ohne, dann immer „jeder Jahrgang“) |
+| `wineUUID` | UUID | optional (Kellerwein, von dessen Seite aus beobachtet wurde) |
 | `anyVintage` | Bool | true |
 | `conditionRaw` | String | "promo" (`promo`, `below`, `available`) |
 | `maxPrice` | Double | 0 |
 | `retailers` | String | "" (leer = alle, sonst Kürzel mit Komma) |
-| `expiresAt` | Date | optional |
+| `durationRaw` | String | "open" (`open`, `threeMonths`, `untilFirstAlert`) |
+| `expiresAt` | Date | optional (nur bei `threeMonths`) |
 | `excluded` | Bool | false (nur bei „Ganzen Keller beobachten“: diesen Wein ausnehmen) |
-| `createdAt` | Date | – |
+| `createdAt` | Date | optional |
 
-Alle Attribute mit Standardwert (CloudKit-Pflicht). Eine neue Entität braucht keine Migration bestehender Daten, aber ein Schema-Deploy.
+Alle Attribute mit Standardwert (CloudKit-Pflicht). Eine neue Entität braucht keine Migration bestehender Daten, aber ein Schema-Deploy: Die DEV-App auf einem Gerät mit iCloud legt `CD_PriceWatch` in Development an, danach „Deploy Schema Changes“ nach Production, **vor** dem nächsten TestFlight-Build. Die Entität liegt nur im privaten Speicher, nie im geteilten Keller (`PersistenceController.privateStore(of:)`).
+
+Gebaut 9.12.2026: `Models/PriceWatch.swift` (Entität, `PriceWatchSettings`, `PriceWatchTarget`, `PriceAlarm` mit Hauptschalter `priceAlarm.enabled` und „Meine Händler“ `priceAlarm.myRetailers` in `UserDefaults`), Tests `PriceWatchTests`. „Aus meinem Keller“ heisst: derselbe Gruppenschlüssel wie ein Kellerwein (auch im Archiv) oder dessen `wineUUID`.
 
 Was schon gemeldet wurde, gehört **nicht** in die Synchronisation, sondern je Gerät in `UserDefaults`. Sonst meldet ein Gerät nichts, weil das andere schon gemeldet hat, das der Nutzer gerade nicht in der Hand hält.
 
@@ -196,9 +202,15 @@ Was schon gemeldet wurde, gehört **nicht** in die Synchronisation, sondern je G
 
 ### 4.1 Prüfung
 
-- **Hintergrund:** `BGAppRefreshTask`, einmal am Tag angefragt, frühestens nach dem Preislauf. iOS entscheidet selbst, wann. Bei regelmässig genutzten Apps ist das meist täglich, garantiert ist es nicht.
+- **Hintergrund:** `BGAppRefreshTask`, einmal am Tag angefragt. iOS entscheidet selbst, wann. Neue Preise gibt es nur nach dem Sonntagslauf (2.3); die übrigen Tage fangen auf, wenn iOS am Sonntag nicht prüfen lässt. Bei regelmässig genutzten Apps ist das meist täglich, garantiert ist es nicht.
 - **Beim Öffnen der App:** dieselbe Prüfung, höchstens alle sechs Stunden. So geht nichts verloren, wenn der Hintergrund ausfällt.
 - Abfrage: `CatalogPrice` mit `wineGroup IN <beobachtete Gruppen>`, bei Bedarf in Paketen.
+- **Gebaut 9.12.2026** (`PriceAlarmChecker`, Regeln in `Models/PriceAlarmRules.swift`, Tests `PriceAlarmTests`):
+  - Kennung `ch.sondinetwork.wyychaellerli.priceAlarm`, eingetragen in `Config/Info.plist` unter `BGTaskSchedulerPermittedIdentifiers`, dazu `UIBackgroundModes` → `fetch`. Registriert in `AppDelegate.didFinishLaunching`, angefragt beim Wechsel in den Hintergrund (frühestens nach 12 Stunden), abgesagt bei ausgeschaltetem Hauptschalter oder ohne Beobachtung. `submitTaskRequest` statt des in iOS 27 veralteten `submit`.
+  - Beim Öffnen: nach dem Auffrischen des Katalogs, gedrosselt über `priceAlarm.lastCheck` (6 Stunden).
+  - **Üblicher Preis (Weg A, entschieden 9.12.2026):** Das iPhone merkt sich je Preis einen Wert pro Tag, höchstens acht Wochen (`PriceAlarmMemory` als JSON in `priceAlarm.memory`). Am Server ändert sich nichts. Folge: „deutlich günstiger“ und „wieder erhältlich“ greifen erst, wenn das Gerät frühere Sonntage gesehen hat.
+  - Ohne Erlaubnis für Mitteilungen merkt sich die Prüfung nur die Preise und markiert nichts als gemeldet; wer die Erlaubnis später gibt, verpasst nichts.
+  - Vorführung im Simulator (nur DEBUG): `SIMCTL_CHILD_PRICE_ALARM_FORCE=1` prüft bei jedem Öffnen und meldet sofort, zusammen mit `SIMCTL_CHILD_CATALOG_DEMO_PRICES=1`.
 
 ### 4.2 Jahrgang
 
@@ -208,7 +220,7 @@ Händler führen oft einen anderen Jahrgang als den im Keller, oder gar keinen. 
 
 Eine Meldung entsteht für eine Beobachtung und einen Händler, wenn alles gilt:
 
-1. Der Preis ist neuer als `fetchedAt` vor höchstens 48 Stunden. Alte Daten melden nie.
+1. `fetchedAt` liegt höchstens acht Tage zurück (ein Sonntagslauf plus ein Tag Reserve). Ist ein Händler ausgefallen, melden seine alten Daten nie. Eine Aktion, deren `promoUntil` vorbei ist, meldet ebenfalls nie.
 2. Die Bedingung trifft zu:
    - `promo`: `isPromo = 1`, oder der Preis liegt mindestens 15 % unter dem üblichen Preis;
    - `below`: der Preis liegt unter `maxPrice`;
@@ -217,16 +229,22 @@ Eine Meldung entsteht für eine Beobachtung und einen Händler, wenn alles gilt:
 4. **Noch nicht gemeldet:** Die Signatur aus Wein, Händler, Preis und Aktionsende steht nicht in der Liste der gemeldeten. Dieselbe Aktion meldet sich nur einmal, ein weiterer Preissturz in derselben Aktion wieder.
 5. Die Beobachtung ist nicht abgelaufen.
 
+Umsetzung (9.12.2026): Üblicher Preis ist der Median der früheren erhältlichen Wochenwerte, je 75 cl. „Unter einem Preis“ vergleicht ebenfalls je 75 cl. Fällt die Bedingung weg (Aktion vorbei, Preis wieder darüber), wird die Signatur gelöscht, und ein späterer Treffer meldet wieder. „Bis zur ersten Meldung“ löscht die Beobachtung nach der Meldung.
+
 ### 4.4 Zusammenfassen statt Flut
 
 - Ein Treffer ergibt eine Mitteilung mit Wein, Händler, Preis, Normalpreis und Enddatum.
 - Ab drei Treffern in einer Prüfung ergibt es eine Sammelmitteilung: „3 beobachtete Weine sind in Aktion“. Ein Tipp öffnet die Liste.
 - Höchstens eine Sammelmitteilung pro Tag.
 - Mitteilungen erst ab der eingestellten Uhrzeit. Wird früher geprüft, wird die Meldung auf diese Zeit gelegt.
+- Gebaut 9.12.2026: eine Mitteilung je Wein mit dem günstigsten Treffer, Kennung `priceAlarm.<Gruppe>` (eine neuere ersetzt eine noch nicht gezeigte), Thread `priceAlarm`. Uhrzeit „Mitteilungen ab“ (Vorgabe 08:00, `priceAlarm.notifyFrom` in Minuten) in der Rubrik „Preisalarm“; davor geht ein `UNCalendarNotificationTrigger` auf diese Zeit. Die Sammelmitteilung ab drei Treffern folgt in Schritt 5.
+- Texte (`PriceAlarmText`): Titel „… in Aktion“, „… deutlich günstiger“, „… unter 10.00“, „… wieder erhältlich“; Text etwa „Denner: 12.95 statt 16.95. Gilt bis Di. 15.12. Jahrgang 2025 (dein Keller: 2024).“ Bei anderen Grössen „Flasche zu …, auf 75 cl gerechnet.“
 
 ### 4.5 Tipp auf die Mitteilung
 
 Der Tipp öffnet die Detailseite des Weins mit dem Abschnitt „Preise“. Das läuft über den bestehenden `NotificationRouter`, mit eigenem Ziel. Wie dort gilt: Während der Party oder des Startbildschirms öffnet nichts, der gesperrte Keller bleibt gesperrt.
+
+Gebaut 9.12.2026: Ziel `.priceWatch(group:)`, Schlüssel `priceAlarmGroup` in `userInfo`. `PriceAlarmTarget.resolve` sucht der Reihe nach den beobachteten Kellerwein, einen Kellerwein derselben Gruppe (vorrätig vor archiviert, neuester Jahrgang), den Katalogeintrag. Geöffnet wird ein Blatt (`PriceAlarmWineSheet`) mit der Detailseite, die Karte „Preise“ ist darin aufgeklappt (`\.expandsPriceCard`). Sind die Einstellungen offen, schliessen sie sich zuerst.
 
 ---
 
@@ -244,8 +262,8 @@ Der Tipp öffnet die Detailseite des Weins mit dem Abschnitt „Preise“. Das l
   - Laden über `.loadsCatalogPrices(_:into:)` an der Seite, nicht in der Karte: Ein leerer Platzhalter für die `.task` gab im `VStack` eine doppelte Lücke;
   - Preise in Schweizer Schreibweise in jeder App-Sprache („12.90“), kaufmännisch gerundet; Händlernamen nur in `Retailer.displayName`;
   - Vorführung im Simulator: `SIMCTL_CHILD_CATALOG_DEMO_PRICES=1` liefert für jeden Katalogwein vier erfundene Preise (nur DEBUG);
-  - darunter später der Knopf „Preis beobachten“ oder „Wird beobachtet“ (Schritt 3).
-- **Einstellungen → „Preisalarm“** wie in 3.3.
+  - darunter, auch eingeklappt sichtbar, die Zeile „Preis beobachten“ (Glocke) oder „Wird beobachtet · jeder Jahrgang“; ein Tipp öffnet das Blatt aus 3.2 (`PriceWatchSheet`, gebaut 9.12.2026). Ist der Hauptschalter aus, lädt die Karte nichts und erscheint nicht.
+- **Einstellungen → „Preisalarm“** wie in 3.3, unter „Gemeinsamer Katalog“ (`PriceAlarmView`, gebaut 9.12.2026). Die Uhrzeit „Mitteilungen ab“ steht seit Schritt 4 darin; noch nicht gebaut: „Ganzen Keller beobachten“ (Schritt 5).
 - Mitteilungen erst nach dem ersten Tipp auf „Beobachten“ erfragen, nicht beim Start. So ist es heute schon bei den Vorschlägen.
 - Vor dem Bau eine Vorschau der drei Stellen: Abschnitt „Preise“, Blatt „Beobachten“, Liste in den Einstellungen.
 
@@ -254,7 +272,7 @@ Der Tipp öffnet die Detailseite des Weins mit dem Abschnitt „Preise“. Das l
 ## 6. Offene Entscheide
 
 1. ~~Händlernamen in der App~~ – entschieden: sichtbar (siehe Grundentscheide).
-2. **Beobachtung über Jahrgänge.** Ist die Vorgabe „jeder Jahrgang“ richtig?
+2. ~~Beobachtung über Jahrgänge~~ – entschieden 9.12.2026: jeder Jahrgang (4.2). Die Meldung nennt den Jahrgang des Angebots.
 3. **Schwelle „deutlich günstiger“.** 15 % unter dem Preis der letzten acht Wochen?
 4. ~~Preise auch ohne Beobachtung zeigen~~ – entschieden 8.12.2026: für jeden Katalogwein, damit sich prüfen lässt, ob die Daten taugen.
 
@@ -265,10 +283,10 @@ Der Tipp öffnet die Detailseite des Weins mit dem Abschnitt „Preise“. Das l
 | Schritt | Inhalt | Ergebnis |
 |---|---|---|
 | 1a | ~~Preisfelder in die Skripte, Preisdatei~~ – erledigt 8.12.2026 (2.4) | `cloudkit_prices_ready.json` |
-| 1b | ~~n8n-Workflow für `CatalogPrice`~~ – gebaut 8.12.2026 (2.5); offen: erster Lauf in Development, Indizes, Deploy, täglicher Cron für `run_all.py` | Preise im Katalog |
+| 1b | ~~n8n-Workflow für `CatalogPrice`~~ – gebaut 8.12.2026 (2.5), erster Lauf in Development 8.12.2026 (1426 Preise); Schema nach Production übertragen 9.12.2026 (Felder, Indizes `wineKey`/`wineGroup` geprüft); Rechte korrigiert 9.12.2026 (2.5); erster Schreiblauf in Production 9.12.2026 (1426 Preise, 0 Fehler); offen: Zeitplan nach dem Sonntagslauf, TestFlight-Build mit der Karte „Preise“. Preise nur mit dem Sonntagslauf (2.3, entschieden 9.12.2026) | Preise im Katalog |
 | 2 | ~~Abschnitt „Preise“ auf den Detailseiten~~ – gebaut 8.12.2026 (5) | sichtbar, ob die Daten taugen |
-| 3 | `PriceWatch`, Blatt „Beobachten“, Rubrik „Preisalarm“ mit Keller und Katalog | Beobachten ohne Meldung |
-| 4 | Prüfung (Hintergrund und beim Öffnen), Regeln, lokale Mitteilungen, Sprung zum Wein | Preisalarm |
+| 3 | ~~`PriceWatch`, Blatt „Beobachten“, Rubrik „Preisalarm“ mit Keller, Katalog und Hauptschalter~~ – gebaut 9.12.2026 (3.4, 5); offen: Schema-Deploy `CD_PriceWatch` vor TestFlight | Beobachten ohne Meldung |
+| 4 | ~~Prüfung (Hintergrund und beim Öffnen), Regeln, lokale Mitteilungen, Sprung zum Wein, „Mitteilungen ab“~~ – gebaut 9.12.2026 (4.1–4.5), üblicher Preis auf dem Gerät (Weg A); offen: Sprung zum Wein auf dem Gerät prüfen, Schema-Deploy `CD_PriceWatch` vor TestFlight | Preisalarm |
 | 5 | Zusatz bei der letzten Flasche, „Ganzen Keller beobachten“, Sammelmitteilung, Feinschliff | Komfort |
 
 Tests, die das Konzept festhalten sollen (Swift Testing, wie die übrigen):

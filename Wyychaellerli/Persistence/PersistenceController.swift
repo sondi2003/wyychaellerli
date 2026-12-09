@@ -150,6 +150,12 @@ final class PersistenceController: @unchecked Sendable {
         }
     }
 
+    /// Der eigene (private) Speicher des Kontexts – nicht der für geteilte Keller.
+    static func privateStore(of context: NSManagedObjectContext) -> NSPersistentStore? {
+        context.persistentStoreCoordinator?.persistentStores
+            .first { $0.url?.lastPathComponent != sharedStoreFileName }
+    }
+
     /// Alle Flaschen, die aktuell trinkbereit im Keller liegen. Auch vom Siri-Intent genutzt.
     @MainActor
     func availableWines() -> [Wine] {
@@ -613,13 +619,37 @@ final class PersistenceController: @unchecked Sendable {
         partyWinsRelation.inverseRelationship = partyWinCellarRelation
         partyWinCellarRelation.inverseRelationship = partyWinsRelation
 
+        // Beobachtete Preise (Preisalarm). Bewusst ohne Beziehung zum Keller: Die Liste gehört
+        // der Person, nicht dem geteilten Keller, und bleibt im privaten Speicher. Der Wein
+        // steht als Katalogschlüssel drin – beobachten lassen sich auch Weine, die man nicht hat.
+        let priceWatch = NSEntityDescription()
+        priceWatch.name = "PriceWatch"
+        priceWatch.managedObjectClassName = "PriceWatchEntity"
+        priceWatch.properties = [
+            attribute("uuid", .UUIDAttributeType, optional: true),
+            attribute("wineKey", .stringAttributeType, default: ""),
+            attribute("wineGroup", .stringAttributeType, default: ""),
+            attribute("name", .stringAttributeType, default: ""),
+            attribute("producer", .stringAttributeType, default: ""),
+            attribute("vintage", .integer64AttributeType, default: 0),
+            attribute("wineUUID", .UUIDAttributeType, optional: true),
+            attribute("anyVintage", .booleanAttributeType, default: true),
+            attribute("conditionRaw", .stringAttributeType, default: "promo"),
+            attribute("maxPrice", .doubleAttributeType, default: 0.0),
+            attribute("retailers", .stringAttributeType, default: ""),
+            attribute("durationRaw", .stringAttributeType, default: "open"),
+            attribute("expiresAt", .dateAttributeType, optional: true),
+            attribute("excluded", .booleanAttributeType, default: false),
+            attribute("createdAt", .dateAttributeType, optional: true)
+        ]
+
         cellar.properties.append(contentsOf: [racksRelation, partyWinsRelation])
         rack.properties.append(contentsOf: [rackCellarRelation, slotsRelation])
         slot.properties.append(contentsOf: [slotRackRelation, slotWineRelation])
         wine.properties.append(wineSlotsRelation)
         partyWin.properties.append(partyWinCellarRelation)
 
-        model.entities = [cellar, wine, rating, rack, slot, partyWin]
+        model.entities = [cellar, wine, rating, rack, slot, partyWin, priceWatch]
         return model
     }
 

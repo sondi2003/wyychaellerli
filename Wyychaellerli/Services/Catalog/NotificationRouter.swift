@@ -20,7 +20,18 @@ final class NotificationRouter {
         case review(recordName: String?)
         /// Entscheid über einen eigenen Vorschlag: „Meine Vorschläge“.
         case mySubmissions
+        /// Preisalarm: die Detailseite des beobachteten Weins (Gruppenschlüssel ohne Jahrgang).
+        case priceWatch(group: String)
+
+        /// Ziele, die `ContentView` selbst öffnet; alle anderen führen über die Einstellungen.
+        var opensWine: Bool {
+            if case .priceWatch = self { return true }
+            return false
+        }
     }
+
+    /// Schlüssel in den Nutzdaten einer lokalen Preisalarm-Mitteilung.
+    nonisolated static let priceWatchKey = "priceAlarmGroup"
 
     /// Gesetzt, bis die Oberfläche es verbraucht (`consume()`).
     private(set) var destination: Destination?
@@ -37,6 +48,9 @@ final class NotificationRouter {
 
     /// Das Ziel einer Mitteilung. Ohne Katalog-Abo (oder bei fremden Mitteilungen) `nil`.
     nonisolated static func destination(for userInfo: [AnyHashable: Any]) -> Destination? {
+        if let group = userInfo[priceWatchKey] as? String, !group.isEmpty {
+            return .priceWatch(group: group)
+        }
         guard let query = CKNotification(fromRemoteNotificationDictionary: userInfo) as? CKQueryNotification else {
             return nil
         }

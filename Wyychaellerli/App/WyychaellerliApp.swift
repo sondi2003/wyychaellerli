@@ -55,7 +55,17 @@ struct WyychaellerliApp: App {
                 .environment(\.locale, language.locale)
                 // Kommt man nach einer Weile zurück in die App, steht die Liste wieder aktuell da.
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { Task { await catalog.refreshDirectory(maxAge: 600) } }
+                    switch phase {
+                    case .active:
+                        Task {
+                            await catalog.refreshDirectory(maxAge: 600)
+                            await PriceAlarmChecker.checkOnOpen(in: persistence.viewContext)
+                        }
+                    case .background:
+                        PriceAlarmChecker.schedule(in: persistence.viewContext)
+                    default:
+                        break
+                    }
                 }
                 .task(id: language) {
                     await localAI.refresh()

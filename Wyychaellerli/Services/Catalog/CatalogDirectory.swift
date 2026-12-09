@@ -36,6 +36,9 @@ struct CatalogDirectory: Sendable {
         }
     }
 
+    /// Der Eintrag zu seiner Kennung (Datensatzname).
+    func entry(id: String) -> CatalogWine? { byKey[id] }
+
     /// Der Eintrag zu Produzent, Name und Jahrgang, über denselben Schlüssel wie der Katalog.
     /// Nur der genaue Treffer – ein abweichend geschriebener Name findet nichts.
     func entry(producer: String, name: String, vintage: Int) -> CatalogWine? {

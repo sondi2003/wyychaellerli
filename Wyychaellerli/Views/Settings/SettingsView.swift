@@ -76,6 +76,8 @@ struct SettingsView: View {
 
                 CatalogSettingsSection()
 
+                PriceAlarmSettingsSection()
+
                 OpenFoodFactsSection()
 
                 Section {
@@ -168,13 +170,17 @@ struct SettingsView: View {
             // `initial`: Wurde die App erst durch den Tipp gestartet, steht das Ziel schon da,
             // wenn dieses Blatt aufgeht.
             .onChange(of: notificationRouter.destination, initial: true) {
-                guard let destination = notificationRouter.consume() else { return }
+                // Ein Wein aus dem Preisalarm gehört `ContentView`, nicht den Einstellungen.
+                guard notificationRouter.destination?.opensWine == false,
+                      let destination = notificationRouter.consume() else { return }
                 switch destination {
                 case .review(let recordName):
                     reviewFocus = recordName
                     isShowingReview = true
                 case .mySubmissions:
                     isShowingMySubmissions = true
+                case .priceWatch:
+                    break
                 }
             }
         }

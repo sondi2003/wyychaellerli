@@ -1,10 +1,12 @@
+import CoreData
 import SwiftUI
 
 /// Karte „Preise“ auf den Detailseiten: je Händler eine Zeile, die günstigste oben.
 ///
-/// Erscheint nur mit Preisen. Ohne Netz, ohne Katalogeintrag oder ohne Preis bleibt sie weg –
-/// ein leerer Abschnitt hilft niemandem. Die Preise kommen aus dem täglichen Abruf
-/// (Docs/Preisalarm.md); die App liest nur.
+/// Erscheint nur mit Preisen. Ohne Netz, ohne Katalogeintrag, ohne Preis oder mit
+/// ausgeschaltetem Preisalarm bleibt sie weg – ein leerer Abschnitt hilft niemandem. Die Preise
+/// kommen aus dem Sonntagslauf (Docs/Preisalarm.md); die App liest nur. Unten steht immer,
+/// auch eingeklappt, die Zeile „Preis beobachten“ bzw. „Wird beobachtet“.
 ///
 /// Geladen wird über `.loadsCatalogPrices(_:into:)` an der Seite, nicht in der Karte: Ein
 /// unsichtbarer Platzhalter für die `.task` bekäme im `VStack` der Seite seinen Abstand und
@@ -29,9 +31,18 @@ struct CatalogPriceCard: View {
     struct Selection: Equatable {
         var prices: [CatalogPrice] = []
         var otherVintage = false
+        /// Der Katalogeintrag, zu dem die Preise gehören; Ziel von „Preis beobachten“.
+        var entry: CatalogWine?
     }
 
     let selection: Selection
+    /// Der Kellerwein, wenn die Karte auf seiner Seite steht.
+    var wine: Wine?
+
+    @Environment(\.managedObjectContext) private var context
+    @FetchRequest(sortDescriptors: [NSSortDescriptor(key: "name", ascending: true)])
+    private var watches: FetchedResults<PriceWatch>
+    @State private var editsWatch = false
 
     private var prices: [CatalogPrice] { selection.prices }
     private var otherVintage: Bool { selection.otherVintage }
@@ -39,8 +50,12 @@ struct CatalogPriceCard: View {
     /// Eingeklappt ist Standard (Richard, 8.12.2026): nur „Preise“ und „ab …“. Jede Seite
     /// öffnet eingeklappt, gemerkt wird nichts.
     @State private var isExpanded = false
+    /// Aufgeklappt öffnen, wenn man über eine Preisalarm-Mitteilung kommt.
+    @Environment(\.expandsPriceCard) private var expandsPriceCard
 
-    var body: some View { card }
+    var body: some View {
+        card.onAppear { if expandsPriceCard { isExpanded = true } }
+    }
 
     // MARK: Karte
 
@@ -51,9 +66,57 @@ struct CatalogPriceCard: View {
                 expanded
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
+            if let target {
+                watchRow
+                    .sheet(isPresented: $editsWatch) {
+                        PriceWatchSheet(target: target)
+                    }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .cardStyle()
+    }
+
+    // MARK: Beobachten
+
+    private var target: PriceWatchTarget? {
+        selection.entry.map { PriceWatchTarget(entry: $0, wine: wine) }
+    }
+
+    private var watch: PriceWatch? {
+        guard let group = target?.wineGroup else { return nil }
+        return watches.first { $0.wineGroup == group }
+    }
+
+    /// „Preis beobachten“ oder „Wird beobachtet · jeder Jahrgang“; öffnet das Blatt.
+    private var watchRow: some View {
+        VStack(spacing: 0) {
+            Divider()
+            Button {
+                editsWatch = true
+            } label: {
+                HStack(spacing: 8) {
+                    Label(watch == nil ? "Preis beobachten" : "Wird beobachtet",
+                          systemImage: watch == nil ? "bell" : "bell.badge.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Brand.accent)
+                    Spacer()
+                    if let watch {
+                        Text(verbatim: watch.vintageText)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        Image(systemName: "chevron.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .padding(.top, 10)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(watch == nil ? Text("Legt fest, wann sich die App meldet.") : Text("Ändert oder beendet die Beobachtung."))
+        }
     }
 
     /// Die ganze Kopfzeile klappt auf und zu.
@@ -132,12 +195,18 @@ private struct CatalogPriceLoader: ViewModifier {
     @Binding var selection: CatalogPriceCard.Selection
 
     @Environment(CatalogCenter.self) private var catalog
+    /// Hauptschalter der Rubrik „Preisalarm“: aus = keine Abfrage und keine Karte.
+    @AppStorage(PriceAlarm.enabledKey) private var isEnabled = true
 
     func body(content: Content) -> some View {
-        content.task(id: source.taskID) { await load() }
+        content.task(id: "\(source.taskID)|\(isEnabled)") { await load() }
     }
 
     private func load() async {
+        guard isEnabled else {
+            selection = .init()
+            return
+        }
         let entry: CatalogWine?
         switch source {
         case .entry(let known): entry = known
@@ -151,7 +220,7 @@ private struct CatalogPriceLoader: ViewModifier {
         guard !Task.isCancelled else { return }
         let found = CatalogPriceList.selection(for: entry.id, in: all)
         withAnimation(.easeInOut(duration: 0.2)) {
-            selection = .init(prices: found.prices, otherVintage: found.otherVintage)
+            selection = .init(prices: found.prices, otherVintage: found.otherVintage, entry: entry)
         }
     }
 }
@@ -259,3 +328,8 @@ private struct PriceRow: View {
     .background(Color(.systemGroupedBackground))
 }
 #endif
+
+extension EnvironmentValues {
+    /// Die Karte „Preise“ aufgeklappt öffnen (Sprung aus einer Preisalarm-Mitteilung).
+    @Entry var expandsPriceCard = false
+}

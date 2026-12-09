@@ -102,6 +102,25 @@ final class CatalogStore: Sendable {
         return results.compactMap { try? $0.1.get() }.map(Self.catalogPrice)
     }
 
+    /// Die Preise mehrerer Weine auf einmal, für die Prüfung des Preisalarms. In Paketen, damit
+    /// die Abfrage klein bleibt; über den Cursor bis zum Ende.
+    func prices(groups: [String]) async throws -> [CatalogPrice] {
+        var all: [CatalogPrice] = []
+        for start in stride(from: 0, to: groups.count, by: 20) {
+            let part = Array(groups[start..<min(start + 20, groups.count)])
+            let query = CKQuery(recordType: RecordType.price, predicate: NSPredicate(format: "wineGroup IN %@", part))
+            var (results, cursor) = try await database.records(
+                matching: query, desiredKeys: Self.priceKeys, resultsLimit: CKQueryOperation.maximumResults)
+            all += results.compactMap { try? $0.1.get() }.map(Self.catalogPrice)
+            while let next = cursor {
+                (results, cursor) = try await database.records(
+                    continuingMatchFrom: next, desiredKeys: Self.priceKeys, resultsLimit: CKQueryOperation.maximumResults)
+                all += results.compactMap { try? $0.1.get() }.map(Self.catalogPrice)
+            }
+        }
+        return all
+    }
+
     static let priceKeys = ["wineKey", "wineGroup", "retailer", "price", "regularPrice", "memberPrice", "isPromo",
                             "promoLabel", "promoFrom", "promoUntil", "sizeMl", "available", "productURL", "fetchedAt"]
 

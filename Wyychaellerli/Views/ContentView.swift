@@ -48,6 +48,7 @@ struct ContentView: View {
 
     @Environment(\.managedObjectContext) private var context
     @Environment(PartySession.self) private var party
+    @Environment(CatalogCenter.self) private var catalog
 
     @State private var selectedTab: AppTab = .cellar
     /// Ein Sprachwechsel baut die Tabs neu auf, damit auch berechnete Texte nachziehen.
@@ -82,13 +83,28 @@ struct ContentView: View {
     @State private var carriedBarcode = ""
     @State private var isShowingSettings = false
     private let notificationRouter = NotificationRouter.shared
+    /// Wein aus einer Preisalarm-Mitteilung, und einer, der wartet, bis die Einstellungen zu sind.
+    @State private var priceAlarmWine: PriceAlarmTarget?
+    @State private var pendingPriceAlarmWine: PriceAlarmTarget?
     /// Ein empfohlener Wein, den jemand als Datei geschickt hat.
     @State private var incomingShare: WineShare?
 
     /// Öffnet die Einstellungen, wenn eine Mitteilung ein Ziel dort hinterlassen hat und
     /// nichts im Weg ist. Bleibt das Ziel liegen, kommt es mit dem nächsten Anlass wieder hierher.
     private func openNotificationTarget() {
-        guard notificationRouter.destination != nil, !isShowingSplash, !party.isRunning else { return }
+        guard let destination = notificationRouter.destination, !isShowingSplash, !party.isRunning else { return }
+        if case .priceWatch(let group) = destination {
+            _ = notificationRouter.consume()
+            guard let target = PriceAlarmTarget.resolve(group: group, in: context, directory: catalog.directory) else { return }
+            // Zwei Blätter auf einmal kann diese Ebene nicht zeigen: erst die Einstellungen schliessen.
+            if isShowingSettings {
+                pendingPriceAlarmWine = target
+                isShowingSettings = false
+            } else {
+                priceAlarmWine = target
+            }
+            return
+        }
         isShowingSettings = true
     }
 
@@ -96,8 +112,16 @@ struct ContentView: View {
         ZStack {
             tabs
             .environment(\.openSettings) { isShowingSettings = true }
-            .sheet(isPresented: $isShowingSettings) {
+            .sheet(isPresented: $isShowingSettings, onDismiss: {
+                if let pending = pendingPriceAlarmWine {
+                    pendingPriceAlarmWine = nil
+                    priceAlarmWine = pending
+                }
+            }) {
                 SettingsView(isSheet: true)
+            }
+            .sheet(item: $priceAlarmWine) { target in
+                PriceAlarmWineSheet(target: target)
             }
             // Ein Foto aus der Mediathek nimmt denselben Weg wie eines aus der Kamera.
             .photosPicker(isPresented: $isPickingPhoto, selection: $pickedPhoto, matching: .images)

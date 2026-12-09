@@ -29,7 +29,7 @@ struct WineDetailView: View {
                 stockCard
                 WineRackCard(wine: wine)
                 RatingCard(wine: wine) { isRating = true }
-                if !priceSelection.prices.isEmpty { CatalogPriceCard(selection: priceSelection) }
+                if !priceSelection.prices.isEmpty { CatalogPriceCard(selection: priceSelection, wine: wine) }
                 // Was man vor dem Öffnen wissen will, steht oben: wozu er passt. Der
                 // gemeinsame Katalog ist Beiwerk und steht am Schluss.
                 if !wine.foodPairings.isEmpty {

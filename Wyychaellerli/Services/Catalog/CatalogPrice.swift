@@ -136,8 +136,31 @@ enum Retailer {
         "landi": "Landi"
     ]
 
+    /// Alle Händler, deren Preise abgerufen werden, in der Reihenfolge der Auswahllisten.
+    static let all = ["migros", "denner", "aldi", "lidl", "landi"]
+
     static func displayName(for code: String) -> String {
         names[code] ?? code.prefix(1).uppercased() + code.dropFirst()
+    }
+
+    /// Gespeichert als Kürzel mit Komma; leer heisst „alle“.
+    static func decode(_ raw: String) -> [String] {
+        let codes = raw.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        return all.filter { codes.contains($0) }
+    }
+
+    /// Alle oder keiner gewählt ergibt „alle“ (leer): Eine Beobachtung ohne Händler meldete nie.
+    static func encode(_ codes: [String]) -> String {
+        let chosen = all.filter { codes.contains($0) }
+        return chosen.isEmpty || chosen.count == all.count ? "" : chosen.joined(separator: ",")
+    }
+
+    /// „Alle“, „Migros, Denner“ oder ab drei „3 Händler“.
+    static func summary(_ raw: String) -> String {
+        let codes = decode(raw)
+        if codes.isEmpty { return tr("Alle") }
+        if codes.count <= 2 { return codes.map(displayName(for:)).joined(separator: ", ") }
+        return tr("\(codes.count) Händler")
     }
 }
 

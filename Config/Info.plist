@@ -22,8 +22,13 @@
 	     Kopie in den Posteingang zu legen, die niemand wieder aufräumt. -->
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>ch.sondinetwork.wyychaellerli.priceAlarm</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
+		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
 	<key>UILaunchScreen</key>
