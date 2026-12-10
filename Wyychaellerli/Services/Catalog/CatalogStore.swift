@@ -40,8 +40,8 @@ final class CatalogStore: Sendable {
     // MARK: Abgleich
 
     /// Sucht den passenden Katalogeintrag: zuerst über den Strichcode (mit dem Jahrgang als
-    /// Entscheider), dann über den exakten Schlüssel, zuletzt über das aussagekräftigste
-    /// Suchwort plus die Ähnlichkeitsregel der Doppelerkennung.
+    /// Entscheider), dann über den exakten Schlüssel, zuletzt über Suchwörter (Produzent,
+    /// dann Name) plus die Ähnlichkeitsregel der Doppelerkennung.
     func lookup(_ candidate: DuplicateFinder.Candidate, barcode: String = "") async throws -> CatalogWine? {
         // Der Strichcode ist eine Zugabe: Scheitert die Abfrage (das Feld gibt es in dieser
         // Umgebung vielleicht noch nicht), geht es mit dem Namen weiter.
@@ -53,13 +53,15 @@ final class CatalogStore: Sendable {
         let key = CatalogKey.make(producer: candidate.producer, name: candidate.name, vintage: candidate.vintage)
         if let exact = try await fetchWine(key) { return exact }
 
-        guard let token = CatalogKey.searchToken(name: candidate.name, producer: candidate.producer) else {
-            return nil
+        // Zuerst mit dem Wort aus dem Produzenten, ohne Treffer noch einmal mit dem aus dem
+        // Namen: Händlerweine ohne Produzenten tragen nur Wörter aus dem Namen.
+        for token in CatalogKey.searchTokens(name: candidate.name, producer: candidate.producer) {
+            let query = CKQuery(recordType: RecordType.wine, predicate: NSPredicate(format: "searchTokens CONTAINS %@", token))
+            let (results, _) = try await database.records(matching: query, desiredKeys: Self.wineKeys, resultsLimit: 50)
+            let entries = results.compactMap { try? $0.1.get() }.map(Self.catalogWine)
+            if let match = CatalogMatcher.bestMatch(for: candidate, in: entries) { return match }
         }
-        let query = CKQuery(recordType: RecordType.wine, predicate: NSPredicate(format: "searchTokens CONTAINS %@", token))
-        let (results, _) = try await database.records(matching: query, desiredKeys: Self.wineKeys, resultsLimit: 50)
-        let entries = results.compactMap { try? $0.1.get() }.map(Self.catalogWine)
-        return CatalogMatcher.bestMatch(for: candidate, in: entries)
+        return nil
     }
 
     /// Katalogeinträge, die diesen Strichcode tragen – in der Regel einer je Jahrgang.

@@ -69,6 +69,14 @@ struct CatalogTests {
         #expect(CatalogKey.searchToken(name: "Sasso al Vento", producer: "") == "sasso")
     }
 
+    @Test("Mit Produzent wird zusätzlich mit dem Namen gesucht")
+    func searchTokensAddNameAfterProducer() {
+        // Das zweite Wort findet Händlerweine ohne Produzenten (LANDI-Eigenmarken).
+        #expect(CatalogKey.searchTokens(name: "Villette", producer: "Obrist") == ["obrist", "villette"])
+        #expect(CatalogKey.searchTokens(name: "Sasso al Vento", producer: "") == ["sasso"])
+        #expect(CatalogKey.searchTokens(name: "Benegas", producer: "Juan Benegas") == ["benegas"])
+    }
+
     // MARK: Abgleich
 
     @Test("Erkennungsfehler im Namen trifft trotzdem")
@@ -76,6 +84,13 @@ struct CatalogTests {
         let catalog = [entry("La Pinède", "Domaine La Tour Vieille")]
         let candidate = DuplicateFinder.Candidate(name: "La Pinede", producer: "Domaine La Tour Vieille", vintage: 2021)
         #expect(CatalogMatcher.bestMatch(for: candidate, in: catalog)?.name == "La Pinède")
+    }
+
+    @Test("Kellerwein mit Produzent trifft Händlerwein ohne Produzent und Jahrgang")
+    func matchesRetailerEntryWithoutProducer() {
+        let catalog = [entry("Villette", "", 0)]
+        let candidate = DuplicateFinder.Candidate(name: "Villette", producer: "Obrist", vintage: 2024)
+        #expect(CatalogMatcher.bestMatch(for: candidate, in: catalog)?.name == "Villette")
     }
 
     @Test("Riserva ist ein anderer Wein")
@@ -161,6 +176,35 @@ struct CatalogTests {
         #expect(CatalogFilter(country: "Schweiz").apply(to: entries).map(\.name) == ["A", "C"])
         #expect(CatalogFilter(source: "admin").apply(to: entries).map(\.name) == ["B"])
         #expect(CatalogFilter(type: .white, country: "Schweiz").apply(to: entries).map(\.name) == ["C"])
+    }
+
+    /// Die Herkunft zeigt den Händler. Der gespeicherte Wert erscheint nie roh: Ältere
+    /// Importe tragen dort einen Namen, der nicht in die App gehört.
+    @Test("Herkunft nennt Händler, Vorschlag oder Import, nie den Rohwert")
+    func origin() {
+        #expect(CatalogOrigin("nutzer").title == "Aus Vorschlägen")
+        #expect(CatalogOrigin("admin").title == "Von dir angepasst")
+        #expect(CatalogOrigin("denner").title == "Denner")
+        #expect(CatalogOrigin("migros,denner").title == "Migros, Denner")
+        #expect(CatalogOrigin("haendler").title == "Händler")
+        #expect(CatalogOrigin("import").title == "Import")
+        #expect(CatalogOrigin("irgendeinportal").title == "Import")
+        #expect(CatalogOrigin("").title == "Unbekannt")
+    }
+
+    @Test("Herkunft filtert nach Händler, auch bei mehreren Händlern")
+    func originFilter() {
+        let entries = [
+            full("A", "X", 2020, source: "migros,denner"),
+            full("B", "X", 2020, source: "denner"),
+            full("C", "X", 2020, source: "irgendeinportal"),
+            full("D", "X", 2020, source: "nutzer")
+        ]
+        #expect(CatalogFilter(source: "denner").apply(to: entries).map(\.name) == ["A", "B"])
+        #expect(CatalogFilter(source: "import").apply(to: entries).map(\.name) == ["C"])
+        let menu = CatalogFilter.originCounts(in: entries)
+        #expect(menu.map(\.key) == ["nutzer", "admin", "migros", "denner", "import"])
+        #expect(menu.map(\.count) == [1, 0, 1, 2, 1])
     }
 
     @Test("Lückenhafte Einträge lassen sich herausfiltern")

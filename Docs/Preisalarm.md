@@ -21,7 +21,7 @@ Rahmen: Die App bleibt privat (TestFlight, siehe Plattformen-und-Release.md). Pr
 ## 1. Überblick
 
 ```
-Server (Sonntag)            CloudKit, öffentlich        Gerät
+Server (Donnerstag)         CloudKit, öffentlich        Gerät
 fetch_*.py  ── Preise ──▶   CatalogPrice  ◀── lesen ──  Hintergrundprüfung
 merge/prices.py             (je Wein × Händler)         ├─ Beobachtungen (Core Data, privat)
 n8n schreibt                                            ├─ Vergleich mit zuletzt Gemeldetem
@@ -50,7 +50,7 @@ Grundlage: die Rohdateien aller fünf Skripte vom 8.12.2026 (`*_raw.json`, von R
 Folgerungen:
 
 - **Alle fünf liefern einen Preis.** Für „Aktion“ genügen die Händlerangaben bei L, M und D. LA kennzeichnet „Top Angebot“, nennt aber keinen Normalpreis; A nennt nur Streichpreise. Bei beiden hilft der Preisverlauf (2.4): Die App vergleicht mit dem üblichen Preis.
-- **Ein Enddatum gibt es nur bei L.** Bei M, A und D heisst es in der Meldung „Aktion, laut Onlineshop am <Datum>“ statt „bis …“. Der Sonntagslauf merkt, wann eine Aktion verschwunden ist, spätestens eine Woche danach.
+- **Ein Enddatum gibt es nur bei L.** Bei M, A und D heisst es in der Meldung „Aktion, laut Onlineshop am <Datum>“ statt „bis …“. Der Wochenlauf merkt, wann eine Aktion verschwunden ist, spätestens eine Woche danach.
 - **Gebinde vereinheitlichen.** M nennt Preise fürs Gebinde (6 × 75 cl), D im JSON-LD den Kartonpreis. Gespeichert wird immer der **Preis je Flasche** und `sizeMl`; die App rechnet bei anderen Grössen auf 75 cl um.
 - **Kleine Preissenkungen sind keine Aktion.** Bei A sind die Streichpreise meist dauerhafte Senkungen um wenige Rappen (3.99 → 3.89). Deshalb gilt die Schwelle (3.2) auch hier. Gemeldet wird nur, was mindestens 15 % unter dem Normalpreis liegt oder vom Händler als Aktion bezeichnet wird **und** über der Schwelle liegt.
 - **Mitgliederpreise.** L hat zusätzlich einen Preis nur für Inhaber seiner Kundenkarte (`lidlPlus`). Vorschlag: nicht melden, aber im Abschnitt „Preise“ als Zusatz zeigen.
@@ -66,13 +66,13 @@ Gelesen werden Onlineshops. Preise und Aktionen im Laden können abweichen, etwa
 
 ### 2.3 Wann abrufen
 
-- **Einmal in der Woche, mit dem Sonntagslauf** (entschieden 9.12.2026, Richard). Aktionen auf Wein dauern meist eine Woche oder länger und schwanken weit weniger als etwa bei Elektrogeräten. Ein zusätzlicher Lauf lohnt sich dafür nicht.
+- **Einmal in der Woche, am Donnerstag** (entschieden 9.12.2026, Tag am 10.12.2026 von Sonntag auf Donnerstag verlegt, Richard: die meisten Händler schalten neue Aktionen am Donnerstag auf). Aktionen auf Wein dauern meist eine Woche oder länger und schwanken weit weniger als etwa bei Elektrogeräten. Ein zusätzlicher Lauf lohnt sich dafür nicht.
 - Die Preise kommen aus `run_all.py` (`merge_catalog.py` schreibt `cloudkit_prices_ready.json`), danach schreibt der Workflow „Preise in CloudKit“ (2.5) sie nach CloudKit. Kein eigener Preislauf, keine zusätzlichen Abrufe bei den Händlern.
 - **Was das heisst:**
-  - Eine Aktion ab Montag erscheint erst am nächsten Sonntag. Eine Aktion, die kürzer als eine Woche läuft und zwischen zwei Sonntagen liegt, sieht die App nicht.
+  - Eine Aktion ab Donnerstag erscheint am selben Tag, eine ab einem anderen Wochentag erst am nächsten Donnerstag. Eine Aktion, die kürzer als eine Woche läuft und zwischen zwei Donnerstagen liegt, sieht die App nicht.
   - Preise sind bis zu sieben Tage alt. Die App nennt deshalb immer den Stand (Tag des Laufs, unten in der aufgeklappten Karte), und die Regeln in 4.3 rechnen mit einer Woche statt mit Stunden.
-  - Eine Aktion ohne Enddatum (M, A, D) kann am Montag schon vorbei sein. Die Meldung sagt deshalb „laut Onlineshop am <Datum>“.
-- **Falls später doch häufiger:** nie `run_all.py` täglich. Es lädt jedes Mal das ganze Sortiment samt Detailseiten, bei A und D mit 10–12 Anfragen gleichzeitig; jede Nacht zur selben Zeit vom selben Server fällt auf und endet leicht in einer Sperre (403, 429, Captcha), die dann auch den Sonntagsimport trifft. Dann nur ein eigener, gedrosselter Preislauf, der nur Preise holt: M über die Produktkarten (je 100 pro Anfrage), L über die Kategorieseiten, A vermutlich über die Liste; D und LA haben den Preis nur auf der Produktseite (eine Anfrage je Wein) und kämen nur für beobachtete Weine in Frage. Höchstens zwei Anfragen gleichzeitig, zufällige Pausen, Abbruch je Händler bei 403 oder 429.
+  - Eine Aktion ohne Enddatum (M, A, D) kann vor dem nächsten Lauf schon vorbei sein. Die Meldung sagt deshalb „laut Onlineshop am <Datum>“.
+- **Falls später doch häufiger:** nie `run_all.py` täglich. Es lädt jedes Mal das ganze Sortiment samt Detailseiten, bei A und D mit 10–12 Anfragen gleichzeitig; jede Nacht zur selben Zeit vom selben Server fällt auf und endet leicht in einer Sperre (403, 429, Captcha), die dann auch den Wochenimport trifft. Dann nur ein eigener, gedrosselter Preislauf, der nur Preise holt: M über die Produktkarten (je 100 pro Anfrage), L über die Kategorieseiten, A vermutlich über die Liste; D und LA haben den Preis nur auf der Produktseite (eine Anfrage je Wein) und kämen nur für beobachtete Weine in Frage. Höchstens zwei Anfragen gleichzeitig, zufällige Pausen, Abbruch je Händler bei 403 oder 429.
 
 ### 2.4 Datensatz `CatalogPrice` (öffentliche Datenbank)
 
@@ -106,7 +106,7 @@ Ein Datensatz je Wein und Händler. Er wird überschrieben, nicht angehängt.
 ### 2.5 Schema in CloudKit und n8n-Workflow
 
 **Workflow `Docs/n8n-preise.json` („Preise in CloudKit“, seit 8.12.2026):**
-- Von Hand oder sonntags um 05:30 (Cron `30 5 * * 0`, Zeitzone Europe/Zurich); importiert ist er inaktiv. Ablauf am Sonntag: `run_all.py` um 03:00 per Cron auf dem Server (höchstens 10 Minuten, gleicht mit dem Katalog-Export vom Samstag ab), Katalog-Export 03:30, „Detailhandel in CloudKit (Prod)“ 04:00, „Preise in CloudKit“ 05:30. So hängen die Preise auch an den Weinen, die um 04:00 neu dazukommen.
+- Von Hand oder donnerstags um 05:30 (Cron `30 5 * * 4`, Zeitzone Europe/Zurich; bis 10.12.2026 sonntags); importiert ist er inaktiv. Ablauf am Donnerstag: `run_all.py` um 03:00 per Cron auf dem Server (höchstens 10 Minuten, gleicht mit dem Katalog-Export vom Mittwoch ab), Katalog-Export 03:30, „Detailhandel in CloudKit (Prod)“ 04:00, „Preise in CloudKit“ 05:30. So hängen die Preise auch an den Weinen, die um 04:00 neu dazukommen.
 - Ein Code-Knoten. Oben stehen `ZIEL` (Vorgabe `development`), `TROCKENLAUF` (Vorgabe `true`: nur lesen und berichten) und die beiden Schlüssel-IDs (`KEY_ID_DEV`, `KEY_ID_PROD`; im Repo Platzhalter). Den privaten Schlüssel liest er wie die übrigen Workflows aus `/home/node/wein_import/ck-dev.pem` bzw. `ck-prod.pem`; nötig ist `NODE_FUNCTION_ALLOW_BUILTIN=crypto,fs`.
 - Bricht ab, wenn `status.json` einen Fehler meldet. Liest `cloudkit_prices_ready.json`, prüft jeden Datensatz (Name = `<wineKey>__<Händler>`, `wineKey` in der Form `wine_…` oder `ean_…`, Gruppenschlüssel, Preis > 0) und schreibt in Blöcken zu 200 mit `forceReplace`: Der Datensatz wird ganz ersetzt, ein fehlendes Feld (z. B. kein Aktionsende) ist danach leer.
 - Daten: Preise als `DOUBLE`, Kennzeichen und Inhalt als `INT64`, Tage ohne Uhrzeit (Aktion, Verlauf) als Zeitpunkt 12:00 UTC, damit der Tag in Europa nicht kippt; `fetchedAt` als genauer Zeitpunkt. Die Typen stehen ausdrücklich in der Anfrage, sonst legte CloudKit beim ersten Schreiben einen glatten Preis wie 10.0 als `INT64` an.
@@ -204,13 +204,13 @@ Was schon gemeldet wurde, gehört **nicht** in die Synchronisation, sondern je G
 
 ### 4.1 Prüfung
 
-- **Hintergrund:** `BGAppRefreshTask`, einmal am Tag angefragt. iOS entscheidet selbst, wann. Neue Preise gibt es nur nach dem Sonntagslauf (2.3); die übrigen Tage fangen auf, wenn iOS am Sonntag nicht prüfen lässt. Bei regelmässig genutzten Apps ist das meist täglich, garantiert ist es nicht.
+- **Hintergrund:** `BGAppRefreshTask`, einmal am Tag angefragt. iOS entscheidet selbst, wann. Neue Preise gibt es nur nach dem Wochenlauf am Donnerstag (2.3); die übrigen Tage fangen auf, wenn iOS am Donnerstag nicht prüfen lässt. Bei regelmässig genutzten Apps ist das meist täglich, garantiert ist es nicht.
 - **Beim Öffnen der App:** dieselbe Prüfung, höchstens alle sechs Stunden. So geht nichts verloren, wenn der Hintergrund ausfällt.
 - Abfrage: `CatalogPrice` mit `wineGroup IN <beobachtete Gruppen>`, bei Bedarf in Paketen.
 - **Gebaut 9.12.2026** (`PriceAlarmChecker`, Regeln in `Models/PriceAlarmRules.swift`, Tests `PriceAlarmTests`):
   - Kennung `ch.sondinetwork.wyychaellerli.priceAlarm`, eingetragen in `Config/Info.plist` unter `BGTaskSchedulerPermittedIdentifiers`, dazu `UIBackgroundModes` → `fetch`. Registriert in `AppDelegate.didFinishLaunching`, angefragt beim Wechsel in den Hintergrund (frühestens nach 12 Stunden), abgesagt bei ausgeschaltetem Hauptschalter oder ohne Beobachtung. `submitTaskRequest` statt des in iOS 27 veralteten `submit`.
   - Beim Öffnen: nach dem Auffrischen des Katalogs, gedrosselt über `priceAlarm.lastCheck` (6 Stunden).
-  - **Üblicher Preis (Weg A, entschieden 9.12.2026):** Das iPhone merkt sich je Preis einen Wert pro Tag, höchstens acht Wochen (`PriceAlarmMemory` als JSON in `priceAlarm.memory`). Am Server ändert sich nichts. Folge: „deutlich günstiger“ und „wieder erhältlich“ greifen erst, wenn das Gerät frühere Sonntage gesehen hat.
+  - **Üblicher Preis (Weg A, entschieden 9.12.2026):** Das iPhone merkt sich je Preis einen Wert pro Tag, höchstens acht Wochen (`PriceAlarmMemory` als JSON in `priceAlarm.memory`). Am Server ändert sich nichts. Folge: „deutlich günstiger“ und „wieder erhältlich“ greifen erst, wenn das Gerät frühere Wochenläufe gesehen hat.
   - Ohne Erlaubnis für Mitteilungen merkt sich die Prüfung nur die Preise und markiert nichts als gemeldet; wer die Erlaubnis später gibt, verpasst nichts.
   - Vorführung im Simulator (nur DEBUG): `SIMCTL_CHILD_PRICE_ALARM_FORCE=1` prüft bei jedem Öffnen und meldet sofort, zusammen mit `SIMCTL_CHILD_CATALOG_DEMO_PRICES=1`.
 
@@ -222,7 +222,7 @@ Händler führen oft einen anderen Jahrgang als den im Keller, oder gar keinen. 
 
 Eine Meldung entsteht für eine Beobachtung und einen Händler, wenn alles gilt:
 
-1. `fetchedAt` liegt höchstens acht Tage zurück (ein Sonntagslauf plus ein Tag Reserve). Ist ein Händler ausgefallen, melden seine alten Daten nie. Eine Aktion, deren `promoUntil` vorbei ist, meldet ebenfalls nie.
+1. `fetchedAt` liegt höchstens acht Tage zurück (ein Wochenlauf plus ein Tag Reserve). Ist ein Händler ausgefallen, melden seine alten Daten nie. Eine Aktion, deren `promoUntil` vorbei ist, meldet ebenfalls nie.
 2. Die Bedingung trifft zu:
    - `promo`: `isPromo = 1`, oder der Preis liegt mindestens 15 % unter dem üblichen Preis;
    - `below`: der Preis liegt unter `maxPrice`;
@@ -297,7 +297,7 @@ Gebaut 9.12.2026: Ziel `.priceWatch(group:)`, Schlüssel `priceAlarmGroup` in `u
 | Schritt | Inhalt | Ergebnis |
 |---|---|---|
 | 1a | ~~Preisfelder in die Skripte, Preisdatei~~ – erledigt 8.12.2026 (2.4) | `cloudkit_prices_ready.json` |
-| 1b | ~~n8n-Workflow für `CatalogPrice`~~ – gebaut 8.12.2026 (2.5), erster Lauf in Development 8.12.2026 (1426 Preise); Schema nach Production übertragen 9.12.2026 (Felder, Indizes `wineKey`/`wineGroup` geprüft); Rechte korrigiert 9.12.2026 (2.5); erster Schreiblauf in Production 9.12.2026 (1426 Preise, 0 Fehler); offen: Zeitplan nach dem Sonntagslauf, TestFlight-Build mit der Karte „Preise“. Preise nur mit dem Sonntagslauf (2.3, entschieden 9.12.2026) | Preise im Katalog |
+| 1b | ~~n8n-Workflow für `CatalogPrice`~~ – gebaut 8.12.2026 (2.5), erster Lauf in Development 8.12.2026 (1426 Preise); Schema nach Production übertragen 9.12.2026 (Felder, Indizes `wineKey`/`wineGroup` geprüft); Rechte korrigiert 9.12.2026 (2.5); erster Schreiblauf in Production 9.12.2026 (1426 Preise, 0 Fehler); offen: TestFlight-Build mit der Karte „Preise“. Preise nur mit dem Wochenlauf am Donnerstag (2.3, entschieden 9.12.2026, Donnerstag seit 10.12.2026) | Preise im Katalog |
 | 2 | ~~Abschnitt „Preise“ auf den Detailseiten~~ – gebaut 8.12.2026 (5) | sichtbar, ob die Daten taugen |
 | 3 | ~~`PriceWatch`, Blatt „Beobachten“, Rubrik „Preisalarm“ mit Keller, Katalog und Hauptschalter~~ – gebaut 9.12.2026 (3.4, 5), Schema-Deploy `CD_PriceWatch` erledigt 9.12.2026 | Beobachten ohne Meldung |
 | 4 | ~~Prüfung (Hintergrund und beim Öffnen), Regeln, lokale Mitteilungen, Sprung zum Wein, „Mitteilungen ab“~~ – gebaut 9.12.2026 (4.1–4.5), üblicher Preis auf dem Gerät (Weg A); Schema-Deploy erledigt, Sprung zum Wein auf dem iPhone geprüft 9.12.2026 | Preisalarm |

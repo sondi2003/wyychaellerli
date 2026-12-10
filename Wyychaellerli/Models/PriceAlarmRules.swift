@@ -3,7 +3,7 @@ import Foundation
 // Preisalarm, Schritt 4 (Docs/Preisalarm.md, 4): wann eine Beobachtung meldet. Ohne UI, ohne
 // CloudKit und ohne Mitteilungszentrale, damit die Regeln testbar sind.
 
-/// Ein Sonntagspreis, den sich das Gerät merkt.
+/// Ein Preis aus dem Wochenlauf, den sich das Gerät merkt.
 ///
 /// Der Server kennt nur den Preis von heute. „Deutlich günstiger“ und „wieder erhältlich“
 /// brauchen den Vergleich mit früheren Wochen; deshalb führt jedes Gerät seine eigene Liste
@@ -80,7 +80,7 @@ struct PriceAlert: Equatable, Sendable {
 
 enum PriceAlarmRules {
 
-    /// Ein Sonntagslauf plus ein Tag Reserve. Ist ein Händler ausgefallen, melden seine alten
+    /// Ein Wochenlauf plus ein Tag Reserve. Ist ein Händler ausgefallen, melden seine alten
     /// Daten nie.
     static let maxAge: TimeInterval = 8 * 86_400
     /// „Deutlich günstiger“: mindestens so viel unter dem üblichen Preis.

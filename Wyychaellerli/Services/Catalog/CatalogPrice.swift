@@ -133,11 +133,13 @@ enum Retailer {
         "denner": "Denner",
         "aldi": "Aldi",
         "lidl": "Lidl",
-        "landi": "Landi"
+        "landi": "Landi",
+        "volg": "Volg",
+        "divino": "DiVino"
     ]
 
     /// Alle Händler, deren Preise abgerufen werden, in der Reihenfolge der Auswahllisten.
-    static let all = ["migros", "denner", "aldi", "lidl", "landi"]
+    static let all = ["migros", "denner", "aldi", "lidl", "landi", "volg", "divino"]
 
     static func displayName(for code: String) -> String {
         names[code] ?? code.prefix(1).uppercased() + code.dropFirst()

@@ -2,3 +2,6 @@ __pycache__/
 *.json
 *.html
 .venv/
+# Schlüssel und Laufprotokolle nie ins Repo
+*.pem
+*.log

@@ -111,8 +111,9 @@ struct CatalogManagerView: View {
                     }
                     Menu {
                         Button(tr("Alle Herkünfte")) { filter.source = nil }
-                        Button(tr("Aus Vorschlägen")) { filter.source = "nutzer" }
-                        Button(tr("Von dir angepasst")) { filter.source = "admin" }
+                        ForEach(CatalogFilter.originCounts(in: entries), id: \.key) { item in
+                            Button("\(item.title) (\(item.count))") { filter.source = item.key }
+                        }
                     } label: {
                         menuChip(sourceTitle, isActive: filter.source != nil)
                     }
@@ -131,11 +132,7 @@ struct CatalogManagerView: View {
     }
 
     private var sourceTitle: String {
-        switch filter.source {
-        case "nutzer": return tr("Aus Vorschlägen")
-        case "admin":  return tr("Von dir angepasst")
-        default:       return tr("Herkunft")
-        }
+        filter.source.map(CatalogOrigin.title(forKey:)) ?? tr("Herkunft")
     }
 
     /// Sieht aus wie ein `PillChip`, öffnet aber ein Menü.
@@ -278,7 +275,7 @@ struct CatalogWineEditor: View {
             CatalogFormFields(entry: $entry)
 
             Section {
-                LabeledContent("Herkunft", value: entry.source == "admin" ? tr("Von dir angepasst") : tr("Aus Vorschlägen"))
+                LabeledContent("Herkunft", value: CatalogOrigin(original.source).title)
             } footer: {
                 Text("Änderungen gelten für alle, die den Wein künftig scannen. Wer ihn schon im Keller hat, behält seine Angaben.")
             }

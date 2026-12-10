@@ -11,27 +11,40 @@ SCRIPTS = [
     "fetch_lidl.py",
     "fetch_landi.py",
     "dedupe_landi.py",
+    "fetch_volg.py",
+    "fetch_divino.py",
     "merge_catalog.py",
 ]
 
-# Fällt einer dieser Schritte aus, läuft der Import ohne LANDI weiter, statt ganz abzubrechen.
-OPTIONAL = {"fetch_landi.py", "dedupe_landi.py"}
-LANDI_CATALOG = "/root/wein_import/landi_catalog_wines.json"
-warnings = []
+BASE = "/root/wein_import"
+PYTHON = f"{BASE}/.venv/bin/python"
+STATUS_FILE = f"{BASE}/status.json"
 
-PYTHON = "/root/wein_import/.venv/bin/python"
-STATUS_FILE = "/root/wein_import/status.json"
+# Fällt einer dieser Schritte aus, läuft der Import ohne diesen Händler weiter, statt ganz
+# abzubrechen. Seine Katalogdatei wird gelöscht, damit nichts Veraltetes importiert wird;
+# seine Preise bleiben, weil merge_catalog.py nur frisch abgerufene Händler anfasst.
+#   Schritt -> (Händler, Katalogdatei, Schritte, die ohne ihn ausfallen)
+OPTIONAL = {
+    "fetch_landi.py": ("LANDI", f"{BASE}/landi_catalog_wines.json", {"dedupe_landi.py"}),
+    "dedupe_landi.py": ("LANDI", f"{BASE}/landi_catalog_wines.json", set()),
+    "fetch_volg.py": ("Volg", f"{BASE}/volg_catalog_wines.json", set()),
+    "fetch_divino.py": ("Rutishauser-DiVino", f"{BASE}/divino_catalog_wines.json", set()),
+}
+warnings = []
+skip = set()
 
 for script in SCRIPTS:
-    if script in OPTIONAL and any(w.startswith("fetch_landi") for w in warnings):
+    if script in skip:
         continue  # ohne Abruf kein Abgleich
     print(f"\n=== Starte {script} ===")
-    res = subprocess.run([PYTHON, f"/root/wein_import/{script}"])
+    res = subprocess.run([PYTHON, f"{BASE}/{script}"])
     if res.returncode != 0 and script in OPTIONAL:
-        print(f"!!! {script} fehlgeschlagen – LANDI wird diese Woche ausgelassen.")
+        retailer, catalog_file, follow_ups = OPTIONAL[script]
+        print(f"!!! {script} fehlgeschlagen – {retailer} wird diese Woche ausgelassen.")
         warnings.append(f"{script} fehlgeschlagen (Code {res.returncode})")
-        if os.path.exists(LANDI_CATALOG):
-            os.remove(LANDI_CATALOG)  # nichts Veraltetes von LANDI importieren
+        if os.path.exists(catalog_file):
+            os.remove(catalog_file)
+        skip |= follow_ups
         continue
     if res.returncode != 0:
         with open(STATUS_FILE, "w", encoding="utf-8") as f:

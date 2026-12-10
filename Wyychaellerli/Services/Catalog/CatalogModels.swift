@@ -270,6 +270,19 @@ enum CatalogKey {
         return pool.max { $0.count < $1.count }
     }
 
+    /// Die Suchwörter für den Abgleich, in der Reihenfolge der Abfragen: zuerst das aus dem
+    /// Produzenten, dann – wenn ein Produzent erfasst ist – das längste aus dem Namen.
+    ///
+    /// Das zweite Wort ist für Händlerweine ohne Produzenten da (die LANDI-Eigenmarken):
+    /// Ihre Suchwörter stammen nur aus dem Namen, und das Wort aus dem Produzenten des
+    /// Kellerweins fände sie nie. Die Ähnlichkeitsregel bleibt dieselbe.
+    static func searchTokens(name: String, producer: String) -> [String] {
+        let fromName = tokens(name: name, producer: "").max { $0.count < $1.count }
+        let all = [searchToken(name: name, producer: producer), fromName].compactMap { $0 }
+        var seen = Set<String>()
+        return all.filter { seen.insert($0).inserted }
+    }
+
     /// Wörter, die auf fast jedem Etikett stehen und deshalb nichts unterscheiden.
     private static let fillers: Set<String> = [
         "domaine", "chateau", "weingut", "cantina", "cantine", "bodega", "bodegas",

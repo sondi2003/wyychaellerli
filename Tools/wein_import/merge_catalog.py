@@ -14,6 +14,10 @@ SOURCES = [
     ("lidl", os.path.join(BASE_DIR, "lidl_catalog_wines.json")),
     # Geprüft von dedupe_landi.py; ohne Strichcodes, deshalb keine Update-Datei.
     ("landi", os.path.join(BASE_DIR, "landi_catalog_wines.json")),
+    # Nur die Aktionsweine des Monats, ausserhalb der Aktion mit dem Normalpreis (fetch_volg.py).
+    ("volg", os.path.join(BASE_DIR, "volg_catalog_wines.json")),
+    # Ganzes Sortiment über die Shop-Schnittstelle, ohne Strichcodes (fetch_divino.py).
+    ("divino", os.path.join(BASE_DIR, "divino_catalog_wines.json")),
 ]
 
 UPDATE_FILES = [
@@ -21,6 +25,8 @@ UPDATE_FILES = [
     os.path.join(BASE_DIR, "denner_existing_barcode_updates.json"),
     os.path.join(BASE_DIR, "aldi_existing_barcode_updates.json"),
     os.path.join(BASE_DIR, "lidl_existing_barcode_updates.json"),
+    os.path.join(BASE_DIR, "volg_existing_barcode_updates.json"),
+    os.path.join(BASE_DIR, "divino_existing_barcode_updates.json"),
 ]
 
 OUT_NEW = os.path.join(BASE_DIR, "cloudkit_new_wines_ready.json")

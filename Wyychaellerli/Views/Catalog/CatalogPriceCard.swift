@@ -5,7 +5,7 @@ import SwiftUI
 ///
 /// Erscheint nur mit Preisen. Ohne Netz, ohne Katalogeintrag, ohne Preis oder mit
 /// ausgeschaltetem Preisalarm bleibt sie weg – ein leerer Abschnitt hilft niemandem. Die Preise
-/// kommen aus dem Sonntagslauf (Docs/Preisalarm.md); die App liest nur. Unten steht immer,
+/// kommen aus dem Wochenlauf am Donnerstag (Docs/Preisalarm.md); die App liest nur. Unten steht immer,
 /// auch eingeklappt, die Zeile „Preis beobachten“ bzw. „Wird beobachtet“.
 ///
 /// Geladen wird über `.loadsCatalogPrices(_:into:)` an der Seite, nicht in der Karte: Ein

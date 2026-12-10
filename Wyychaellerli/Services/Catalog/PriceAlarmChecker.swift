@@ -8,8 +8,8 @@ import UserNotifications
 ///
 /// Zwei Anlässe: iOS weckt die App im Hintergrund (`BGAppRefreshTask`, höchstens einmal am
 /// Tag angefragt), und beim Öffnen prüft sie selbst, höchstens alle sechs Stunden. Neue Preise
-/// gibt es nur nach dem Sonntagslauf; die übrigen Tage fangen auf, wenn iOS am Sonntag nicht
-/// prüfen lässt.
+/// gibt es nur nach dem Wochenlauf am Donnerstag; die übrigen Tage fangen auf, wenn iOS am
+/// Donnerstag nicht prüfen lässt.
 @MainActor
 enum PriceAlarmChecker {
 
