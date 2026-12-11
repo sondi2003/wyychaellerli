@@ -35,7 +35,8 @@ final class CatalogCenter {
     private(set) var pendingCount = 0
     /// Alle Katalogweine als Text auf dem Gerät, für die Suche beim Tippen. Keine Bilder.
     private(set) var directory = CatalogDirectory.empty
-    private var isLoadingDirectory = false
+    /// Lädt die Liste gerade (beim Start, Öffnen der App oder in der Verwaltung).
+    private(set) var isLoadingDirectory = false
     /// Zählt jedes Neuladen. Ansichten, die aus der Liste rechnen (Länderübersicht), hängen
     /// ihre Berechnung daran – die Weinzahl allein bemerkt Änderungen ohne Zuwachs nicht.
     private(set) var directoryVersion = 0
@@ -130,18 +131,36 @@ final class CatalogCenter {
         guard force || directory.isEmpty || isStale else { return }
 
         do {
-            let entries = try await store.allWines()
-            // Ein leeres Ergebnis ist verdächtig (Index fehlt, Fehler): nicht über eine
-            // gute Liste schreiben.
-            guard !entries.isEmpty else { return }
-            directory = await Task.detached { CatalogDirectory(entries: entries) }.value
-            directoryVersion += 1
-            await Task.detached { CatalogDirectoryStorage.save(entries) }.value
-            defaults.set(Date(), forKey: Self.directoryRefreshedKey)
-            Self.logger.info("Katalogliste geladen: \(entries.count) Weine")
+            try await fetchDirectory()
         } catch {
             Self.logger.info("Katalogliste nicht geladen: \(error.localizedDescription, privacy: .public)")
         }
+    }
+
+    /// Wann die Liste zuletzt ganz geladen wurde; `nil`, wenn noch nie.
+    var directoryRefreshedAt: Date? {
+        defaults.object(forKey: Self.directoryRefreshedKey) as? Date
+    }
+
+    /// Lädt die Liste jetzt neu, für „Katalog verwalten“: Anders als `refreshDirectory` meldet
+    /// es einen Fehler, damit der Admin ihn sieht. Läuft schon ein Laden, wartet es nicht darauf.
+    func reloadDirectory() async throws {
+        guard !isLoadingDirectory else { return }
+        isLoadingDirectory = true
+        defer { isLoadingDirectory = false }
+        try await fetchDirectory()
+    }
+
+    private func fetchDirectory() async throws {
+        let entries = try await store.allWines()
+        // Ein leeres Ergebnis ist verdächtig (Index fehlt, Fehler): nicht über eine
+        // gute Liste schreiben.
+        guard !entries.isEmpty else { return }
+        directory = await Task.detached { CatalogDirectory(entries: entries) }.value
+        directoryVersion += 1
+        await Task.detached { CatalogDirectoryStorage.save(entries) }.value
+        defaults.set(Date(), forKey: Self.directoryRefreshedKey)
+        Self.logger.info("Katalogliste geladen: \(entries.count) Weine")
     }
 
     /// Führt die Liste auf dem Gerät nach, wenn der Admin selbst etwas ändert. Sonst fehlt ein
@@ -388,10 +407,6 @@ final class CatalogCenter {
             Self.logger.info("Preise nicht geladen: \(error.localizedDescription, privacy: .public)")
             return []
         }
-    }
-
-    func allCatalogWines() async throws -> [CatalogWine] {
-        try await store.allWines()
     }
 
     func catalogImage(_ id: String) async -> Data? {

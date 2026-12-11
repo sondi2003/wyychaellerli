@@ -4,8 +4,11 @@ import SwiftUI
 /// Admin-Bereich „Katalog verwalten“: den ganzen Katalog durchsuchen, filtern und
 /// einzelne Einträge korrigieren oder löschen.
 ///
-/// Geladen wird der Katalog einmal ohne Etiketten; Suche und Filter laufen auf dem Gerät
-/// (`CatalogFilter`). Das Etikett holt erst der Editor.
+/// Die Liste kommt sofort vom Gerät (`CatalogCenter.directory`, dieselbe Liste wie für die
+/// Suche beim Tippen) und wird im Hintergrund nachgeladen, wenn sie älter als eine Minute ist
+/// (seit 11.12.2026; vorher lud jedes Öffnen den ganzen Katalog, rund 26 Abfragen). Eigene
+/// Änderungen trägt `CatalogCenter` sofort in die Liste ein. Suche und Filter laufen auf dem
+/// Gerät (`CatalogFilter`), das Etikett holt erst der Editor.
 struct CatalogManagerView: View {
 
     @Environment(CatalogCenter.self) private var catalog
@@ -13,10 +16,21 @@ struct CatalogManagerView: View {
     /// Nur für die Vorführung im Simulator: feste Einträge statt CloudKit.
     var demoEntries: [CatalogWine]?
 
-    @State private var entries: [CatalogWine] = []
+    /// Nur für die Vorführung: die festen Einträge samt Änderungen.
+    @State private var demoList: [CatalogWine] = []
     @State private var filter = CatalogFilter()
-    @State private var isLoading = true
+    /// Nur beim allerersten Laden, wenn noch keine Liste auf dem Gerät liegt.
+    @State private var isLoading = false
     @State private var errorMessage: String?
+
+    /// So alt darf die Liste sein, bevor die Verwaltung beim Öffnen nachlädt.
+    static let maxAge: TimeInterval = 60
+
+    private var entries: [CatalogWine] { demoEntries == nil ? catalog.directory.entries : demoList }
+    /// Nachladen im Hintergrund – auch das vom App-Start, falls es noch läuft.
+    private var isRefreshing: Bool { demoEntries == nil && catalog.isLoadingDirectory }
+    /// Noch nichts zum Zeigen: Drehrad in der Mitte statt „Der Katalog ist noch leer.“
+    private var isWaiting: Bool { entries.isEmpty && (isLoading || isRefreshing) }
 
     private var filtered: [CatalogWine] { filter.apply(to: entries) }
     private var countryCounts: [(country: String, count: Int)] { CatalogFilter.countryCounts(in: entries) }
@@ -35,7 +49,7 @@ struct CatalogManagerView: View {
                 }
             }
 
-            if !isLoading, errorMessage == nil {
+            if !isWaiting, !entries.isEmpty || errorMessage == nil {
                 Section {
                     if filtered.isEmpty {
                         Text(entries.isEmpty ? tr("Der Katalog ist noch leer.") : tr("Keine Treffer."))
@@ -43,11 +57,12 @@ struct CatalogManagerView: View {
                     }
                     ForEach(filtered) { entry in
                         NavigationLink {
+                            // Echte Änderungen trägt `CatalogCenter` selbst in die Liste ein.
                             CatalogWineEditor(original: entry, isDemo: demoEntries != nil) { saved, previousID in
-                                entries.removeAll { $0.id == previousID || $0.id == saved.id }
-                                entries.append(saved)
+                                demoList.removeAll { $0.id == previousID || $0.id == saved.id }
+                                demoList.append(saved)
                             } onDeleted: { id in
-                                entries.removeAll { $0.id == id }
+                                demoList.removeAll { $0.id == id }
                             }
                         } label: {
                             row(entry)
@@ -55,7 +70,14 @@ struct CatalogManagerView: View {
                     }
                 } header: {
                     // Zwei Zahlen in einem Satz vertragen die serbischen Pluralformen nicht.
-                    Text(filter.isActive ? tr("\(filtered.count) Treffer") : tr("\(entries.count) Einträge"))
+                    HStack(spacing: 6) {
+                        Text(filter.isActive ? tr("\(filtered.count) Treffer") : tr("\(entries.count) Einträge"))
+                        if isRefreshing, !entries.isEmpty {
+                            Spacer(minLength: 8)
+                            ProgressView().controlSize(.mini)
+                            Text("Wird aktualisiert …")
+                        }
+                    }
                 }
             }
         }
@@ -65,10 +87,10 @@ struct CatalogManagerView: View {
         .searchable(text: $filter.text, placement: .navigationBarDrawer(displayMode: .always),
                     prompt: Text("Name, Produzent, Rebsorte, Jahrgang"))
         .overlay {
-            if isLoading { ProgressView() }
+            if isWaiting { ProgressView() }
         }
-        .refreshable { await load() }
-        .task { if entries.isEmpty { await load() } }
+        .refreshable { await reload() }
+        .task { await open() }
     }
 
     // MARK: Filter
@@ -179,16 +201,29 @@ struct CatalogManagerView: View {
         }
     }
 
-    private func load() async {
+    /// Beim Öffnen: Liste vom Gerät zeigen, nur wenn sie fehlt warten, sonst still nachladen.
+    private func open() async {
         if let demoEntries {
-            entries = demoEntries
-            isLoading = false
+            if demoList.isEmpty { demoList = demoEntries }
             return
         }
-        isLoading = true
-        defer { isLoading = false }
+        if catalog.directory.isEmpty {
+            isLoading = true
+            // Liest zuerst die Datei; geladen wird nur, wenn dort nichts liegt.
+            await catalog.refreshDirectory(maxAge: .greatestFiniteMagnitude)
+            isLoading = false
+        }
+        let age = catalog.directoryRefreshedAt.map { Date().timeIntervalSince($0) } ?? .greatestFiniteMagnitude
+        if catalog.directory.isEmpty || age > Self.maxAge {
+            await reload()
+        }
+    }
+
+    /// Lädt die ganze Liste neu und meldet einen Fehler; die alte Liste bleibt dabei stehen.
+    private func reload() async {
+        guard demoEntries == nil else { return }
         do {
-            entries = try await catalog.allCatalogWines()
+            try await catalog.reloadDirectory()
             errorMessage = nil
         } catch {
             errorMessage = CatalogStore.friendlyMessage(for: error, asAdmin: true)

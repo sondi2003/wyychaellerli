@@ -96,7 +96,8 @@ enum CatalogPriceList {
         lowest(prices)?.promoIsRunning(on: day) ?? false
     }
 
-    private static func lowest(_ prices: [CatalogPrice]) -> CatalogPrice? {
+    /// Das Angebot hinter dem „ab“-Preis, für den Knopf zum Onlineshop.
+    static func lowest(_ prices: [CatalogPrice]) -> CatalogPrice? {
         let available = prices.filter(\.available)
         let standard = available.filter { !$0.hasOtherSize }
         return (standard.isEmpty ? available : standard).min { $0.price < $1.price }

@@ -2,11 +2,11 @@ import CoreData
 import Foundation
 import Observation
 
-/// Die Preise der beobachteten Weine aus der letzten Abfrage, für die Seite „Angebote“ und die
+/// Die Preise der beobachteten Weine aus der letzten Abfrage, für den Tab „Preisalarm“ der Statistik und die
 /// Hinweiszeile in der Kellerliste (Docs/Preisalarm.md, 5).
 ///
 /// Die Kellerliste fragt nie selbst ab: Sie rechnet mit dem, was die Prüfung des Preisalarms
-/// zuletzt geholt hat. Die Seite „Angebote“ holt beim Öffnen frisch.
+/// zuletzt geholt hat. Der Tab holt beim Öffnen frisch.
 @MainActor
 @Observable
 final class PriceOfferStore {

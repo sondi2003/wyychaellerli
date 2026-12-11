@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import Wyychaellerli
 
-/// Seite „Angebote“ (Docs/Preisalarm.md 5): nur beobachtete Weine, nur was gerade günstiger ist,
+/// Angebote im Tab „Preisalarm“ (Docs/Preisalarm.md 5): nur beobachtete Weine, nur was gerade günstiger ist,
 /// grösste Ersparnis oben. Hält fest, dass schon Gemeldetes trotzdem erscheint.
 @MainActor
 struct PriceOffersTests {
@@ -53,16 +53,50 @@ struct PriceOffersTests {
         #expect(PriceOffers.list(watches: [a], prices: prices, memory: .init(), now: sunday).isEmpty)
     }
 
-    @Test func bestOfferPerWine() {
+    /// Entscheid 11.12.2026: Ist ein Wein bei mehreren Händlern in Aktion, steht jeder Händler
+    /// in einer eigenen Zeile, das beste Angebot zuerst.
+    @Test func oneOfferPerRetailerBestFirst() {
         let context = TestStack.makeContext()
         let a = watch("grp_a", name: "Humagne Rouge", in: context)
         let prices = [
             price("grp_a", "denner", 14.95, promo: true, regular: 16.95),
-            price("grp_a", "migros", 12.50, promo: true, regular: 16.90)
+            price("grp_a", "migros", 12.50, promo: true, regular: 16.90),
+            price("grp_a", "lidl", 16.00)                                    // ohne Aktion
         ]
         let offers = PriceOffers.list(watches: [a], prices: prices, memory: .init(), now: sunday)
-        #expect(offers.count == 1)
-        #expect(offers.first?.price.retailer == "migros")
+        #expect(offers.map(\.price.retailer) == ["migros", "denner"])
+        #expect(Set(offers.map(\.id)).count == 2)
+        #expect(PriceOffers.wineCount(offers) == 1)
+    }
+
+    /// Die Angebote eines Weins bleiben zusammen, auch wenn ein anderer Wein dazwischen passen würde.
+    @Test func offersOfOneWineStayTogether() {
+        let context = TestStack.makeContext()
+        let a = watch("grp_a", name: "Humagne Rouge", in: context)
+        let b = watch("grp_b", name: "Dôle", in: context)
+        let prices = [
+            price("grp_a", "migros", 12.00, promo: true, regular: 16.00),   // −25 %
+            price("grp_a", "denner", 15.20, promo: true, regular: 16.00),   // −5 %
+            price("grp_b", "volg", 15.30, promo: true, regular: 18.00)      // −15 %
+        ]
+        let offers = PriceOffers.list(watches: [b, a], prices: prices, memory: .init(), now: sunday)
+        #expect(offers.map(\.id) == ["grp_a__migros", "grp_a__denner", "grp_b__volg"])
+        #expect(PriceOffers.wineCount(offers) == 2)
+    }
+
+    /// Weine ohne Angebot zeigen „ab“ wie die Karte „Preise“: tiefster Flaschenpreis, wenn
+    /// möglich bei 75 cl, nur von erhältlichen und frischen Preisen.
+    @Test func cheapestPriceForWatchedWineWithoutOffer() {
+        let context = TestStack.makeContext()
+        let a = watch("grp_a", name: "Humagne Rouge", in: context)
+        var gone = price("grp_a", "aldi", 9.90)
+        gone.available = false
+        var liter = price("grp_a", "landi", 15.90)
+        liter.sizeMl = 1000                                               // auf 75 cl günstiger, zählt nicht
+        let prices = [gone, liter, price("grp_a", "migros", 16.50), price("grp_x", "lidl", 5.00)]
+        #expect(PriceOffers.cheapest(for: a, prices: prices, now: sunday)?.retailer == "migros")
+        #expect(PriceOffers.cheapest(for: a, prices: [liter], now: sunday)?.retailer == "landi")
+        #expect(PriceOffers.cheapest(for: a, prices: [gone], now: sunday) == nil)
     }
 
     @Test func alreadyAlertedStillShows() {

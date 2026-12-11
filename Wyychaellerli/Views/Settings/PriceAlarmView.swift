@@ -66,19 +66,6 @@ struct PriceAlarmView: View {
 
             if isEnabled {
                 Section {
-                    NavigationLink {
-                        PriceOffersView()
-                    } label: {
-                        LabeledContent {
-                            let count = PriceOfferStore.shared.offers(for: Array(watches)).count
-                            if count > 0 { Text(verbatim: String(count)) }
-                        } label: {
-                            Label("Angebote", systemImage: "tag")
-                        }
-                    }
-                }
-
-                Section {
                     DatePicker("Mitteilungen ab", selection: notifyFromTime, displayedComponents: .hourAndMinute)
                 } footer: {
                     Text("Geprüft wird auch nachts, gemeldet erst ab dieser Zeit.")

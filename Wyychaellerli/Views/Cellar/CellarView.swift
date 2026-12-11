@@ -22,7 +22,8 @@ struct CellarView: View {
     @AppStorage(PriceAlarm.enabledKey) private var isPriceAlarmEnabled = true
     @State private var viewModel = CellarViewModel()
     @State private var isShowingFilters = false
-    @State private var isShowingStatistics = false
+    /// Offene Statistik und ihr erster Tab: der Hinweis auf Angebote öffnet „Preisalarm“.
+    @State private var statisticsScope: StatisticsView.Scope?
     /// Wein, der gerade bewertet wird – nach dem Austrinken der letzten Flasche.
     @State private var wineToRate: Wine?
     /// Wein, dessen Löschen noch bestätigt werden muss. Löschen ist endgültig und geht
@@ -66,8 +67,8 @@ struct CellarView: View {
             }
             .appTitle(tr("Wyychällerli"))
             .toolbar { toolbarContent }
-            .sheet(isPresented: $isShowingStatistics) {
-                StatisticsView {
+            .sheet(item: $statisticsScope) { scope in
+                StatisticsView(scope: scope) {
                     viewModel.showArchived = false
                     viewModel.showOnlyDrinkSoon = true
                 }
@@ -164,7 +165,9 @@ struct CellarView: View {
                 let offers = PriceOfferStore.shared.offers(for: Array(priceWatches))
                 if !offers.isEmpty {
                     Section {
-                        PriceOffersHint(offers: offers)
+                        PriceOffersHint(offers: offers) {
+                            statisticsScope = .priceAlarm
+                        }
                     }
                 }
             }
@@ -354,7 +357,7 @@ struct CellarView: View {
         // Links, dem Zahnrad gegenüber: der eigene Keller und der Katalog in Zahlen.
         ToolbarItem(placement: .topBarLeading) {
             Button {
-                isShowingStatistics = true
+                statisticsScope = .cellar
             } label: {
                 Image(systemName: "chart.bar.xaxis")
             }

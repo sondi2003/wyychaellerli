@@ -31,7 +31,7 @@ enum PriceAlarmChecker {
     static func checkOnOpen(in context: NSManagedObjectContext, now: Date = .now) async {
         if !isForced, let last = UserDefaults.standard.object(forKey: lastCheckKey) as? Date,
            now.timeIntervalSince(last) < openInterval {
-            // Erster Start mit der Seite „Angebote“: Die Kellerliste braucht einmal Preise.
+            // Erster Start mit den Angeboten: Die Kellerliste braucht einmal Preise.
             if PriceOfferStore.shared.updatedAt == nil { await refreshOffers(in: context, now: now) }
             return
         }
@@ -133,7 +133,7 @@ enum PriceAlarmChecker {
         return sent
     }
 
-    /// Für die Seite „Angebote“: Preise holen und merken, ohne zu melden. `force` beim
+    /// Für den Tab „Preisalarm“ der Statistik: Preise holen und merken, ohne zu melden. `force` beim
     /// Herunterziehen; sonst höchstens alle 15 Minuten.
     static func refreshOffers(in context: NSManagedObjectContext, force: Bool = false, now: Date = .now) async {
         guard PriceAlarm.isEnabled, !isRunning else { return }
@@ -157,10 +157,25 @@ enum PriceAlarmChecker {
     private static func fetchPrices(groups: [String], watches: [PriceWatch]) async -> [CatalogPrice]? {
         #if DEBUG
         if ProcessInfo.processInfo.environment["CATALOG_DEMO_PRICES"] == "1" {
-            return watches.flatMap { watch in
-                CatalogPrice.demo(wineKey: watch.wineKey).map { price in
+            // Der erste Wein ist bei zwei Händlern in Aktion, der zweite bei einem, die übrigen
+            // bei keinem: So zeigt der Tab „Preisalarm“ alle Arten von Zeilen.
+            return watches.sorted { $0.name < $1.name }.enumerated().flatMap { index, watch in
+                var prices = CatalogPrice.demo(wineKey: watch.wineKey)
+                if index == 0 {
+                    prices.append(CatalogPrice(id: "\(watch.wineKey)__volg", wineKey: watch.wineKey, retailer: "volg",
+                                               price: 13.90, regularPrice: 16.90, isPromo: true, promoLabel: "Weinaktion",
+                                               promoUntil: Calendar.current.date(byAdding: .day, value: 20, to: .now),
+                                               sizeMl: 750, productURL: "https://www.volg.ch/weinshop/",
+                                               fetchedAt: prices.first?.fetchedAt))
+                }
+                return prices.map { price in
                     var price = price
                     price.wineGroup = watch.wineGroup
+                    if index > 1, price.isPromo {
+                        price.isPromo = false
+                        price.price = price.regularPrice
+                    }
+                    if price.productURL.isEmpty { price.productURL = "https://www.\(price.retailer).ch/" }
                     return price
                 }
             }

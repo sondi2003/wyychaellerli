@@ -1,10 +1,11 @@
 import Foundation
 
-// Seite „Angebote“ (Docs/Preisalarm.md, 5): beobachtete Weine, die gerade günstiger sind.
-// Dieselben Regeln wie die Mitteilungen, aber ohne Gedächtnis „schon gemeldet“: Die Seite
-// zeigt, was jetzt gilt, auch wenn es längst gemeldet wurde.
+// Tab „Preisalarm“ der Statistik (Docs/Preisalarm.md, 5): beobachtete Weine, die gerade
+// günstiger sind. Dieselben Regeln wie die Mitteilungen, aber ohne Gedächtnis „schon
+// gemeldet“: Der Tab zeigt, was jetzt gilt, auch wenn es längst gemeldet wurde.
 
-/// Ein beobachteter Wein mit seinem besten Angebot.
+/// Ein Angebot eines Händlers für einen beobachteten Wein. Ist der Wein bei mehreren Händlern
+/// günstiger, gibt es je Händler eines (entschieden 11.12.2026).
 struct PriceOffer: Identifiable, Equatable, Sendable {
 
     var group: String
@@ -13,7 +14,7 @@ struct PriceOffer: Identifiable, Equatable, Sendable {
     var price: CatalogPrice
     var kind: PriceAlert.Kind
 
-    var id: String { group }
+    var id: String { "\(group)__\(price.retailer)" }
 
     /// Der Preis in der Zeile: bei einer Aktion der Flaschenpreis wie beim Händler, sonst auf
     /// 75 cl gerechnet, weil damit verglichen wurde.
@@ -54,19 +55,21 @@ struct PriceOffer: Identifiable, Equatable, Sendable {
 
 enum PriceOffers {
 
-    /// Je beobachteten Wein das beste Angebot, grösste Ersparnis oben.
+    /// Je beobachteten Wein und Händler ein Angebot. Die Weine stehen nach ihrer grössten
+    /// Ersparnis, die Angebote eines Weins direkt untereinander, das beste zuerst.
     ///
     /// Es zählt die Bedingung der Beobachtung. Eine Aktion oder ein deutlich tieferer Preis
     /// zählt auch bei „unter einem Preis“ und „wieder erhältlich“: Günstiger ist günstiger.
-    /// „Wieder erhältlich“ allein ist kein Angebot.
+    /// „Wieder erhältlich“ allein ist kein Angebot. Führt ein Händler den Wein in mehreren
+    /// Jahrgängen oder Grössen, zählt sein bestes Angebot.
     static func list(
         watches: [PriceWatch], prices: [CatalogPrice], memory: PriceAlarmMemory,
         now: Date, calendar: Calendar = .current
     ) -> [PriceOffer] {
-        var offers: [PriceOffer] = []
+        var perWine: [[PriceOffer]] = []
         for watch in watches where !watch.excluded && !watch.isExpired(now: now) {
             let own = watch.relevant(prices.filter { $0.wineGroup == watch.wineGroup })
-            var best: PriceOffer?
+            var best: [String: PriceOffer] = [:]
             for price in own where PriceAlarmRules.isFresh(price, now: now) {
                 let earlier = memory.earlier(than: price, calendar: calendar)
                 var kind = PriceAlarmRules.kind(for: price, condition: watch.condition, maxPrice: watch.maxPrice,
@@ -78,15 +81,29 @@ enum PriceOffers {
                 guard let kind else { continue }
                 let offer = PriceOffer(group: watch.wineGroup, name: watch.name, producer: watch.producer,
                                        price: price, kind: kind)
-                if let current = best, !isBetter(offer, than: current) { continue }
-                best = offer
+                if let current = best[price.retailer], !isBetter(offer, than: current) { continue }
+                best[price.retailer] = offer
             }
-            if let best { offers.append(best) }
+            let sorted = best.values.sorted { isBetter($0, than: $1) }
+            if !sorted.isEmpty { perWine.append(sorted) }
         }
-        return offers.sorted { a, b in
-            if abs(a.saving - b.saving) > 0.0001 { return a.saving > b.saving }
-            return a.name.localizedStandardCompare(b.name) == .orderedAscending
-        }
+        return perWine.sorted { a, b in
+            if abs(a[0].saving - b[0].saving) > 0.0001 { return a[0].saving > b[0].saving }
+            return a[0].name.localizedStandardCompare(b[0].name) == .orderedAscending
+        }.flatMap { $0 }
+    }
+
+    /// Der „ab“-Preis eines beobachteten Weins ohne Angebot, nach derselben Regel wie die Karte
+    /// „Preise“: tiefster Flaschenpreis, wenn möglich bei 75 cl. Nur frische Preise; `nil`, wenn
+    /// kein Händler ihn gerade führt.
+    static func cheapest(for watch: PriceWatch, prices: [CatalogPrice], now: Date) -> CatalogPrice? {
+        CatalogPriceList.lowest(watch.relevant(prices.filter { $0.wineGroup == watch.wineGroup })
+            .filter { PriceAlarmRules.isFresh($0, now: now) })
+    }
+
+    /// Wie viele verschiedene Weine unter den Angeboten sind.
+    static func wineCount(_ offers: [PriceOffer]) -> Int {
+        Set(offers.map(\.group)).count
     }
 
     private static func isBetter(_ offer: PriceOffer, than other: PriceOffer) -> Bool {

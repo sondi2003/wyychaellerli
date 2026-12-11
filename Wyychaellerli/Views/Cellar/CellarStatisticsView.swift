@@ -2,18 +2,27 @@ import Charts
 import CoreData
 import SwiftUI
 
-/// Das Blatt „Statistik“: zuerst der eigene Keller, daneben der gemeinsame Katalog.
+/// Das Blatt „Statistik“: zuerst der eigene Keller, daneben der gemeinsame Katalog und die
+/// beobachteten Weine des Preisalarms.
 ///
 /// Früher zeigte der Statistik-Knopf im Keller nur den Katalog – wer zwölf Flaschen hatte,
 /// las dort „Der Katalog wächst“ und nichts über den eigenen Bestand.
 struct StatisticsView: View {
 
-    enum Scope: Hashable { case cellar, catalog }
+    enum Scope: Hashable, Identifiable {
+        case cellar, catalog, priceAlarm
+        var id: Self { self }
+    }
 
     /// Schliesst das Blatt und schaltet in der Kellerliste den Filter „Bald trinken“ ein.
     var onShowDrinkSoon: () -> Void = {}
 
-    @State private var scope: Scope = .cellar
+    @State private var scope: Scope
+
+    init(scope: Scope = .cellar, onShowDrinkSoon: @escaping () -> Void = {}) {
+        _scope = State(initialValue: scope)
+        self.onShowDrinkSoon = onShowDrinkSoon
+    }
 
     var body: some View {
         // Beide Ansichten bringen ihren eigenen Navigationsstapel mit; der Umschalter
@@ -23,6 +32,8 @@ struct StatisticsView: View {
             CellarStatisticsView(header: AnyView(scopePicker), onShowDrinkSoon: onShowDrinkSoon)
         case .catalog:
             CatalogStatisticsView(header: AnyView(scopePicker))
+        case .priceAlarm:
+            PriceAlarmStatisticsView(header: AnyView(scopePicker))
         }
     }
 
@@ -30,6 +41,7 @@ struct StatisticsView: View {
         Picker("Statistik", selection: $scope) {
             Text("Mein Keller").tag(Scope.cellar)
             Text("Katalog").tag(Scope.catalog)
+            Text("Preisalarm").tag(Scope.priceAlarm)
         }
         .pickerStyle(.segmented)
         .padding(.horizontal)

@@ -130,6 +130,21 @@ struct WyychaellerliApp: App {
                             }
                             context.saveChanges()
                         }
+                        // Mit `CATALOG_DEMO_PRICES=1`: die ersten vier Weine beobachten, damit
+                        // sich der Tab „Preisalarm“ der Statistik ansehen lässt.
+                        if ProcessInfo.processInfo.environment["CATALOG_DEMO_PRICES"] == "1",
+                           PriceWatch.all(in: context).isEmpty {
+                            let request = Wine.fetchRequest()
+                            request.sortDescriptors = [NSSortDescriptor(key: "name", ascending: true)]
+                            for wine in ((try? context.fetch(request)) ?? []).prefix(4) {
+                                let target = PriceWatchTarget(
+                                    wineKey: CatalogKey.make(producer: wine.producer, name: wine.name, vintage: Int(wine.vintage)),
+                                    wineGroup: CatalogKey.group(producer: wine.producer, name: wine.name),
+                                    name: wine.name, producer: wine.producer, vintage: Int(wine.vintage), wineUUID: wine.uuid)
+                                _ = PriceWatch.save(PriceWatchSettings(), for: target, in: context)
+                            }
+                            context.saveChanges()
+                        }
                     }
                     #endif
                     await rater.refresh()
