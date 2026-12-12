@@ -13,6 +13,9 @@ SCRIPTS = [
     "dedupe_landi.py",
     "fetch_volg.py",
     "fetch_divino.py",
+    "fetch_weinmeister.py",
+    "fetch_schuler.py",
+    "dedupe_schuler.py",
     "merge_catalog.py",
 ]
 
@@ -29,6 +32,10 @@ OPTIONAL = {
     "dedupe_landi.py": ("LANDI", f"{BASE}/landi_catalog_wines.json", set()),
     "fetch_volg.py": ("Volg", f"{BASE}/volg_catalog_wines.json", set()),
     "fetch_divino.py": ("Rutishauser-DiVino", f"{BASE}/divino_catalog_wines.json", set()),
+    "fetch_weinmeister.py": ("Weinmeister", f"{BASE}/weinmeister_catalog_wines.json", set()),
+    # Schuler ohne Produzent: wie LANDI erst nach dem Duplikat-Abgleich in den Import.
+    "fetch_schuler.py": ("Schuler", f"{BASE}/schuler_catalog_wines.json", {"dedupe_schuler.py"}),
+    "dedupe_schuler.py": ("Schuler", f"{BASE}/schuler_catalog_wines.json", set()),
 }
 warnings = []
 skip = set()
